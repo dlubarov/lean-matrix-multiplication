@@ -2,6 +2,7 @@ name: Lean
 
 on:
   push:
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
@@ -20,6 +21,7 @@ jobs:
         with:
           auto-config: "false"
           use-mathlib-cache: "true"
+          use-github-cache: "false"
           build: "true"
       - name: Check theorem statements and examples
         run: lake env lean Audit.lean
