@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this formalization if you use the Lean proofs."
+title: "Optimal commutative matrix multiplication with inner dimension two"
+type: software
+authors:
+  - given-names: Daniel
+    family-names: Lubarov
+license: Apache-2.0
+repository-code: "https://github.com/dlubarov/lean-matrix-multiplication"
