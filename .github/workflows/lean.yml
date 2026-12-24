@@ -23,9 +23,13 @@ jobs:
           use-mathlib-cache: "true"
           use-github-cache: "false"
           build: "true"
-      - name: Check theorem statements and examples
-        run: lake env lean Audit.lean
+      - name: Audit the commutative bounds
+        run: lake env lean commutative/Audit.lean
+      - name: Audit the unrestricted Boolean proof
+        run: lake env lean unrestricted/Audit.lean
+      - name: Run the diagnostic enumeration
+        run: lake exe bench
       - name: Replay proofs in the Lean kernel
-        run: lake env leanchecker -v Minors
+        run: lake env leanchecker -v Minors Fourteen Check14
         env:
           LEAN_NUM_THREADS: "2"

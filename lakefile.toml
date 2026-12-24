@@ -1,6 +1,6 @@
 name = "Minors"
 version = "0.1.0"
-defaultTargets = ["Minors"]
+defaultTargets = ["Minors", "Fourteen"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,18 @@ rev = "v4.37.0"
 
 [[lean_lib]]
 name = "Minors"
+srcDir = "commutative"
+
+[[lean_lib]]
+name = "Fourteen"
+srcDir = "unrestricted"
+
+[[lean_lib]]
+name = "Check14"
+srcDir = "unrestricted"
+precompileModules = true
+
+[[lean_exe]]
+name = "bench"
+root = "Bench"
+srcDir = "unrestricted"

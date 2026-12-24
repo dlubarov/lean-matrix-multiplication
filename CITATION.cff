@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this formalization if you use the Lean proofs."
-title: "Optimal commutative matrix multiplication with inner dimension two"
+title: "Matrix multiplication in Lean"
 type: software
 authors:
   - given-names: Daniel
