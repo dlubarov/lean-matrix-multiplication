@@ -1,6 +1,8 @@
 # Optimal commutative matrix multiplication with inner dimension two
 
-Lean 4 formalization of [the paper](https://doi.org/10.5281/zenodo.25543647).
+[Paper (PDF)](docs/inner_dimension_two.pdf) · [TeX source](docs/inner_dimension_two.tex) · [Zenodo record](https://doi.org/10.5281/zenodo.25543647)
+
+The PDF and source are the December 22, 2026 edition.
 
 Multiplying an $m \times 2$ matrix by a $2 \times n$ matrix takes exactly
 $mn + m + n - 1$ products of linear forms over any nonzero commutative

@@ -1,5 +1,5 @@
 name = "Minors"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Minors", "Fourteen"]
 
 [[require]]
@@ -24,3 +24,18 @@ precompileModules = true
 name = "bench"
 root = "Bench"
 srcDir = "unrestricted"
+
+[[lean_lib]]
+name = "BinaryMM"
+srcDir = "bilinear"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Binary424"
+srcDir = "bilinear"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Binary425"
+srcDir = "bilinear"
+leanOptions = { autoImplicit = false }

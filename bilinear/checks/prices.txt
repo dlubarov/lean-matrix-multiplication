@@ -1,0 +1,8 @@
+Weight 10, 379 inequalities, minimum gap 2.
+  Example minimizer (1, 292, 2118) and multiplicity 10
+  Split gaps [(1, 16), (2, 16)]
+Weight 11, 378 inequalities, minimum gap 204.
+  Example minimizer (1, 16, 292) and multiplicity 1
+  Split gaps [(1, 488)]
+380 terminal spaces, 379 price rows, maximum 7.
+All 24 × 1,023 extensions covered by explicit invertible substitutions.

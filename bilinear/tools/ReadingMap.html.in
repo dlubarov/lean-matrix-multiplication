@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the manuscript to Lean · Binary 4 × 4 multiplication</title>
+<style>
+:root {color-scheme:light dark; --paper:#fcfbf8;--ink:#1c2c36;--muted:#53636b;
+ --accent:#005c68;--soft:#e7efec;--line:#d6dad7;--warm:#8b431e;}
+*{box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--paper:#151e24;--ink:#edf2f6;--muted:#b8c2ce;--warm:#ffb083;--accent:#8cd9dd;--soft:#253a44;--line:#39464e}}
+body{background:var(--paper); color:var(--ink); font:16px/1.53 system-ui,sans-serif; max-width:1110px;margin:auto;padding:2.2rem 5vw 5rem;}
+h1,h2,h3{font:normal 2.7rem/1.12 Georgia,serif;margin:.9rem 0;letter-spacing:-.015em}
+h2{font-size:1.9rem} h3{font-size:1.29rem;margin:.05rem 0 .3rem}
+a {color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover,a:focus{text-decoration:underline 2px;color:var(--warm)}
+p{max-width:74ch;margin:.72rem 0}
+.kicker,b{letter-spacing:.1em;color:var(--warm);font-weight:650;font-size:.8rem}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:.38rem 1rem;margin:1.7rem 0 2.5rem;padding:1.2rem 0;border-block:1px solid var(--line)}
+nav a{text-decoration:none}
+nav span{color:var(--muted);display:inline-block;min-width:2.4em;font-variant-numeric:tabular-nums}
+section{margin:2.7rem 0}
+section header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;border-bottom:2px solid var(--ink)}
+article{display:grid;grid-template-columns:4fr 5fr;gap:1.5rem;border-bottom:1px solid var(--line);padding:1em .12em}
+article:target{background-color:var(--soft)}
+small,.dim{color:var(--muted);font-size:.84rem}
+code{font: .94rem ui-monospace,Monaco,Consolas,monospace}
+ul{list-style:none;margin:0;padding:0} li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.1rem 0}
+li a{overflow-wrap:anywhere}
+li small{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:750px){body{padding:1.2rem 5vw 3rem}nav,article{grid-template-columns:1fr}article{gap:.55rem}
+h1{font-size:2rem} h2{font-size:1.6rem} code{font-size:.85rem} li small{font-size:.76rem}}
+@media print{body{padding:0;font-size:10pt}article,header{break-inside:avoid}section header{break-after:avoid}}
+</style>
+</head><body>
+<header id="top">
+<p class="kicker">BINARY MATRIX MULTIPLICATION &nbsp; / &nbsp; 4 × 4</p>
+<h1>From the manuscript to Lean</h1>
+<p>Choose a section to open the <a href="Binary43_book.pdf">manuscript</a> at its first page.
+Choose a declaration to see its Lean proof and dependencies in the <a href="ProofIndex.html">proof index</a>.
+The numbers alongside it give its chapter and line.</p>
+<p>These are the closest formal arguments. Lean proves the cases of §2 needed for the theorem.
+Its order of exclusions differs in §§57–60. The <a href="BinaryMM.pdf">guide</a> explains both routes.</p>
+<p class="dim">Use your browser’s Find command to search by name.
+The <a href="Locations.tsv">location table</a> gives the full names and file paths.</p>
+</header>

@@ -1,0 +1,28 @@
+{
+  "use_stdin": true,
+  "num_threads": 1,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_to_stdout": true,
+  "pp_declars": [
+    "Audit43.Binary.matrix_multiplication",
+    "BinaryMM.coefficient_bound",
+    "Binary424.matrix_multiplication",
+    "Binary425.matrix_multiplication"
+  ],
+  "pp_options": {
+    "explicit": false,
+    "universes": false,
+    "proofs": false,
+    "indent": 2,
+    "width": 108
+  }
+}

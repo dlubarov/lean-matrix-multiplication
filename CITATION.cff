@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite this formalization if you use the Lean proofs."
-title: "Matrix multiplication in Lean"
+message: "Cite the relevant paper and include the commit used to check the Lean proof."
+title: "Matrix multiplication bounds and proofs"
 type: software
+version: "0.2.0"
+date-released: 2026-12-28
 authors:
   - given-names: Daniel
     family-names: Lubarov

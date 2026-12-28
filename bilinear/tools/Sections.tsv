@@ -1,0 +1,98 @@
+section	page	title	declarations
+1	5	Three lists of words	Audit43.Binary.Nineteen.Start18 Audit43.Binary.Eighteen.from_eighteen
+2	5	The cost of four extra dimensions	Audit43.Growth.common5 Audit43.Binary.Eight.Early.FrobeniusRows.six_extra Audit43.Binary.Eight.Early.FrobeniusRows.eight_extra Audit43.Binary.Eight.Early.SquareGrowth.sq22 Audit43.Binary.Eight.Rect.Formal.cost26
+3	11	The space off a plane	Audit43.neighbours Audit43.Binary.Twenty.to_square
+4	12	Equality in the four-column bound	Audit43.Binary.Costing.shorten Audit43.Binary.Expansion.descent
+5	14	How many positions can a subspace use?	Audit43.Binary.Costing.local_pays Audit43.Binary.Costing.support_cost
+6	16	The equality lemma	Audit43.Binary.Expansion.classify Audit43.Binary.Expansion.one_column
+7	17	Preserving a test's image line	Audit43.Binary.Expansion.classify
+8	18	The witness of width two	Audit43.Binary.Costing.flat_blocks Audit43.Binary.Costing.restore_outputs
+9	19	Completing the splitting lemma	Audit43.Binary.Expansion.Grid.protects Audit43.Binary.Costing.splitting
+10	20	A repeated label in the square	Audit43.Binary.Twenty.on_double Audit43.Binary.Twenty.distinct_square
+11	20	At least four invertible matrices	Audit43.Binary.Square.regular Audit43.Binary.Square.full_parity
+12	22	Six invertibles and eighteen labels	Audit43.Binary.Square.matrix_hits Audit43.Binary.Square.Pattern.cells
+13	23	A row of three rank-two matrices	Audit43.Binary.Square.all_twos Audit43.Binary.Square.guard_of_tight
+14	24	Three image planes are impossible	Audit43.Binary.Square.Pencil.no_triangle Audit43.Binary.Square.no_distinct
+15	24	From planes to full rulings	Audit43.Binary.no_twenty_seven Audit43.Binary.planes_force_full
+16	27	Nineteen positions and a local obstruction	Audit43.Binary.Nineteen.before_edge Audit43.Binary.Nineteen.contains_plane Audit43.Binary.Nineteen.no_low_image Audit43.Binary.Nineteen.six_off
+17	30	The four-dimensional bound is automatic	Audit43.Binary.Nineteen.can_kill Audit43.Binary.Nineteen.retain_cost
+18	32	Eighteen positions and the second plane	Audit43.Binary.Eighteen.upper_six Audit43.Binary.Eighteen.label_conflict Audit43.Binary.Eighteen.thin_eighteen Audit43.Binary.Eighteen.gap_code Audit43.Binary.Eighteen.no_second
+19	34	Recovering the deleted positions	Audit43.Binary.Boundary.pivot_identity Audit43.Binary.Boundary.global_reduce
+20	35	The eight positions missing a three-space	Audit43.Binary.Boundary.coordinates Audit43.Binary.Boundary.no_rectangle
+21	36	A space determined by its values	Audit43.Binary.Boundary.Groups.tight Audit43.Binary.Boundary.Groups.reflective
+22	38	Returning to the original twenty positions	Audit43.Binary.Boundary.Groups.relation Audit43.Binary.Boundary.sum_rates
+23	40	The first unconditional support bounds	Audit43.Binary.Eight.Early.SquareGrowth.full_rulings Audit43.Binary.Eight.Early.Weak.supports
+24	41	Nine dimensions on a short support	Audit43.Binary.Eight.Early.Weak.nine27 Audit43.Binary.Eight.Early.WideGrowth.supports27
+25	42	Ruling triples need seventeen positions	Audit43.Binary.Eight.Early.Weak.no_fifteen Audit43.Binary.Eight.Early.Weak.no_sixteen Audit43.Binary.Eight.Early.WideGrowth.rules Audit43.Binary.Eight.Early.WideGrowth.block_table
+26	45	The two short rulings	Audit43.neighbours Audit43.Binary.Eight.Early.BroadGrowth.broad30 Audit43.Binary.Eight.Early.BroadGrowth.broad32
+27	48	Eight dimensions in a three by three square	Audit43.Binary.Eight.Early.SquarePrice.square24
+28	49	Splitting at seventeen and twenty-two	Audit43.Binary.Eight.Early.Advance.triples18 Audit43.Binary.Eight.Early.FullSupport.split22 Audit43.Binary.Eight.Early.FullSupport.full23
+29	51	What a projected word can miss	Audit43.Binary.Eight.Early.flipped_rate
+30	53	A binary word from nine positions	Audit43.Growth.growth6 Audit43.Binary.Eight.Early.Puncture.length33 Audit43.Binary.Eight.Early.Advance.small_plane
+31	54	A full ruling needs twenty-four positions	Audit43.Binary.Eight.Early.NextFull.full24
+32	56	Four dimensions inside the full neighbour	Audit43.Binary.Eight.Early.ShortFour.four23 Audit43.Binary.Eight.Early.ShortFour.higher21
+33	58	The next dimension in the full neighbour	Audit43.Binary.Eight.Early.FullFive.five27 Audit43.Binary.Eight.Early.TableProof.Change.compressed
+34	60	Ruling triples through twenty	Audit43.Binary.Eight.Early.Edge.Setting.triples19 Audit43.Binary.Eight.Early.Edge.Setting.lower20
+35	63	Two short arguments at 27	Audit43.Binary.Eight.Early.TableProof.post27
+36	65	The full neighbour must use all 34 positions	Audit43.Binary.Eight.Early.FullThirtyThree.length34
+37	67	Improved bounds in every plane block	Audit43.Binary.Eight.Early.TableProof.Data.table Audit43.Binary.Eight.Early.TableProof.Across.push
+38	68	The rank-two threshold at eight	Audit43.Binary.Eight.Early.PlaneRise.EightCase.rank_test Audit43.Binary.Eight.Early.PlaneRise.EightCase.split
+39	70	The three rows on 34 positions	Audit43.Binary.Eight.Early.PlaneRise.EightCase.data Audit43.Binary.Eight.Early.ThirtyFour.Rows.impossible
+40	70	Why a four-point entry is impossible	Audit43.Binary.Eight.Early.ThirtyFour.Rows.not_four
+41	72	Charging distinct messages	Audit43.Binary.Eight.Early.ThirtyFour.Incident.charged
+42	73	The final count	Audit43.Binary.Eight.Early.ThirtyFour.Incident.impossible Audit43.Binary.Eight.Early.PlaneRise.Ready.plane10
+43	74	From thirteen to fifteen	Audit43.Binary.Eight.Early.Edge.Strong.lower15
+44	80	Six and seven dimensions with six pivots	Audit43.Binary.Eight.Early.PlaneRise.Ready.min_six Audit43.Binary.Eight.Early.PlaneRise.Ready.min_seven
+45	81	Seven dimensions opposite ten or eleven positions	Audit43.Binary.Eight.Early.PlaneRise.SevenCase.distance Audit43.Binary.Eight.Early.PlaneRise.SevenCase.five27
+46	83	How much can two checks leave?	Audit43.Binary.Eight.Early.PlaneRise.Checks.tail
+47	85	The rank-two threshold at ten	Audit43.Binary.Eight.Early.PlaneRise.TenCase.joint_cap
+48	86	Distance nine at twelve	Audit43.Binary.Eight.Early.PlaneRise.TwelveCase.distance
+49	89	Eleven positions are impossible	Audit43.Binary.Eight.Early.PlaneRise.Ready.no_eleven
+50	92	Excluding ten positions	Audit43.Binary.Eight.Early.PlaneRise.Ready.plane11 Audit43.Binary.Eight.Early.PlaneRise.Ready.planes12
+51	97	Five dimensions need twenty-eight at twelve	Audit43.Binary.Eight.Early.PlaneRise.TwelveCase.need28
+52	100	The unused positions at twelve	Audit43.Binary.Eight.Early.PlaneRise.Wing.run_high Audit43.Binary.Eight.Early.PlaneRise.Wing.no_twenty
+53	103	The first two gains five and three	Audit43.Binary.Eight.Early.PlaneRise.Wing.overlap
+54	105	The first two gains and the last one	Audit43.Binary.Eight.Early.PlaneRise.Wing.final_checks Audit43.Binary.Eight.Early.PlaneRise.no_twelve
+55	109	A projection that preserves input rank	Audit43.Binary.Eight.Early.Sixteen.support23 Audit43.Binary.Eight.Early.Sixteen.no_sixteen
+56	111	The last ruling planes and triples	Audit43.Binary.Eight.Early.Edge.Strong.lower16 Audit43.Binary.Eight.Early.DualGain.no17 Audit43.Binary.Eight.Early.DualGain.planes18 Audit43.Binary.Eight.Early.DualGain.triples23
+57	114	From two ruling bounds to the block estimates	Audit43.Binary.Eight.Early.TableProof.complete Audit43.Binary.Eight.Early.TableProof.starters Audit43.Binary.Eight.Global.rank43_of_rulings
+58	120	Ruling planes on 21 and 22 positions	Audit43.Binary.TwentyOne.four_in_three Audit43.Binary.Eight.Early.Raise.only_twenty Audit43.Binary.TwentyTwo.Border.not_three
+59	121	Counting the unions of three supports	Audit43.Binary.Eight.Early.Raise.basis_cover Audit43.Binary.Eight.Early.Raise.mixed Audit43.Binary.Eight.Early.Raise.plane_both Audit43.Binary.TwentyTwo.row22
+60	123	No nonzero word has weight below eight	Audit43.Binary.Eight.Early.six_from_four Audit43.Binary.Eight.Early.Raise.plane_both Audit43.Binary.Eight.Early.eight_from_six Audit43.Binary.Eight.Early.eight_from_table
+61	131	The large neighbour at 22 has full width	Audit43.Binary.TwentyThree.Piece.coords Audit43.Binary.TwentyThree.Piece.fixed_test
+62	131	Four dimensions and two checks	Audit43.Binary.TwentyThree.WideFour.three_bad Audit43.Binary.TwentyThree.Dark.impossible
+63	133	Two restrictions on the original labels	Audit43.Binary.TwentyThree.Axes.equal Audit43.Binary.TwentyThree.Sheet.isolate
+64	134	The count at full width	Audit43.Binary.TwentyThree.Sheet.tight_pair Audit43.Binary.TwentyThree.sheet22
+65	136	Rulings through a light test	Audit43.Binary.TwentyThree.shortest23
+66	136	The two neighbours of a weight-eight test	Audit43.Binary.Eight.Setup.high Audit43.Binary.Eight.Setup.middle
+67	137	At most eleven exceptions	Audit43.Binary.Eight.Setup.long_count
+68	138	What the parity bit forces	Audit43.Binary.Eight.Quadratic.spectrum Audit43.Binary.Eight.paddedQuadratic
+69	139	Four short transform rows	Audit43.Binary.Eight.Geo.single_formula Audit43.Binary.Eight.Setup.no_eleven
+70	141	Counting the lifts	Audit43.Binary.Eight.Geo.Chart Audit43.Binary.Eight.Rect.entry
+71	142	The equality forced on eight positions	Audit43.Binary.Eight.line_average Audit43.Binary.Eight.Setup.ten_each
+72	142	Small subspaces of the ten-dimensional neighbour	Audit43.Binary.Eight.Setup.triple_count Audit43.Binary.Eight.Geo.spread_bound
+73	144	Testing a specified quadratic	Audit43.Binary.Eight.Fixed.common_factor Audit43.Binary.Eight.Fixed.necessary
+74	144	The plane of equations	Audit43.Binary.Eight.Coverage.frequency_all Audit43.Binary.Eight.Coverage.force_atoms
+75	147	Two ways to use the weights	Audit43.Binary.Eight.Coverage.Prices.force_bonus Audit43.Binary.Eight.Coverage.PriceList.table_valid
+76	148	Averaging over a few shifts	Audit43.Binary.Eight.Coverage.shift_check Audit43.Binary.Eight.Coverage.abs_guard
+77	148	The remaining spectra	Audit43.Binary.Eight.Coverage.alternatives Audit43.Binary.Eight.Coverage.pair_support
+78	151	The last column tests	Audit43.Binary.Eight.Coverage.Search.seven_checked Audit43.Binary.Eight.Coverage.Search.full_cover
+79	153	A pair of invertible tests	Audit43.Binary.Eight.InvPair.prescribed Audit43.Binary.Eight.InvPair.profile
+80	154	Counting disjoint invertibles	Audit43.Binary.Eight.Block.count_pairs
+81	156	The support of four and five dimensions	Audit43.Binary.Eight.InvPair.four_space Audit43.Binary.Eight.InvPair.five_space
+82	158	Small sets of invertibles	Audit43.Binary.Eight.InvPair.small Audit43.Binary.Eight.InvPair.profile
+83	159	Two counts for the same subspace	Audit43.Binary.Eight.Global.LocalData.loss_fourteen
+84	161	Using the second moment	Audit43.Binary.Eight.Block.of_bias Audit43.Binary.Eight.Block.lower_to_limit
+85	162	Pairing the fifteen directions	Audit43.Binary.Eight.Block.least_direction
+86	163	Excluding a full square	Audit43.Binary.Eight.Block.Model.exclude_three Audit43.Binary.Eight.Block.Model.no_square
+87	165	The last type and its three rows	Audit43.Binary.Eight.Rect.Formal.cost26 Audit43.Binary.Eight.Rect.support33 Audit43.Binary.Eight.RowEnd.count_rows Audit43.Binary.Eight.RowEnd.square_chart
+88	168	Six hits from a single hit	Audit43.Binary.Eight.RowEnd.six_hits
+89	168	A short sum of characters	Audit43.Binary.Eight.RowEnd.signal_out Audit43.Binary.Eight.RowEnd.mass_bound
+90	170	No rank-one test has weight nine	Audit43.Binary.Eight.Light.skip_nine
+91	173	One argument for weights ten and eleven	Audit43.Binary.Eight.Light.Later.eleven_points Audit43.Binary.Eight.NinePrice.raise_twelve_local
+92	176	The last two blocks at ten and eleven	Audit43.Binary.Eight.Rect.support33 Audit43.Binary.Eight.NinePrice.raise_twelve_local
+93	176	Twelve and thirteen use the same weights	Audit43.Binary.Eight.Light.Later.active_seven Audit43.Binary.Eight.Light.Later.seven
+94	178	Seven dimensions off a rank-one word	Audit43.Binary.Eight.ShortPair.two_exceptions Audit43.Binary.Eight.Global.three_atoms
+95	183	Seven dimensions inside a square	Audit43.Binary.Eight.SquareLate.not_seventeen
+96	185	One global count	Audit43.Binary.Eight.Global.local_s Audit43.Binary.Eight.Global.Five.exclude
+97	188	The lower bound of 43	Audit43.Binary.rank43 Audit43.Binary.matrix_multiplication BinaryMM.coefficient_bound

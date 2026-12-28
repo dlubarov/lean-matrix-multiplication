@@ -1,0 +1,35 @@
+Classified 2715 admissible images in 24 disjoint orbits
+Type 11 four-spaces 400 margin 15756640
+Type 10 four-spaces 448 margin 359998064
+Type 12 four-spaces 138 margin 1439998624
+Type 13 four-spaces 492 margin 304609984
+Type 14 four-spaces 258 margin 239997664
+Type 15 four-spaces 352 margin 666662816
+Type 16 four-spaces 1824 margin 899670416
+Type 17 four-spaces 488 margin 768984304
+Type 18 four-spaces 354 margin 1159998160
+Type 19 four-spaces 514 margin 1291799616
+Type 20 four-spaces 408 margin 1215884176
+Type 21 four-spaces 362 margin 931109280
+Type 22 four-spaces 218 margin 1017776336
+Type 23 four-spaces 316 margin 573331392
+Type 24 four-spaces 253 margin 573329760
+Type 4 (1,2)   2 direct exclusions extend to 33
+Type 4 (2,4)   2 direct exclusions extend to 3
+Type 6 (1,2)   2 direct exclusions extend to 65
+Type 6 (2,4)   2 direct exclusions extend to 49
+Type 8 (1,2)   2 direct exclusions extend to 25
+Type 8 (1,4)   2 direct exclusions extend to 9
+Checked 38 inequalities for 32 OR representatives
+Type   shifted margin   OR planes   OR reps   spaces    smallest gap
+   3 1894811244398736           1         1        1        28817296
+   4   14232979304704         157        11      782         1424336
+   5  102119641401600           7         3        8        11242560
+   6  684609074594816          11         5       10         2874224
+   7  176340156518400           8         4       43         4239200
+   8   53661898798656          16         4       40         2617384
+   9   45809406783248          25         4       90          386560
+Test  1 excludes 952 supports, least margin 1424336.
+Test 10 excludes   3 supports, least margin 386560.
+Test 22 excludes  19 supports, least margin 112504720.
+All 22 nonruling equation types excluded under the stated neighbour bounds.

@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\XeTeXversion
+  \AtBeginDocument{\special{papersize=\the\paperwidth,\the\paperheight}}
+\fi
+\addtolength{\textwidth}{48pt}
+\addtolength{\oddsidemargin}{-24pt}
+\addtolength{\textheight}{66pt}
+\addtolength{\topmargin}{-33pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\pol}{\operatorname{pol}}
+\title{Optimal commutative matrix multiplication\\ with inner dimension two}
+\author{Daniel Lubarov}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multiplying an $m\times 2$ matrix by a $2\times n$ matrix over a
+nonzero commutative ring with identity takes exactly $mn+m+n-1$
+products of linear forms, even when either factor may mix entries
+of both matrices. We prove the lower bound matching Rosowski's
+construction. For inner dimension $k\ge2$ and $m\le n$ we obtain
+the lower bound $mn+(k-1)n+m-1$. When $k<m$, this improves by
+$m-k$ on Bl\"aser's rectangular bound after row and column deletion.
+We restrict the inputs so their product vanishes and count independent
+first variations. The same proof gives the exact cost of any set of
+$2\times2$ minors of a two-row matrix. The bounds still hold if we
+allow affine factors, free affine output
+corrections and equality only as functions. Over the two-element
+field this counts AND gates in a single layer, with XOR free.
+\end{abstract}
+
+\section{Results and comparison}
+
+Let $F$ be a field, $A\in F^{m\times k}$ and $B\in F^{k\times n}$.
+A formal scheme expresses the entries of $AB$ as linear combinations
+of products of two homogeneous linear forms in the entries of $A$ and
+$B$. The identities must hold as polynomials. Linear combinations are
+free, and $C(m,k,n)$ denotes the minimum number of products.
+Transposition exchanges $m$ and $n$, so we may take $m\le n$.
+
+A \emph{pointwise scheme} for outputs $D_j$ uses $p$ products if
+\[
+ D_j(x)=\ell_j(x)+\sum_{i=1}^p c_{ji}\,a_i(x)b_i(x)
+ \qquad\text{for every input }x\text{ over }F,
+\]
+where $a_i,b_i,\ell_j$ are affine forms in the original inputs and
+$c_{ji}\in F$. For homogeneous quadratic outputs the two costs agree
+whenever $|F|>2$. Indeed, a polynomial of degree at most two in each
+variable is then determined by its values, and taking the quadratic
+parts gives a formal scheme. Over $\mathbb F_2$ we can use $x^2=x$.
+Here the pointwise cost counts AND gates at multiplicative depth at
+most one, with XOR and constants free.
+
+\begin{theorem}\label{thm:mm}
+For $1\le m\le n$ and $k\ge2$,
+\[
+ C(m,k,n)\ge mn+(k-1)n+m-1.
+\]
+Equality holds for $k=2$, giving $C(m,2,n)=mn+m+n-1$.
+Both assertions hold for pointwise schemes.
+\end{theorem}
+
+For even $k$ the Waksman method uses $k(mn+m+n-1)/2$ products
+and division by two~\cite{dis,waksman}. Rosowski~\cite[preprint, Theorem~2]{rosowski}
+attains this count over any commutative ring without division.
+For $k=2$ we prove the matching lower bound, which is new when both
+outer dimensions are at least three. A change of variables turns the
+entries into $2\times2$ minors and gives the exact cost for any subset
+of entries.
+
+For $(3,2,3)$ we obtain $14$. Requiring one factor from each matrix
+raises the cost to $15$. Hopcroft and Kerr~\cite{hk} gave such a
+bilinear algorithm and Burichenko~\cite{bur} proved it optimal.
+Exchanging an inner and an outer dimension can also change
+$C(m,k,n)$~\cite{jaja}.
+
+\paragraph{Prior lower bounds.}
+For $2\le m\le n$, Bl\"aser~\cite[Theorem~7.6]{blaser} proved
+\[
+ C(m,k,n)\ge B(m,k,n):=k(m+n)+m+n-k-3.
+\]
+For $m=2$ this is the bound of Lafon and Winograd~\cite{lw},
+reproved in~\cite[Theorem~7.3]{blaser}. In particular
+$C(2,2,n)\ge3n+1$.
+
+\paragraph{Row and column deletion.}
+Keep $a$ rows of $A$ and $b$ columns of $B$, setting the rest to
+zero. The kernel of restriction on the product span contains
+$mn-ab$ independent outputs. A basis of the image chosen from the
+restricted products computes the remaining entries. Thus
+\[
+ C(m,k,n)\ge mn-ab+C(a,k,b).
+\]
+Applying Bl\"aser's bound for all $2\le a\le m$, $2\le b\le n$
+gives the best lower bound from these restrictions,
+\[
+ L=\max\{B(m,k,n),\ mn+(k-1)(n+1)\}.
+\]
+Indeed, $B(a,k,b)-ab$ is affine in each argument separately, so a
+corner maximizes it. Among corners with a side of size two, $(2,n)$
+is best. The second term minus the first is
+$(m-2)(n-k-1)$. Our bound exceeds the second term by $m-k$.
+Thus for $2\le m\le n$ the improvement over $L$ is exactly $m-k$
+when $k<m$, and there is no improvement when $k\ge m$.
+
+\begin{table}[htb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}c c c c@{}}
+\hline
+$(m,k,n)$ & Prior lower bound $L$ & Our lower bound & Upper bound \\
+\hline
+$(3,2,3)$ & 13 & 14 & 14 \\
+$(3,2,4)$ & 17 & 18 & 18 \\
+$(3,2,5)$ & 21 & 22 & 22 \\
+$(4,2,4)$ & 21 & 23 & 23 \\
+$(4,2,5)$ & 26 & 28 & 28 \\
+$(5,2,5)$ & 31 & 34 & 34 \\
+\hline
+$(4,3,4)$ & 26 & 27 & 36 \\
+$(4,3,5)$ & 32 & 33 & 42 \\
+$(5,3,5)$ & 37 & 39 & 51 \\
+$(5,4,5)$ & 43 & 44 & 68 \\
+\hline
+\end{tabular}
+\caption{The prior lower bound $L$ includes row and column deletion. Rosowski's
+constructions~\cite[preprint, Theorems~2--3]{rosowski} give the upper bounds
+over every field. Wood's searches~\cite[preprint, p.~10]{wood} also attain
+these counts over $\mathbb F_2$.}
+\label{tab:bounds}
+\end{table}
+
+For $(3,2,4)$, Bl\"aser's bound gives $16$ directly and $13+4=17$ by
+keeping two rows. Theorem~\ref{thm:mm} gives the exact value $18$.
+For $m\ge k$, Bl\"aser's square bound~\cite{square} after deletion gives
+$mn-k^2+\lceil\frac52 k^2-3k\rceil$. This can improve $L$ near the
+square case but leaves Table~\ref{tab:bounds} unchanged.
+
+\paragraph{Models and verification.}
+Division-free circuits have the same formal cost. Each nonscalar
+multiplication adds at most one product of linear forms, since
+$(fg)_2=f_0g_2+f_1g_1+f_2g_0$ with subscripts denoting homogeneous parts.
+
+Both theorems hold over nonzero commutative rings with identity.
+The constructions use integer coefficients, and reduction modulo a
+maximal ideal preserves even pointwise schemes since every input lifts.
+Lean~4 proofs cover formal schemes, formal circuits and pointwise schemes
+over these rings. The formalization is available at
+\url{https://github.com/dlubarov/lean-matrix-multiplication}.
+
+\section{Products under restriction}\label{sec:restriction}
+
+\paragraph{Polarization.}
+For a homogeneous quadratic $D$ its polar form is the bilinear form
+\[
+ \pol(D)(u,v)=D(u+v)-D(u)-D(v).
+\]
+For any polynomial $P$ of degree at most two, the difference
+$P(u+v)-P(u)-P(v)+P(0)$ discards its affine part and gives the polar
+form of its quadratic part. Applied to a product of affine forms
+with linear parts $f,g$, it gives the \emph{polarized product}
+\[
+ \pol(fg)(u,v)=f(u)g(v)+g(u)f(v).
+\]
+In either model the target polar forms therefore lie in the span of
+the polarized products. A bilinear form is determined by its values on
+pairs of basis vectors. Hence even over a finite field these identities
+hold as bilinear forms and persist under field extension.
+
+\paragraph{Sliding and tilting.}
+For $k=2$, assign a point to each row and column.
+Write row $i$ as $(x_i,y_i)$ and column $j$ as
+$(y_{m+j},-x_{m+j})\T$. Then $(AB)_{ij}=\Delta_{i,m+j}$, where
+$\Delta_{uv}=x_u y_v-x_v y_u$. Set $(x,y)=(w,tw)$, placing all $m+n$
+points on a line through the origin. Every determinant vanishes.
+Moving point $\ell$ vertically by $\varepsilon z_\ell$ for each $\ell$ gives
+\[
+ \Delta_{uv}(w,tw+\varepsilon z)=\varepsilon(w_u z_v-w_v z_u).
+\]
+Setting every $z_i=1$ \emph{slides} the line. The first variations
+$w_u-w_v$ have rank $m+n-1$, since they vanish together exactly when
+all $w_i$ agree. For indeterminate $z$ the rank is the same.
+Dividing by $z_u z_v$ gives differences of the ratios $w_i/z_i$,
+so the common kernel is the line spanned by $z$.
+
+The geometry explains the missing dimension. At $w=z$ the
+displacement \emph{tilts} the line about the origin, replacing $t$ by
+$t+\varepsilon$. This keeps all points on a line through the origin,
+so every determinant stays zero.
+In the notation of Lemma~\ref{lem:restrict}, $M_0w=(w,0)$ and $M_1w=(0,w)$.
+
+Restrict a bilinear form by applying the substitution to both its
+arguments. The $mn$ independent target polar forms restrict to zero,
+so they contribute $mn$ dimensions to the kernel of this linear map.
+Lemma~\ref{lem:restrict} explains why we can add the rank of the first
+variations to this count, giving $9+5=14$ for $(3,2,3)$.
+
+\paragraph{Grouping the products.}
+We partition the restricted products so that every linear
+relation splits into separate relations within the groups.
+The point is that within each group the factors span at most one
+more dimension than the products do. This resembles the splitting
+theorem of Lovitz and Petrov~\cite[Theorem~4]{lp} for simple tensors.
+
+\begin{lemma}\label{lem:groups}
+Let $Q_i=f_i\otimes g_i+g_i\otimes f_i$ be a finite list of polarized
+products on a finite-dimensional space $U$ over $F$. The indices admit
+a partition into groups $I$ such that the spaces
+$\mathcal Q_I=\Span_F\{Q_i:i\in I\}$ form a direct sum and the factor
+spans $H_I=\Span_F\{f_i,g_i:i\in I\}$ satisfy
+$\dim H_I\le\dim\mathcal Q_I+1$.
+\end{lemma}
+
+\begin{proof}
+For a subspace $E\subseteq U^*$, suppose a sum of $\ell$ polarized
+products is nonzero and lies in $E\otimes E$. We claim
+\begin{equation}\label{eq:factor}
+ \dim\big((E+\Span\{f_i,g_i:1\le i\le\ell\})/E\big)\le\ell-1.
+\end{equation}
+Let $N:U\to F^\ell\times F^\ell$ list the values of the $f_i$ and
+then the $g_i$. Write $X=N(U)$ and $Y=N(E^\perp)\subseteq X$,
+where $E^\perp$ is the common kernel of the forms in $E$. The left
+side of~\eqref{eq:factor} is the rank of the factors restricted to
+$E^\perp$, namely $\dim Y$.
+
+Under $N$ our sum is the pullback of the nondegenerate bilinear form
+\[
+ ((u,v),(u',v'))\longmapsto u\cdot v'+u'\cdot v.
+\]
+Since the sum lies in
+$E\otimes E$, it vanishes whenever the first argument lies in
+$E^\perp$. Thus $Y$ is orthogonal to $X$. If $Y=X$ the pullback
+would be zero. Hence $2\dim Y<\dim Y+\dim X\le2\ell$,
+proving~\eqref{eq:factor}.
+
+A zero $Q_i$ can stand alone since its factors are dependent.
+Choose a basis among the nonzero $Q_i$ and expand each in this basis.
+Join basis indices occurring together with nonzero coefficients in any
+expansion, and group by connected components. Each expansion belongs
+to one component, giving a direct sum. By~\eqref{eq:factor} with
+$\ell=1$, each group's basis factors span all its factors.
+
+In a component with $d$ basis indices, start with one index and at
+most two independent factors. While indices remain, connectivity gives
+an expansion meeting both old and new indices,
+\[
+ Q_i=S+\sum_{j=1}^h\lambda_j Q_{i_j}.
+\]
+Here $S$ is the sum of the old terms, nonzero by independence, and
+all $h$ new coefficients are nonzero.
+Apply~\eqref{eq:factor} to $S=Q_i-\sum_j\lambda_j Q_{i_j}$ with
+$E$ the old factor span and $\ell=h+1$, absorbing each scalar into
+one factor. The $h$ new indices add at most $h$ dimensions.
+This gives at most $2+(d-1)=d+1$ in total.
+\end{proof}
+
+\paragraph{Counting first variations.}
+We now combine all parameter directions in a single bound. The same
+vector $z$ is used for every direction.
+
+\begin{lemma}\label{lem:restrict}
+Let $D_1,\ldots,D_s$ be homogeneous quadratics on $V$ with linearly
+independent polar forms $B_j$. For linear maps $M_i:U\to V$ of
+finite-dimensional spaces over $F$, put $M=M_0+\sum_{a=1}^q t_a M_a$
+with $t_a$ indeterminates. Suppose $D_j(Mw)=0$ as polynomials.
+Let $z$ be a copy of $w$ with independent indeterminate coordinates.
+For each $a,j$ the first variation $B_j(Mw,M_a z)$ is the coefficient
+of $\varepsilon$ in $D_j(Mw+\varepsilon M_a z)$.
+If $P_1,\ldots,P_p$ are polarized products on $V$ whose $F$-span
+contains every $B_j$, then
+\[
+ p\ge s+\dim_{F(t,z)}\Span\{B_j(M\,\cdot\,,M_a z):1\le j\le s,\ 1\le a\le q\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Outside characteristic two the joint rank of the variations is at
+most the rank of restriction. In characteristic two each extra
+dimension of variation will supply an extra dimension in the kernel.
+
+\smallskip\noindent
+\textbf{Step 1.} \emph{Restrict the polarized products.}
+Over $K=F(t)$ let $W=\Span_K\{P_i\}$.
+Define $\rho(R)(w,w')=R(Mw,Mw')$ on $W$. For $d=\dim_K\rho(W)$,
+rank--nullity gives
+\begin{equation}\label{eq:count}
+ p\ge\dim_K W=\dim_K\ker\rho+d .
+\end{equation}
+The $B_j$ lie in $\ker\rho$ by polarization of $D_j(Mw)=0$.
+Apply Lemma~\ref{lem:groups} over $K$ to the $\rho(P_i)$, including
+zero forms. Set $d_I=\dim_K\mathcal Q_I$, so $\sum_I d_I=d$.
+
+Fix expressions $B_j=\sum_i c_{ji}P_i$ with $c_{ji}\in F$.
+By the direct sum, each partial sum
+$R_{Ij}=\sum_{i\in I}c_{ji}P_i$ lies in $\ker\rho$.
+Even though we grouped over $K$, each $R_{Ij}$ has coefficients in $F$.
+
+\smallskip\noindent
+\textbf{Step 2.} \emph{Bound the variations of one group.}
+For $R\in W$ write $T_a(R)(w,w')=R(Mw,M_a w')$.
+A tilt replaces $t_a$ by $t_a+\varepsilon$ in $D_j(Mw)=0$.
+Taking the coefficient of $\varepsilon$ gives
+\begin{equation}\label{eq:tilt}
+ T_a(B_j)(w,w)=0\qquad\text{for all }a,j.
+\end{equation}
+For a partial sum $R=R_{Ij}$ we only know $R(Mw,Mw')=0$.
+Differentiating in $t_a$ and using symmetry of $R$ gives
+\[
+ T_a(R)(w,w')=-T_a(R)(w',w).
+\]
+The first slot uses only restricted factors in $H_I$. By this identity
+so does the second, hence $T_a(R)\in H_I\otimes_K H_I$.
+
+Let $\mathcal L_I$ be the $K(z)$-span of all $T_a(R_{Ij})(\,\cdot\,,z)$
+for this group, and write $\widehat H_I$ for $H_I$ extended to $K(z)$.
+Then $\mathcal L_I\subseteq\widehat H_I$, and the target variations
+lie in $\sum_I\mathcal L_I$ since $B_j=\sum_I R_{Ij}$.
+
+Suppose all the diagonals $T_a(R_{Ij})(w,w)$ for this group vanish.
+If $H_I=0$ there is nothing to count.
+Otherwise evaluation at $z$ is nonzero on $\widehat H_I$ because
+$z$ has independent indeterminate coordinates over $K$. Thus
+$\mathcal L_I$ lies in the hyperplane $\{h\in\widehat H_I:h(z)=0\}$,
+and
+\[
+ \dim_{K(z)}\mathcal L_I\le\dim_K H_I-1\le d_I.
+\]
+Outside characteristic two skew symmetry forces all these diagonals
+to vanish. In that case $\sum_I\mathcal L_I$ has dimension at most $d$,
+and~\eqref{eq:count} gives the claim since $\dim_K\ker\rho\ge s$.
+
+\smallskip\noindent
+\textbf{Step 3.} \emph{Count exceptional groups in characteristic two.}
+Add the spaces $\mathcal L_I$ in any order. Each increment is at most
+$\dim_K H_I\le d_I+1$. Call a group exceptional if it adds $d_I+1$.
+Then $\mathcal L_I=\widehat H_I$ and it meets the preceding sum
+trivially. Thus the exceptional $H_I$ form a direct sum over $K$.
+By Step~2, for each exceptional group we can choose one $R_{Ij}$
+with $T_a(R_{Ij})(w,w)\ne0$ for some $a$. Let $b$ be the number chosen.
+
+These $b$ kernel elements are independent modulo the $B_j$.
+Indeed, by~\eqref{eq:tilt} the $K$-linear map
+\[
+ R\longmapsto\big(T_a(R)(w,w)\big)_{a=1}^q
+\]
+kills every $B_j$. Extend the union of bases of the exceptional $H_I$
+to a basis of $U^*$ over $K$. The chosen images are nonzero tuples of
+homogeneous quadratics in disjoint sets of these basis forms, hence
+independent.
+
+Thus $\dim_K\ker\rho\ge s+b$. Since the $b$ exceptional groups
+each add only one extra dimension,~\eqref{eq:count} gives
+\[
+ p\ge s+b+d\ge s+\dim_{K(z)}\Bigl(\sum_I\mathcal L_I\Bigr).
+ \qedhere
+\]
+\end{proof}
+
+\section{The matrix lower bound}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:mm}]
+For $t=(t_1,\ldots,t_{k-1})\T$, restrict rows and columns to
+\[
+ A_i=x_i(1,t\T),\qquad B_j=\begin{pmatrix}-t\T y_j\\ y_j\end{pmatrix},
+\]
+where the $x_i$ are scalars and the $y_j$ are columns of length
+$k-1$, all with independent entries. Every output vanishes.
+The original polar forms have disjoint supports, hence are independent.
+In Lemma~\ref{lem:restrict} take $(\xi_i,\eta_j)$ as the generic copy of
+$(x_i,y_j)$. The first variations are
+\[
+ \pol((AB)_{ij})(Mw,M_a z)=\xi_i y_{aj}-x_i\eta_{aj}
+ =\xi_i\eta_{aj}\left(\frac{y_{aj}}{\eta_{aj}}-
+                           \frac{x_i}{\xi_i}\right).
+\]
+The row ratios are shared by all directions, so the common kernel
+is the line on which all $m+(k-1)n$ ratios agree. Adding the joint
+rank $m+(k-1)n-1$ to $mn$ proves the bound.
+\end{proof}
+
+\paragraph{Limit of the restriction bound.}
+No single application of Lemma~\ref{lem:restrict} to all $mn$ entries of
+$AB$ can improve this bound. Over $F(t)$ let $S=\operatorname{im} M$
+for any substitution as in the lemma. Let $h$ be the dimension of
+the span of the rows of $A$ as $(A,B)$ ranges over $S$. If $h=0$,
+the $A$ part of every $M_a$ is zero, so all variations vanish.
+
+Otherwise, projecting $S$ onto $A$ gives rank at most $mh$.
+For $(0,B')$ in the kernel and $(A,B)\in S$, we have
+$A(B+B')=AB=0$. Hence each column of $B'$ lies in the annihilator
+of the row span. Thus
+$\dim S\le mh+(k-h)n\le m+(k-1)n$, since $m\le n$ and $h\ge1$.
+All variations factor through $Mw$ and vanish when $w=z$.
+Since $Mz\ne0$, their joint rank is at most $\dim S-1$.
+
+\section{Selected minors and alternating matrices}
+
+For $k=2$ the entries $\Delta_{i,m+j}$ from Section~\ref{sec:restriction}
+correspond to the edges of the complete bipartite graph $K_{m,n}$.
+
+\begin{theorem}\label{thm:graph}
+For a simple graph $G$ on $r$ vertices with $s$ edges and $c$
+connected components, the exact cost of the edge minors
+$\Delta_{uv}$ is $s+r-c$ in both the formal and pointwise models.
+\end{theorem}
+
+\begin{proof}
+For any linear form $h$, set $p_u=x_u(y_u-h)$. Then
+\[
+ \Delta_{uv}=(x_u-x_v)(y_u+y_v-h)-p_u+p_v.
+\]
+In each component choose a vertex $b$ and take $h=y_b$ so $p_b=0$.
+This leaves $r-c$ shared corrections and one product per edge.
+For $K_{m,n}$ this proves the upper bound in Theorem~\ref{thm:mm}.
+
+For the converse, restrict to $(x,y)=(w,tw)$ as in Section~\ref{sec:restriction}.
+All minors vanish and their polar forms have disjoint supports.
+The variations $w_u z_v-w_v z_u$ vanish together exactly when
+$w_u/z_u$ is constant on each component. Their rank is $r-c$,
+including isolated vertices, so Lemma~\ref{lem:restrict} gives the lower bound.
+\end{proof}
+
+Thus a prescribed set of entries of an inner-dimension-two product
+costs its size plus the size of a spanning forest of its bipartite
+graph. For example, the six off-diagonal entries of a $3\times3$
+output form a cycle and cost eleven products.
+
+\paragraph{Alternating matrices.}
+The construction separates $x$ from $y$. Over a field, $s+r-c$
+is therefore the least number of rank-one matrices whose span contains every
+alternating matrix $A$ supported on $G$ (zero diagonal and
+$A\T=-A$). Indeed, a product
+$(u\T x)(v\T y)$ corresponds to $uv\T$, and the edge minors
+correspond to a basis of the alternating space. A decomposition
+\[
+ A=\sum_i\lambda_i(A)u_i v_i\T
+\]
+with linear coefficients gives a
+bilinear algorithm for $Ay$ using the products
+$\lambda_i(A)(v_i\T y)$. Conversely, any such algorithm gives
+this decomposition by collecting coefficients of $y$.
+
+For the complete graph on $r\ge1$ vertices the tensor rank of
+alternating matrix--vector multiplication is therefore
+$r(r+1)/2-1$. This is one less than the symmetric case, where
+$e_i e_i\T$ and $(e_i+e_j)(e_i+e_j)\T$ for $i<j$ form a basis.
+For alternating matrices over $\mathbb C$, Ye and Lim~\cite[Theorem~12]{ye}
+give the upper bound $r^2-r-\lceil(r-1)/2\rceil+1$. At $r=4$
+this gives eleven, while the exact rank is nine.
+For $r=3$ the trilinear form $x\T A y$ is a determinant up to a
+signed permutation of the variables. Its rank of five over every
+field is known~\cite[Theorem~1.3]{km}.
+
+\paragraph{An open question over $\mathbb F_2$.}
+Can feeding earlier AND outputs into later AND gates reduce the cost
+below $mn+m+n-1$ for $(m,2,n)$ with $m,n\ge3$?
+For unrestricted XOR--AND circuits, Tulsyan~\cite{tu} reports seven
+AND gates for $(2,2,2)$ and Obuchi~\cite{ob} proves the exact cost
+$3n+1$ for $(2,2,n)$. Both counts agree with the formula.
+The reduction for formal circuits fails here because $x^2y$ and $xy$
+agree as Boolean functions. Obuchi~\cite{obgap} gives a quadratic map
+$\mathbb F_2^6\to\mathbb F_2^5$ that requires seven AND gates in one
+layer but only six with unrestricted depth.
+
+\paragraph{Acknowledgments.}
+ChatGPT contributed to the discovery and development of the
+proofs, the literature search, the writing of this paper, and the
+Lean formalization. Claude assisted with the review of
+the mathematical arguments and the Lean statements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{blaser} Markus Bl\"aser, \emph{Lower bounds for the multiplicative
+complexity of matrix multiplication}, Computational Complexity 8 (1999), 203--226.
+\bibitem{square} Markus Bl\"aser, \emph{A $\frac52 n^2$-lower bound for
+the multiplicative complexity of $n\times n$-matrix multiplication},
+STACS 2001, LNCS 2010, 99--109.
+\bibitem{bur} V.~P. Burichenko, \emph{Bilinear complexity of multiplication
+of a $3\times2$ matrix by a $2\times3$ matrix}, Discrete Mathematics
+and Applications 36 (2026), 163--185.
+\bibitem{dis} C.-\'E. Drevet, Md. Nazrul Islam and \'E. Schost,
+\emph{Optimization techniques for small matrix multiplication},
+Theoretical Computer Science 412 (2011), 2219--2236.
+\bibitem{hk} J.~E. Hopcroft and L.~R. Kerr, \emph{On minimizing the number
+of multiplications necessary for matrix multiplication}, SIAM Journal
+on Applied Mathematics 20 (1971), 30--36.
+\bibitem{jaja} Joseph J\'aJ\'a, \emph{On the complexity of bilinear forms
+with commutativity}, SIAM Journal on Computing 9 (1980), 713--728.
+\bibitem{km} Siddharth Krishna and Visu Makam, \emph{On the tensor rank
+of the $3\times3$ permanent and determinant}, Electronic Journal of Linear Algebra 37 (2021), 425--433.
+\bibitem{lw} J.~C. Lafon and S. Winograd, \emph{A lower bound for
+the multiplicative complexity of the product of two matrices},
+Universit\'e Louis Pasteur, Strasbourg, 1978.
+\bibitem{lp} Benjamin Lovitz and Fedor Petrov, \emph{A generalization
+of Kruskal's theorem on tensor decomposition}, Forum of Mathematics, Sigma 11 (2023), e27.
+\bibitem{ob} Yuki Obuchi, \emph{Small results in circuit complexity and
+tensor rank}, Zenodo (2026), doi:10.5281/zenodo.24781429.
+\bibitem{obgap} Yuki Obuchi, \emph{Six AND gates beat seven: a
+counterexample to quadratic-circuit optimality over $\mathbb F_2$},
+Zenodo (2026), doi:10.5281/zenodo.24525440.
+\bibitem{rosowski} Andreas Rosowski, \emph{Fast commutative matrix
+algorithms}, Journal of Symbolic Computation 114 (2023), 302--321.
+Preprint arXiv:1904.07683v2.
+\bibitem{tu} V. Tulsyan, \emph{The multiplicative complexity of $2\times2$
+matrix multiplication over $\mathbb F_2$ is seven}, 26 November 2026,
+\textnormal{github.com/xennygrimmato/math}, \textnormal{docs/mc222-note.pdf}.
+\bibitem{waksman} Abraham Waksman, \emph{On Winograd's algorithm for
+inner products}, IEEE Transactions on Computers C-19 (1970), 360--361.
+\bibitem{wood} Isaac Wood, \emph{Exploring commutative matrix multiplication
+schemes via flip graphs}, SYNASC 2025, IEEE, 53--59. Preprint arXiv:2506.22113.
+\bibitem{ye} Ke Ye and Lek-Heng Lim, \emph{Fast structured matrix
+computations: tensor rank and Cohn--Umans method}, Foundations of Computational
+Mathematics 18 (2018), 45--95.
+\end{thebibliography}
+\end{document}

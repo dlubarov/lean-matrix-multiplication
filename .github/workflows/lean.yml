@@ -33,3 +33,26 @@ jobs:
         run: lake env leanchecker -v Minors Fourteen Check14
         env:
           LEAN_NUM_THREADS: "2"
+
+  bilinear:
+    name: Binary tensor rank (Lean and Nanoda)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "false"
+      - name: Replay the integer calculations in the manuscript
+        run: python3 -B bilinear/check_book.py
+      - name: Build, audit and replay all four bilinear theorems
+        run: bash bilinear/check.sh
+      - name: Check the reading map and proof index
+        run: bash bilinear/tools/make_index.sh --check

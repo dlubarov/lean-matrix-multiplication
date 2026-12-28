@@ -1,0 +1,4 @@
+bilinear/docs/*.html linguist-generated=true
+bilinear/docs/Concordance.md linguist-generated=true
+bilinear/docs/Locations.tsv linguist-generated=true
+bilinear/checks/*.txt linguist-generated=true

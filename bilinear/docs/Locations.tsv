@@ -1,0 +1,196 @@
+section	page	title	declaration	chapter	chapter_line	index_id
+1	5	Three lists of words	Audit43.Binary.Nineteen.Start18	BinaryMM/C04Rulings.lean	101	507
+1	5	Three lists of words	Audit43.Binary.Eighteen.from_eighteen	BinaryMM/C30RaisingPlanes.lean	317	9601
+2	5	The cost of four extra dimensions	Audit43.Growth.common5	BinaryMM/C23Growth.lean	1272	8410
+2	5	The cost of four extra dimensions	Audit43.Binary.Eight.Early.FrobeniusRows.six_extra	BinaryMM/C29ExtraRows.lean	2936	9589
+2	5	The cost of four extra dimensions	Audit43.Binary.Eight.Early.FrobeniusRows.eight_extra	BinaryMM/C29ExtraRows.lean	2931	9588
+2	5	The cost of four extra dimensions	Audit43.Binary.Eight.Early.SquareGrowth.sq22	BinaryMM/C24SquareGrowth.lean	3349	8715
+2	5	The cost of four extra dimensions	Audit43.Binary.Eight.Rect.Formal.cost26	BinaryMM/C23Growth.lean	1813	8447
+3	11	The space off a plane	Audit43.neighbours	BinaryMM/C01Foundations.lean	577	41
+3	11	The space off a plane	Audit43.Binary.Twenty.to_square	BinaryMM/C02Equality.lean	212	256
+4	12	Equality in the four-column bound	Audit43.Binary.Costing.shorten	BinaryMM/C01Foundations.lean	1998	139
+4	12	Equality in the four-column bound	Audit43.Binary.Expansion.descent	BinaryMM/C01Foundations.lean	1758	113
+5	14	How many positions can a subspace use?	Audit43.Binary.Costing.local_pays	BinaryMM/C02Equality.lean	1335	318
+5	14	How many positions can a subspace use?	Audit43.Binary.Costing.support_cost	BinaryMM/C02Equality.lean	1368	319
+6	16	The equality lemma	Audit43.Binary.Expansion.classify	BinaryMM/C02Equality.lean	119	241
+6	16	The equality lemma	Audit43.Binary.Expansion.one_column	BinaryMM/C01Foundations.lean	1801	114
+7	17	Preserving a test's image line	Audit43.Binary.Expansion.classify	BinaryMM/C02Equality.lean	119	241
+8	18	The witness of width two	Audit43.Binary.Costing.flat_blocks	BinaryMM/C02Equality.lean	1152	308
+8	18	The witness of width two	Audit43.Binary.Costing.restore_outputs	BinaryMM/C02Equality.lean	1210	311
+9	19	Completing the splitting lemma	Audit43.Binary.Expansion.Grid.protects	BinaryMM/C02Equality.lean	626	283
+9	19	Completing the splitting lemma	Audit43.Binary.Costing.splitting	BinaryMM/C02Equality.lean	1258	313
+10	20	A repeated label in the square	Audit43.Binary.Twenty.on_double	BinaryMM/C02Equality.lean	1716	341
+10	20	A repeated label in the square	Audit43.Binary.Twenty.distinct_square	BinaryMM/C02Equality.lean	1892	348
+11	20	At least four invertible matrices	Audit43.Binary.Square.regular	BinaryMM/C03Square.lean	185	371
+11	20	At least four invertible matrices	Audit43.Binary.Square.full_parity	BinaryMM/C03Square.lean	507	389
+12	22	Six invertibles and eighteen labels	Audit43.Binary.Square.matrix_hits	BinaryMM/C03Square.lean	887	410
+12	22	Six invertibles and eighteen labels	Audit43.Binary.Square.Pattern.cells	BinaryMM/C03Square.lean	1043	436
+13	23	A row of three rank-two matrices	Audit43.Binary.Square.all_twos	BinaryMM/C03Square.lean	1195	444
+13	23	A row of three rank-two matrices	Audit43.Binary.Square.guard_of_tight	BinaryMM/C03Square.lean	1639	494
+14	24	Three image planes are impossible	Audit43.Binary.Square.Pencil.no_triangle	BinaryMM/C03Square.lean	1427	467
+14	24	Three image planes are impossible	Audit43.Binary.Square.no_distinct	BinaryMM/C03Square.lean	1732	500
+15	24	From planes to full rulings	Audit43.Binary.no_twenty_seven	BinaryMM/C01Foundations.lean	2593	186
+15	24	From planes to full rulings	Audit43.Binary.planes_force_full	BinaryMM/C01Foundations.lean	2696	189
+16	27	Nineteen positions and a local obstruction	Audit43.Binary.Nineteen.before_edge	BinaryMM/C04Rulings.lean	668	541
+16	27	Nineteen positions and a local obstruction	Audit43.Binary.Nineteen.contains_plane	BinaryMM/C04Rulings.lean	314	520
+16	27	Nineteen positions and a local obstruction	Audit43.Binary.Nineteen.no_low_image	BinaryMM/C04Rulings.lean	797	546
+16	27	Nineteen positions and a local obstruction	Audit43.Binary.Nineteen.six_off	BinaryMM/C30RaisingPlanes.lean	23	9590
+17	30	The four-dimensional bound is automatic	Audit43.Binary.Nineteen.can_kill	BinaryMM/C05Twenty.lean	24	548
+17	30	The four-dimensional bound is automatic	Audit43.Binary.Nineteen.retain_cost	BinaryMM/C05Twenty.lean	83	549
+18	32	Eighteen positions and the second plane	Audit43.Binary.Eighteen.upper_six	BinaryMM/C30RaisingPlanes.lean	188	9596
+18	32	Eighteen positions and the second plane	Audit43.Binary.Eighteen.label_conflict	BinaryMM/C05Twenty.lean	2769	691
+18	32	Eighteen positions and the second plane	Audit43.Binary.Eighteen.thin_eighteen	BinaryMM/C05Twenty.lean	2912	694
+18	32	Eighteen positions and the second plane	Audit43.Binary.Eighteen.gap_code	BinaryMM/C05Twenty.lean	3098	709
+18	32	Eighteen positions and the second plane	Audit43.Binary.Eighteen.no_second	BinaryMM/C05Twenty.lean	3141	710
+19	34	Recovering the deleted positions	Audit43.Binary.Boundary.pivot_identity	BinaryMM/C05Twenty.lean	2055	656
+19	34	Recovering the deleted positions	Audit43.Binary.Boundary.global_reduce	BinaryMM/C05Twenty.lean	2087	657
+20	35	The eight positions missing a three-space	Audit43.Binary.Boundary.coordinates	BinaryMM/C05Twenty.lean	934	585
+20	35	The eight positions missing a three-space	Audit43.Binary.Boundary.no_rectangle	BinaryMM/C05Twenty.lean	1185	604
+21	36	A space determined by its values	Audit43.Binary.Boundary.Groups.tight	BinaryMM/C05Twenty.lean	1529	632
+21	36	A space determined by its values	Audit43.Binary.Boundary.Groups.reflective	BinaryMM/C05Twenty.lean	1649	639
+22	38	Returning to the original twenty positions	Audit43.Binary.Boundary.Groups.relation	BinaryMM/C05Twenty.lean	1915	651
+22	38	Returning to the original twenty positions	Audit43.Binary.Boundary.sum_rates	BinaryMM/C05Twenty.lean	1782	647
+23	40	The first unconditional support bounds	Audit43.Binary.Eight.Early.SquareGrowth.full_rulings	BinaryMM/C24SquareGrowth.lean	3366	8716
+23	40	The first unconditional support bounds	Audit43.Binary.Eight.Early.Weak.supports	BinaryMM/C24SquareGrowth.lean	2932	8685
+24	41	Nine dimensions on a short support	Audit43.Binary.Eight.Early.Weak.nine27	BinaryMM/C24SquareGrowth.lean	3248	8711
+24	41	Nine dimensions on a short support	Audit43.Binary.Eight.Early.WideGrowth.supports27	BinaryMM/C24SquareGrowth.lean	3388	8717
+25	42	Ruling triples need seventeen positions	Audit43.Binary.Eight.Early.Weak.no_fifteen	BinaryMM/C25Initial.lean	938	8775
+25	42	Ruling triples need seventeen positions	Audit43.Binary.Eight.Early.Weak.no_sixteen	BinaryMM/C24SquareGrowth.lean	2798	8674
+25	42	Ruling triples need seventeen positions	Audit43.Binary.Eight.Early.WideGrowth.rules	BinaryMM/C25Initial.lean	1045	8782
+25	42	Ruling triples need seventeen positions	Audit43.Binary.Eight.Early.WideGrowth.block_table	BinaryMM/C25Initial.lean	1048	8783
+26	45	The two short rulings	Audit43.neighbours	BinaryMM/C01Foundations.lean	577	41
+26	45	The two short rulings	Audit43.Binary.Eight.Early.BroadGrowth.broad30	BinaryMM/C28ShortPlanes.lean	1016	9353
+26	45	The two short rulings	Audit43.Binary.Eight.Early.BroadGrowth.broad32	BinaryMM/C28ShortPlanes.lean	1020	9354
+27	48	Eight dimensions in a three by three square	Audit43.Binary.Eight.Early.SquarePrice.square24	BinaryMM/C29ExtraRows.lean	1250	9519
+28	49	Splitting at seventeen and twenty-two	Audit43.Binary.Eight.Early.Advance.triples18	BinaryMM/C29ExtraRows.lean	2272	9567
+28	49	Splitting at seventeen and twenty-two	Audit43.Binary.Eight.Early.FullSupport.split22	BinaryMM/C29ExtraRows.lean	2429	9573
+28	49	Splitting at seventeen and twenty-two	Audit43.Binary.Eight.Early.FullSupport.full23	BinaryMM/C31Full.lean	174	9634
+29	51	What a projected word can miss	Audit43.Binary.Eight.Early.flipped_rate	BinaryMM/C23Growth.lean	1961	8450
+30	53	A binary word from nine positions	Audit43.Growth.growth6	BinaryMM/C25Initial.lean	1298	8794
+30	53	A binary word from nine positions	Audit43.Binary.Eight.Early.Puncture.length33	BinaryMM/C28ShortPlanes.lean	1772	9383
+30	53	A binary word from nine positions	Audit43.Binary.Eight.Early.Advance.small_plane	BinaryMM/C29ExtraRows.lean	2286	9568
+31	54	A full ruling needs twenty-four positions	Audit43.Binary.Eight.Early.NextFull.full24	BinaryMM/C31Full.lean	1686	9735
+32	56	Four dimensions inside the full neighbour	Audit43.Binary.Eight.Early.ShortFour.four23	BinaryMM/C31Full.lean	2338	9754
+32	56	Four dimensions inside the full neighbour	Audit43.Binary.Eight.Early.ShortFour.higher21	BinaryMM/C31Full.lean	2388	9757
+33	58	The next dimension in the full neighbour	Audit43.Binary.Eight.Early.FullFive.five27	BinaryMM/C33BlockCases.lean	1542	10245
+33	58	The next dimension in the full neighbour	Audit43.Binary.Eight.Early.TableProof.Change.compressed	BinaryMM/C33BlockCases.lean	203	10169
+34	60	Ruling triples through twenty	Audit43.Binary.Eight.Early.Edge.Setting.triples19	BinaryMM/C31Full.lean	3640	9838
+34	60	Ruling triples through twenty	Audit43.Binary.Eight.Early.Edge.Setting.lower20	BinaryMM/C31Full.lean	4201	9860
+35	63	Two short arguments at 27	Audit43.Binary.Eight.Early.TableProof.post27	BinaryMM/C33BlockCases.lean	3161	10324
+36	65	The full neighbour must use all 34 positions	Audit43.Binary.Eight.Early.FullThirtyThree.length34	BinaryMM/C34Flags.lean	887	10398
+37	67	Improved bounds in every plane block	Audit43.Binary.Eight.Early.TableProof.Data.table	BinaryMM/C33BlockCases.lean	3405	10334
+37	67	Improved bounds in every plane block	Audit43.Binary.Eight.Early.TableProof.Across.push	BinaryMM/C32BlockTable.lean	3408	10156
+38	68	The rank-two threshold at eight	Audit43.Binary.Eight.Early.PlaneRise.EightCase.rank_test	BinaryMM/C34Flags.lean	1822	10450
+38	68	The rank-two threshold at eight	Audit43.Binary.Eight.Early.PlaneRise.EightCase.split	BinaryMM/C34Flags.lean	1831	10451
+39	70	The three rows on 34 positions	Audit43.Binary.Eight.Early.PlaneRise.EightCase.data	BinaryMM/C35Messages.lean	1405	10627
+39	70	The three rows on 34 positions	Audit43.Binary.Eight.Early.ThirtyFour.Rows.impossible	BinaryMM/C35Messages.lean	1975	10673
+40	70	Why a four-point entry is impossible	Audit43.Binary.Eight.Early.ThirtyFour.Rows.not_four	BinaryMM/C35Messages.lean	645	10555
+41	72	Charging distinct messages	Audit43.Binary.Eight.Early.ThirtyFour.Incident.charged	BinaryMM/C35Messages.lean	2506	10713
+42	73	The final count	Audit43.Binary.Eight.Early.ThirtyFour.Incident.impossible	BinaryMM/C35Messages.lean	2532	10714
+42	73	The final count	Audit43.Binary.Eight.Early.PlaneRise.Ready.plane10	BinaryMM/C35Messages.lean	2553	10715
+43	74	From thirteen to fifteen	Audit43.Binary.Eight.Early.Edge.Strong.lower15	BinaryMM/C36Cuts.lean	2156	10902
+44	80	Six and seven dimensions with six pivots	Audit43.Binary.Eight.Early.PlaneRise.Ready.min_six	BinaryMM/C37TenSupport.lean	70	10953
+44	80	Six and seven dimensions with six pivots	Audit43.Binary.Eight.Early.PlaneRise.Ready.min_seven	BinaryMM/C37TenSupport.lean	270	10963
+45	81	Seven dimensions opposite ten or eleven positions	Audit43.Binary.Eight.Early.PlaneRise.SevenCase.distance	BinaryMM/C37TenSupport.lean	811	11004
+45	81	Seven dimensions opposite ten or eleven positions	Audit43.Binary.Eight.Early.PlaneRise.SevenCase.five27	BinaryMM/C37TenSupport.lean	1197	11021
+46	83	How much can two checks leave?	Audit43.Binary.Eight.Early.PlaneRise.Checks.tail	BinaryMM/C37TenSupport.lean	1729	11065
+47	85	The rank-two threshold at ten	Audit43.Binary.Eight.Early.PlaneRise.TenCase.joint_cap	BinaryMM/C37TenSupport.lean	1955	11081
+48	86	Distance nine at twelve	Audit43.Binary.Eight.Early.PlaneRise.TwelveCase.distance	BinaryMM/C38Shortening.lean	2265	11240
+49	89	Eleven positions are impossible	Audit43.Binary.Eight.Early.PlaneRise.Ready.no_eleven	BinaryMM/C38Shortening.lean	3896	11340
+50	92	Excluding ten positions	Audit43.Binary.Eight.Early.PlaneRise.Ready.plane11	BinaryMM/C39TenCases.lean	4285	11741
+50	92	Excluding ten positions	Audit43.Binary.Eight.Early.PlaneRise.Ready.planes12	BinaryMM/C40Twelve.lean	29	11743
+51	97	Five dimensions need twenty-eight at twelve	Audit43.Binary.Eight.Early.PlaneRise.TwelveCase.need28	BinaryMM/C40Twelve.lean	1958	11815
+52	100	The unused positions at twelve	Audit43.Binary.Eight.Early.PlaneRise.Wing.run_high	BinaryMM/C42LastFlag.lean	2260	11968
+52	100	The unused positions at twelve	Audit43.Binary.Eight.Early.PlaneRise.Wing.no_twenty	BinaryMM/C42LastFlag.lean	2500	11978
+53	103	The first two gains five and three	Audit43.Binary.Eight.Early.PlaneRise.Wing.overlap	BinaryMM/C43LastCases.lean	440	12002
+54	105	The first two gains and the last one	Audit43.Binary.Eight.Early.PlaneRise.Wing.final_checks	BinaryMM/C43LastCases.lean	1608	12042
+54	105	The first two gains and the last one	Audit43.Binary.Eight.Early.PlaneRise.no_twelve	BinaryMM/C44Conclusion.lean	526	12071
+55	109	A projection that preserves input rank	Audit43.Binary.Eight.Early.Sixteen.support23	BinaryMM/C41LastPlanes.lean	109	11851
+55	109	A projection that preserves input rank	Audit43.Binary.Eight.Early.Sixteen.no_sixteen	BinaryMM/C41LastPlanes.lean	418	11872
+56	111	The last ruling planes and triples	Audit43.Binary.Eight.Early.Edge.Strong.lower16	BinaryMM/C40Twelve.lean	2607	11841
+56	111	The last ruling planes and triples	Audit43.Binary.Eight.Early.DualGain.no17	BinaryMM/C44Conclusion.lean	48	12049
+56	111	The last ruling planes and triples	Audit43.Binary.Eight.Early.DualGain.planes18	BinaryMM/C44Conclusion.lean	63	12050
+56	111	The last ruling planes and triples	Audit43.Binary.Eight.Early.DualGain.triples23	BinaryMM/C44Conclusion.lean	408	12064
+57	114	From two ruling bounds to the block estimates	Audit43.Binary.Eight.Early.TableProof.complete	BinaryMM/C33BlockCases.lean	3395	10333
+57	114	From two ruling bounds to the block estimates	Audit43.Binary.Eight.Early.TableProof.starters	BinaryMM/C33BlockCases.lean	3417	10336
+57	114	From two ruling bounds to the block estimates	Audit43.Binary.Eight.Global.rank43_of_rulings	BinaryMM/C33BlockCases.lean	3459	10340
+58	120	Ruling planes on 21 and 22 positions	Audit43.Binary.TwentyOne.four_in_three	BinaryMM/C06TwentyOne.lean	32	713
+58	120	Ruling planes on 21 and 22 positions	Audit43.Binary.Eight.Early.Raise.only_twenty	BinaryMM/C27ShortBlocks.lean	1672	9284
+58	120	Ruling planes on 21 and 22 positions	Audit43.Binary.TwentyTwo.Border.not_three	BinaryMM/C07TwentyTwo.lean	317	936
+59	121	Counting the unions of three supports	Audit43.Binary.Eight.Early.Raise.basis_cover	BinaryMM/C27ShortBlocks.lean	1596	9281
+59	121	Counting the unions of three supports	Audit43.Binary.Eight.Early.Raise.mixed	BinaryMM/C27ShortBlocks.lean	1828	9287
+59	121	Counting the unions of three supports	Audit43.Binary.Eight.Early.Raise.plane_both	BinaryMM/C27ShortBlocks.lean	1981	9290
+59	121	Counting the unions of three supports	Audit43.Binary.TwentyTwo.row22	BinaryMM/C07TwentyTwo.lean	376	937
+60	123	No nonzero word has weight below eight	Audit43.Binary.Eight.Early.six_from_four	BinaryMM/C27ShortBlocks.lean	1201	9257
+60	123	No nonzero word has weight below eight	Audit43.Binary.Eight.Early.Raise.plane_both	BinaryMM/C27ShortBlocks.lean	1981	9290
+60	123	No nonzero word has weight below eight	Audit43.Binary.Eight.Early.eight_from_six	BinaryMM/C26ShortWords.lean	3018	9104
+60	123	No nonzero word has weight below eight	Audit43.Binary.Eight.Early.eight_from_table	BinaryMM/C27ShortBlocks.lean	2001	9291
+61	131	The large neighbour at 22 has full width	Audit43.Binary.TwentyThree.Piece.coords	BinaryMM/C07TwentyTwo.lean	1963	1087
+61	131	The large neighbour at 22 has full width	Audit43.Binary.TwentyThree.Piece.fixed_test	BinaryMM/C07TwentyTwo.lean	2192	1100
+62	131	Four dimensions and two checks	Audit43.Binary.TwentyThree.WideFour.three_bad	BinaryMM/C07TwentyTwo.lean	568	956
+62	131	Four dimensions and two checks	Audit43.Binary.TwentyThree.Dark.impossible	BinaryMM/C07TwentyTwo.lean	875	985
+63	133	Two restrictions on the original labels	Audit43.Binary.TwentyThree.Axes.equal	BinaryMM/C07TwentyTwo.lean	1304	1040
+63	133	Two restrictions on the original labels	Audit43.Binary.TwentyThree.Sheet.isolate	BinaryMM/C07TwentyTwo.lean	1376	1044
+64	134	The count at full width	Audit43.Binary.TwentyThree.Sheet.tight_pair	BinaryMM/C07TwentyTwo.lean	1336	1043
+64	134	The count at full width	Audit43.Binary.TwentyThree.sheet22	BinaryMM/C07TwentyTwo.lean	1789	1065
+65	136	Rulings through a light test	Audit43.Binary.TwentyThree.shortest23	BinaryMM/C30RaisingPlanes.lean	388	9604
+66	136	The two neighbours of a weight-eight test	Audit43.Binary.Eight.Setup.high	BinaryMM/C08Light.lean	142	1161
+66	136	The two neighbours of a weight-eight test	Audit43.Binary.Eight.Setup.middle	BinaryMM/C08Light.lean	159	1162
+67	137	At most eleven exceptions	Audit43.Binary.Eight.Setup.long_count	BinaryMM/C08Light.lean	375	1177
+68	138	What the parity bit forces	Audit43.Binary.Eight.Quadratic.spectrum	BinaryMM/C08Light.lean	615	1201
+68	138	What the parity bit forces	Audit43.Binary.Eight.paddedQuadratic	BinaryMM/C08Light.lean	714	1209
+69	139	Four short transform rows	Audit43.Binary.Eight.Geo.single_formula	BinaryMM/C08Light.lean	1498	1321
+69	139	Four short transform rows	Audit43.Binary.Eight.Setup.no_eleven	BinaryMM/C08Light.lean	925	1243
+70	141	Counting the lifts	Audit43.Binary.Eight.Geo.Chart	BinaryMM/C08Light.lean	1666	1333
+70	141	Counting the lifts	Audit43.Binary.Eight.Rect.entry	BinaryMM/C08Light.lean	1013	1260
+71	142	The equality forced on eight positions	Audit43.Binary.Eight.line_average	BinaryMM/C08Light.lean	1132	1282
+71	142	The equality forced on eight positions	Audit43.Binary.Eight.Setup.ten_each	BinaryMM/C08Light.lean	1268	1299
+72	142	Small subspaces of the ten-dimensional neighbour	Audit43.Binary.Eight.Setup.triple_count	BinaryMM/C08Light.lean	2941	1470
+72	142	Small subspaces of the ten-dimensional neighbour	Audit43.Binary.Eight.Geo.spread_bound	BinaryMM/C09EquationPlanes.lean	230	1494
+73	144	Testing a specified quadratic	Audit43.Binary.Eight.Fixed.common_factor	BinaryMM/C09EquationPlanes.lean	592	1518
+73	144	Testing a specified quadratic	Audit43.Binary.Eight.Fixed.necessary	BinaryMM/C09EquationPlanes.lean	672	1523
+74	144	The plane of equations	Audit43.Binary.Eight.Coverage.frequency_all	BinaryMM/C13Ten.lean	1407	2433
+74	144	The plane of equations	Audit43.Binary.Eight.Coverage.force_atoms	BinaryMM/C14Charts.lean	3464	3157
+75	147	Two ways to use the weights	Audit43.Binary.Eight.Coverage.Prices.force_bonus	BinaryMM/C09EquationPlanes.lean	1046	1559
+75	147	Two ways to use the weights	Audit43.Binary.Eight.Coverage.PriceList.table_valid	BinaryMM/C14Charts.lean	2645	3070
+76	148	Averaging over a few shifts	Audit43.Binary.Eight.Coverage.shift_check	BinaryMM/C14Charts.lean	66	2639
+76	148	Averaging over a few shifts	Audit43.Binary.Eight.Coverage.abs_guard	BinaryMM/C13Ten.lean	1884	2485
+77	148	The remaining spectra	Audit43.Binary.Eight.Coverage.alternatives	BinaryMM/C09EquationPlanes.lean	841	1535
+77	148	The remaining spectra	Audit43.Binary.Eight.Coverage.pair_support	BinaryMM/C12LastRow.lean	2295	2251
+78	151	The last column tests	Audit43.Binary.Eight.Coverage.Search.seven_checked	BinaryMM/C15Prices.lean	5750	3842
+78	151	The last column tests	Audit43.Binary.Eight.Coverage.Search.full_cover	BinaryMM/C15Prices.lean	5759	3843
+79	153	A pair of invertible tests	Audit43.Binary.Eight.InvPair.prescribed	BinaryMM/C11Invertibles.lean	1424	1983
+79	153	A pair of invertible tests	Audit43.Binary.Eight.InvPair.profile	BinaryMM/C11Invertibles.lean	1902	2009
+80	154	Counting disjoint invertibles	Audit43.Binary.Eight.Block.count_pairs	BinaryMM/C09EquationPlanes.lean	1618	1634
+81	156	The support of four and five dimensions	Audit43.Binary.Eight.InvPair.four_space	BinaryMM/C11Invertibles.lean	917	1959
+81	156	The support of four and five dimensions	Audit43.Binary.Eight.InvPair.five_space	BinaryMM/C11Invertibles.lean	1063	1966
+82	158	Small sets of invertibles	Audit43.Binary.Eight.InvPair.small	BinaryMM/C11Invertibles.lean	489	1932
+82	158	Small sets of invertibles	Audit43.Binary.Eight.InvPair.profile	BinaryMM/C11Invertibles.lean	1902	2009
+83	159	Two counts for the same subspace	Audit43.Binary.Eight.Global.LocalData.loss_fourteen	BinaryMM/C18Seven.lean	1154	5281
+84	161	Using the second moment	Audit43.Binary.Eight.Block.of_bias	BinaryMM/C09EquationPlanes.lean	1456	1610
+84	161	Using the second moment	Audit43.Binary.Eight.Block.lower_to_limit	BinaryMM/C09EquationPlanes.lean	1493	1615
+85	162	Pairing the fifteen directions	Audit43.Binary.Eight.Block.least_direction	BinaryMM/C09EquationPlanes.lean	1776	1642
+86	163	Excluding a full square	Audit43.Binary.Eight.Block.Model.exclude_three	BinaryMM/C10Rectangles.lean	3238	1866
+86	163	Excluding a full square	Audit43.Binary.Eight.Block.Model.no_square	BinaryMM/C11Invertibles.lean	2065	2017
+87	165	The last type and its three rows	Audit43.Binary.Eight.Rect.Formal.cost26	BinaryMM/C23Growth.lean	1813	8447
+87	165	The last type and its three rows	Audit43.Binary.Eight.Rect.support33	BinaryMM/C22SevenChecks.lean	2897	8264
+87	165	The last type and its three rows	Audit43.Binary.Eight.RowEnd.count_rows	BinaryMM/C12LastRow.lean	207	2060
+87	165	The last type and its three rows	Audit43.Binary.Eight.RowEnd.square_chart	BinaryMM/C12LastRow.lean	2200	2246
+88	168	Six hits from a single hit	Audit43.Binary.Eight.RowEnd.six_hits	BinaryMM/C12LastRow.lean	473	2075
+89	168	A short sum of characters	Audit43.Binary.Eight.RowEnd.signal_out	BinaryMM/C12LastRow.lean	748	2099
+89	168	A short sum of characters	Audit43.Binary.Eight.RowEnd.mass_bound	BinaryMM/C12LastRow.lean	870	2111
+90	170	No rank-one test has weight nine	Audit43.Binary.Eight.Light.skip_nine	BinaryMM/C16Local.lean	1344	4032
+91	173	One argument for weights ten and eleven	Audit43.Binary.Eight.Light.Later.eleven_points	BinaryMM/C16Local.lean	2177	4084
+91	173	One argument for weights ten and eleven	Audit43.Binary.Eight.NinePrice.raise_twelve_local	BinaryMM/C22SevenChecks.lean	3063	8271
+92	176	The last two blocks at ten and eleven	Audit43.Binary.Eight.Rect.support33	BinaryMM/C22SevenChecks.lean	2897	8264
+92	176	The last two blocks at ten and eleven	Audit43.Binary.Eight.NinePrice.raise_twelve_local	BinaryMM/C22SevenChecks.lean	3063	8271
+93	176	Twelve and thirteen use the same weights	Audit43.Binary.Eight.Light.Later.active_seven	BinaryMM/C16Local.lean	3339	4147
+93	176	Twelve and thirteen use the same weights	Audit43.Binary.Eight.Light.Later.seven	BinaryMM/C16Local.lean	3369	4151
+94	178	Seven dimensions off a rank-one word	Audit43.Binary.Eight.ShortPair.two_exceptions	BinaryMM/C17Weighted.lean	6354	5170
+94	178	Seven dimensions off a rank-one word	Audit43.Binary.Eight.Global.three_atoms	BinaryMM/C19Covers.lean	508	5515
+95	183	Seven dimensions inside a square	Audit43.Binary.Eight.SquareLate.not_seventeen	BinaryMM/C18Seven.lean	3084	5446
+96	185	One global count	Audit43.Binary.Eight.Global.local_s	BinaryMM/C17Weighted.lean	5947	5152
+96	185	One global count	Audit43.Binary.Eight.Global.Five.exclude	BinaryMM/C30RaisingPlanes.lean	566	9621
+97	188	The lower bound of 43	Audit43.Binary.rank43	BinaryMM/C44Conclusion.lean	535	12072
+97	188	The lower bound of 43	Audit43.Binary.matrix_multiplication	BinaryMM/C44Conclusion.lean	573	12076
+97	188	The lower bound of 43	BinaryMM.coefficient_bound	BinaryMM.lean	36	0
