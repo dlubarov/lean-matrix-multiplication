@@ -1,3 +1,0 @@
-734 terminals {'block': 2, 'price': 686, 'square': 17, 'six': 29}
-Minimum gaps at 14 and higher 2 16 maximum price 14
-Verified all 249 × 255 extensions, including 22007 explicit substitutions.

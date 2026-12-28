@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the manuscript to Lean · Binary 4 × 4 multiplication</title>
+<style>
+:root {color-scheme:light dark; --paper:#fcfbf8;--ink:#1c2c36;--muted:#53636b;
+ --accent:#005c68;--soft:#e7efec;--line:#d6dad7;--warm:#8b431e;}
+*{box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--paper:#151e24;--ink:#edf2f6;--muted:#b8c2ce;--warm:#ffb083;--accent:#8cd9dd;--soft:#253a44;--line:#39464e}}
+body{background:var(--paper); color:var(--ink); font:16px/1.53 system-ui,sans-serif; max-width:1110px;margin:auto;padding:2.2rem 5vw 5rem;}
+h1,h2,h3{font:normal 2.7rem/1.12 Georgia,serif;margin:.9rem 0;letter-spacing:-.015em}
+h2{font-size:1.9rem} h3{font-size:1.29rem;margin:.05rem 0 .3rem}
+a {color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover,a:focus{text-decoration:underline 2px;color:var(--warm)}
+p{max-width:74ch;margin:.72rem 0}
+.kicker,b{letter-spacing:.1em;color:var(--warm);font-weight:650;font-size:.8rem}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:.38rem 1rem;margin:1.7rem 0 2.5rem;padding:1.2rem 0;border-block:1px solid var(--line)}
+nav a{text-decoration:none}
+nav span{color:var(--muted);display:inline-block;min-width:2.4em;font-variant-numeric:tabular-nums}
+section{margin:2.7rem 0}
+section header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;border-bottom:2px solid var(--ink)}
+article{display:grid;grid-template-columns:4fr 5fr;gap:1.5rem;border-bottom:1px solid var(--line);padding:1em .12em}
+article:target{background-color:var(--soft)}
+small,.dim{color:var(--muted);font-size:.84rem}
+code{font: .94rem ui-monospace,Monaco,Consolas,monospace}
+ul{list-style:none;margin:0;padding:0} li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.1rem 0}
+li a{overflow-wrap:anywhere}
+li small{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:750px){body{padding:1.2rem 5vw 3rem}nav,article{grid-template-columns:1fr}article{gap:.55rem}
+h1{font-size:2rem} h2{font-size:1.6rem} code{font-size:.85rem} li small{font-size:.76rem}}
+@media print{body{padding:0;font-size:10pt}article,header{break-inside:avoid}section header{break-after:avoid}}
+</style>
+</head><body>
+<header id="top">
+<p class="kicker">BINARY MATRIX MULTIPLICATION &nbsp; / &nbsp; 4 × 4</p>
+<h1>From the manuscript to Lean</h1>
+<p>Choose a section to open the <a href="Binary43_book.pdf">manuscript</a> at its first page.
+Choose a declaration to see its Lean proof and dependencies in the <a href="ProofIndex.html">proof index</a>.
+The numbers alongside it give its chapter and line.</p>
+<p>These are the closest formal arguments. Lean proves the cases of §2 needed for the theorem.
+Its order of exclusions differs in §§57–60. The <a href="BinaryMM.pdf">guide</a> explains both routes.</p>
+<p class="dim">Use your browser’s Find command to search by name.
+The <a href="Locations.tsv">location table</a> gives the full names and file paths.</p>
+</header>
+
+<nav aria-label="Parts">
+<a href="#partI"><span>I</span>The trace formula and local costs</a>
+<a href="#partII"><span>II</span>From eighteen positions to twenty-one</a>
+<a href="#partIII"><span>III</span>Unconditional support bounds</a>
+<a href="#partIV"><span>IV</span>Small planes and the first flag bounds</a>
+<a href="#partV"><span>V</span>Ten, eleven and twelve positions</a>
+<a href="#partVI"><span>VI</span>The last short planes and triples</a>
+<a href="#partVII"><span>VII</span>Short words and the last two planes</a>
+<a href="#partVIII"><span>VIII</span>A word of weight eight</a>
+<a href="#partIX"><span>IX</span>Finishing eight and excluding nine</a>
+<a href="#partX"><span>X</span>The last weights and the global count</a>
+</nav><main>
+<section id="partI"><header><h2>I &ensp; The trace formula and local costs</h2><a href="#top">Contents</a></header>
+<article id="s1"><div><h3><a href="Binary43_book.pdf#page=5">1. Three lists of words</a></h3><small>Page 5</small></div><ul>
+<li><a title="Audit43.Binary.Nineteen.Start18" href="ProofIndex.html#507"><code>Nineteen.Start18</code></a><small>C04 &nbsp; 101</small></li>
+<li><a title="Audit43.Binary.Eighteen.from_eighteen" href="ProofIndex.html#9601"><code>Eighteen.from_eighteen</code></a><small>C30 &nbsp; 317</small></li>
+</ul></article>
+<article id="s2"><div><h3><a href="Binary43_book.pdf#page=5">2. The cost of four extra dimensions</a></h3><small>Page 5</small></div><ul>
+<li><a title="Audit43.Growth.common5" href="ProofIndex.html#8410"><code>Growth.common5</code></a><small>C23 &nbsp; 1,272</small></li>
+<li><a title="Audit43.Binary.Eight.Early.FrobeniusRows.six_extra" href="ProofIndex.html#9589"><code>FrobeniusRows.six_extra</code></a><small>C29 &nbsp; 2,936</small></li>
+<li><a title="Audit43.Binary.Eight.Early.FrobeniusRows.eight_extra" href="ProofIndex.html#9588"><code>FrobeniusRows.eight_extra</code></a><small>C29 &nbsp; 2,931</small></li>
+<li><a title="Audit43.Binary.Eight.Early.SquareGrowth.sq22" href="ProofIndex.html#8715"><code>SquareGrowth.sq22</code></a><small>C24 &nbsp; 3,349</small></li>
+<li><a title="Audit43.Binary.Eight.Rect.Formal.cost26" href="ProofIndex.html#8447"><code>Formal.cost26</code></a><small>C23 &nbsp; 1,813</small></li>
+</ul></article>
+<article id="s3"><div><h3><a href="Binary43_book.pdf#page=11">3. The space off a plane</a></h3><small>Page 11</small></div><ul>
+<li><a title="Audit43.neighbours" href="ProofIndex.html#41"><code>Audit43.neighbours</code></a><small>C01 &nbsp; 577</small></li>
+<li><a title="Audit43.Binary.Twenty.to_square" href="ProofIndex.html#256"><code>Twenty.to_square</code></a><small>C02 &nbsp; 212</small></li>
+</ul></article>
+<article id="s4"><div><h3><a href="Binary43_book.pdf#page=12">4. Equality in the four-column bound</a></h3><small>Page 12</small></div><ul>
+<li><a title="Audit43.Binary.Costing.shorten" href="ProofIndex.html#139"><code>Costing.shorten</code></a><small>C01 &nbsp; 1,998</small></li>
+<li><a title="Audit43.Binary.Expansion.descent" href="ProofIndex.html#113"><code>Expansion.descent</code></a><small>C01 &nbsp; 1,758</small></li>
+</ul></article>
+<article id="s5"><div><h3><a href="Binary43_book.pdf#page=14">5. How many positions can a subspace use?</a></h3><small>Page 14</small></div><ul>
+<li><a title="Audit43.Binary.Costing.local_pays" href="ProofIndex.html#318"><code>Costing.local_pays</code></a><small>C02 &nbsp; 1,335</small></li>
+<li><a title="Audit43.Binary.Costing.support_cost" href="ProofIndex.html#319"><code>Costing.support_cost</code></a><small>C02 &nbsp; 1,368</small></li>
+</ul></article>
+</section>
+<section id="partII"><header><h2>II &ensp; From eighteen positions to twenty-one</h2><a href="#top">Contents</a></header>
+<article id="s6"><div><h3><a href="Binary43_book.pdf#page=16">6. The equality lemma</a></h3><small>Page 16</small></div><ul>
+<li><a title="Audit43.Binary.Expansion.classify" href="ProofIndex.html#241"><code>Expansion.classify</code></a><small>C02 &nbsp; 119</small></li>
+<li><a title="Audit43.Binary.Expansion.one_column" href="ProofIndex.html#114"><code>Expansion.one_column</code></a><small>C01 &nbsp; 1,801</small></li>
+</ul></article>
+<article id="s7"><div><h3><a href="Binary43_book.pdf#page=17">7. Preserving a test&#x27;s image line</a></h3><small>Page 17</small></div><ul>
+<li><a title="Audit43.Binary.Expansion.classify" href="ProofIndex.html#241"><code>Expansion.classify</code></a><small>C02 &nbsp; 119</small></li>
+</ul></article>
+<article id="s8"><div><h3><a href="Binary43_book.pdf#page=18">8. The witness of width two</a></h3><small>Page 18</small></div><ul>
+<li><a title="Audit43.Binary.Costing.flat_blocks" href="ProofIndex.html#308"><code>Costing.flat_blocks</code></a><small>C02 &nbsp; 1,152</small></li>
+<li><a title="Audit43.Binary.Costing.restore_outputs" href="ProofIndex.html#311"><code>Costing.restore_outputs</code></a><small>C02 &nbsp; 1,210</small></li>
+</ul></article>
+<article id="s9"><div><h3><a href="Binary43_book.pdf#page=19">9. Completing the splitting lemma</a></h3><small>Page 19</small></div><ul>
+<li><a title="Audit43.Binary.Expansion.Grid.protects" href="ProofIndex.html#283"><code>Grid.protects</code></a><small>C02 &nbsp; 626</small></li>
+<li><a title="Audit43.Binary.Costing.splitting" href="ProofIndex.html#313"><code>Costing.splitting</code></a><small>C02 &nbsp; 1,258</small></li>
+</ul></article>
+<article id="s10"><div><h3><a href="Binary43_book.pdf#page=20">10. A repeated label in the square</a></h3><small>Page 20</small></div><ul>
+<li><a title="Audit43.Binary.Twenty.on_double" href="ProofIndex.html#341"><code>Twenty.on_double</code></a><small>C02 &nbsp; 1,716</small></li>
+<li><a title="Audit43.Binary.Twenty.distinct_square" href="ProofIndex.html#348"><code>Twenty.distinct_square</code></a><small>C02 &nbsp; 1,892</small></li>
+</ul></article>
+<article id="s11"><div><h3><a href="Binary43_book.pdf#page=20">11. At least four invertible matrices</a></h3><small>Page 20</small></div><ul>
+<li><a title="Audit43.Binary.Square.regular" href="ProofIndex.html#371"><code>Square.regular</code></a><small>C03 &nbsp; 185</small></li>
+<li><a title="Audit43.Binary.Square.full_parity" href="ProofIndex.html#389"><code>Square.full_parity</code></a><small>C03 &nbsp; 507</small></li>
+</ul></article>
+<article id="s12"><div><h3><a href="Binary43_book.pdf#page=22">12. Six invertibles and eighteen labels</a></h3><small>Page 22</small></div><ul>
+<li><a title="Audit43.Binary.Square.matrix_hits" href="ProofIndex.html#410"><code>Square.matrix_hits</code></a><small>C03 &nbsp; 887</small></li>
+<li><a title="Audit43.Binary.Square.Pattern.cells" href="ProofIndex.html#436"><code>Pattern.cells</code></a><small>C03 &nbsp; 1,043</small></li>
+</ul></article>
+<article id="s13"><div><h3><a href="Binary43_book.pdf#page=23">13. A row of three rank-two matrices</a></h3><small>Page 23</small></div><ul>
+<li><a title="Audit43.Binary.Square.all_twos" href="ProofIndex.html#444"><code>Square.all_twos</code></a><small>C03 &nbsp; 1,195</small></li>
+<li><a title="Audit43.Binary.Square.guard_of_tight" href="ProofIndex.html#494"><code>Square.guard_of_tight</code></a><small>C03 &nbsp; 1,639</small></li>
+</ul></article>
+<article id="s14"><div><h3><a href="Binary43_book.pdf#page=24">14. Three image planes are impossible</a></h3><small>Page 24</small></div><ul>
+<li><a title="Audit43.Binary.Square.Pencil.no_triangle" href="ProofIndex.html#467"><code>Pencil.no_triangle</code></a><small>C03 &nbsp; 1,427</small></li>
+<li><a title="Audit43.Binary.Square.no_distinct" href="ProofIndex.html#500"><code>Square.no_distinct</code></a><small>C03 &nbsp; 1,732</small></li>
+</ul></article>
+<article id="s15"><div><h3><a href="Binary43_book.pdf#page=24">15. From planes to full rulings</a></h3><small>Page 24</small></div><ul>
+<li><a title="Audit43.Binary.no_twenty_seven" href="ProofIndex.html#186"><code>Binary.no_twenty_seven</code></a><small>C01 &nbsp; 2,593</small></li>
+<li><a title="Audit43.Binary.planes_force_full" href="ProofIndex.html#189"><code>Binary.planes_force_full</code></a><small>C01 &nbsp; 2,696</small></li>
+</ul></article>
+<article id="s16"><div><h3><a href="Binary43_book.pdf#page=27">16. Nineteen positions and a local obstruction</a></h3><small>Page 27</small></div><ul>
+<li><a title="Audit43.Binary.Nineteen.before_edge" href="ProofIndex.html#541"><code>Nineteen.before_edge</code></a><small>C04 &nbsp; 668</small></li>
+<li><a title="Audit43.Binary.Nineteen.contains_plane" href="ProofIndex.html#520"><code>Nineteen.contains_plane</code></a><small>C04 &nbsp; 314</small></li>
+<li><a title="Audit43.Binary.Nineteen.no_low_image" href="ProofIndex.html#546"><code>Nineteen.no_low_image</code></a><small>C04 &nbsp; 797</small></li>
+<li><a title="Audit43.Binary.Nineteen.six_off" href="ProofIndex.html#9590"><code>Nineteen.six_off</code></a><small>C30 &nbsp; 23</small></li>
+</ul></article>
+<article id="s17"><div><h3><a href="Binary43_book.pdf#page=30">17. The four-dimensional bound is automatic</a></h3><small>Page 30</small></div><ul>
+<li><a title="Audit43.Binary.Nineteen.can_kill" href="ProofIndex.html#548"><code>Nineteen.can_kill</code></a><small>C05 &nbsp; 24</small></li>
+<li><a title="Audit43.Binary.Nineteen.retain_cost" href="ProofIndex.html#549"><code>Nineteen.retain_cost</code></a><small>C05 &nbsp; 83</small></li>
+</ul></article>
+<article id="s18"><div><h3><a href="Binary43_book.pdf#page=32">18. Eighteen positions and the second plane</a></h3><small>Page 32</small></div><ul>
+<li><a title="Audit43.Binary.Eighteen.upper_six" href="ProofIndex.html#9596"><code>Eighteen.upper_six</code></a><small>C30 &nbsp; 188</small></li>
+<li><a title="Audit43.Binary.Eighteen.label_conflict" href="ProofIndex.html#691"><code>Eighteen.label_conflict</code></a><small>C05 &nbsp; 2,769</small></li>
+<li><a title="Audit43.Binary.Eighteen.thin_eighteen" href="ProofIndex.html#694"><code>Eighteen.thin_eighteen</code></a><small>C05 &nbsp; 2,912</small></li>
+<li><a title="Audit43.Binary.Eighteen.gap_code" href="ProofIndex.html#709"><code>Eighteen.gap_code</code></a><small>C05 &nbsp; 3,098</small></li>
+<li><a title="Audit43.Binary.Eighteen.no_second" href="ProofIndex.html#710"><code>Eighteen.no_second</code></a><small>C05 &nbsp; 3,141</small></li>
+</ul></article>
+<article id="s19"><div><h3><a href="Binary43_book.pdf#page=34">19. Recovering the deleted positions</a></h3><small>Page 34</small></div><ul>
+<li><a title="Audit43.Binary.Boundary.pivot_identity" href="ProofIndex.html#656"><code>Boundary.pivot_identity</code></a><small>C05 &nbsp; 2,055</small></li>
+<li><a title="Audit43.Binary.Boundary.global_reduce" href="ProofIndex.html#657"><code>Boundary.global_reduce</code></a><small>C05 &nbsp; 2,087</small></li>
+</ul></article>
+<article id="s20"><div><h3><a href="Binary43_book.pdf#page=35">20. The eight positions missing a three-space</a></h3><small>Page 35</small></div><ul>
+<li><a title="Audit43.Binary.Boundary.coordinates" href="ProofIndex.html#585"><code>Boundary.coordinates</code></a><small>C05 &nbsp; 934</small></li>
+<li><a title="Audit43.Binary.Boundary.no_rectangle" href="ProofIndex.html#604"><code>Boundary.no_rectangle</code></a><small>C05 &nbsp; 1,185</small></li>
+</ul></article>
+<article id="s21"><div><h3><a href="Binary43_book.pdf#page=36">21. A space determined by its values</a></h3><small>Page 36</small></div><ul>
+<li><a title="Audit43.Binary.Boundary.Groups.tight" href="ProofIndex.html#632"><code>Groups.tight</code></a><small>C05 &nbsp; 1,529</small></li>
+<li><a title="Audit43.Binary.Boundary.Groups.reflective" href="ProofIndex.html#639"><code>Groups.reflective</code></a><small>C05 &nbsp; 1,649</small></li>
+</ul></article>
+<article id="s22"><div><h3><a href="Binary43_book.pdf#page=38">22. Returning to the original twenty positions</a></h3><small>Page 38</small></div><ul>
+<li><a title="Audit43.Binary.Boundary.Groups.relation" href="ProofIndex.html#651"><code>Groups.relation</code></a><small>C05 &nbsp; 1,915</small></li>
+<li><a title="Audit43.Binary.Boundary.sum_rates" href="ProofIndex.html#647"><code>Boundary.sum_rates</code></a><small>C05 &nbsp; 1,782</small></li>
+</ul></article>
+</section>
+<section id="partIII"><header><h2>III &ensp; Unconditional support bounds</h2><a href="#top">Contents</a></header>
+<article id="s23"><div><h3><a href="Binary43_book.pdf#page=40">23. The first unconditional support bounds</a></h3><small>Page 40</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.SquareGrowth.full_rulings" href="ProofIndex.html#8716"><code>SquareGrowth.full_rulings</code></a><small>C24 &nbsp; 3,366</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Weak.supports" href="ProofIndex.html#8685"><code>Weak.supports</code></a><small>C24 &nbsp; 2,932</small></li>
+</ul></article>
+<article id="s24"><div><h3><a href="Binary43_book.pdf#page=41">24. Nine dimensions on a short support</a></h3><small>Page 41</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Weak.nine27" href="ProofIndex.html#8711"><code>Weak.nine27</code></a><small>C24 &nbsp; 3,248</small></li>
+<li><a title="Audit43.Binary.Eight.Early.WideGrowth.supports27" href="ProofIndex.html#8717"><code>WideGrowth.supports27</code></a><small>C24 &nbsp; 3,388</small></li>
+</ul></article>
+<article id="s25"><div><h3><a href="Binary43_book.pdf#page=42">25. Ruling triples need seventeen positions</a></h3><small>Page 42</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Weak.no_fifteen" href="ProofIndex.html#8775"><code>Weak.no_fifteen</code></a><small>C25 &nbsp; 938</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Weak.no_sixteen" href="ProofIndex.html#8674"><code>Weak.no_sixteen</code></a><small>C24 &nbsp; 2,798</small></li>
+<li><a title="Audit43.Binary.Eight.Early.WideGrowth.rules" href="ProofIndex.html#8782"><code>WideGrowth.rules</code></a><small>C25 &nbsp; 1,045</small></li>
+<li><a title="Audit43.Binary.Eight.Early.WideGrowth.block_table" href="ProofIndex.html#8783"><code>WideGrowth.block_table</code></a><small>C25 &nbsp; 1,048</small></li>
+</ul></article>
+<article id="s26"><div><h3><a href="Binary43_book.pdf#page=45">26. The two short rulings</a></h3><small>Page 45</small></div><ul>
+<li><a title="Audit43.neighbours" href="ProofIndex.html#41"><code>Audit43.neighbours</code></a><small>C01 &nbsp; 577</small></li>
+<li><a title="Audit43.Binary.Eight.Early.BroadGrowth.broad30" href="ProofIndex.html#9353"><code>BroadGrowth.broad30</code></a><small>C28 &nbsp; 1,016</small></li>
+<li><a title="Audit43.Binary.Eight.Early.BroadGrowth.broad32" href="ProofIndex.html#9354"><code>BroadGrowth.broad32</code></a><small>C28 &nbsp; 1,020</small></li>
+</ul></article>
+<article id="s27"><div><h3><a href="Binary43_book.pdf#page=48">27. Eight dimensions in a three by three square</a></h3><small>Page 48</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.SquarePrice.square24" href="ProofIndex.html#9519"><code>SquarePrice.square24</code></a><small>C29 &nbsp; 1,250</small></li>
+</ul></article>
+<article id="s28"><div><h3><a href="Binary43_book.pdf#page=49">28. Splitting at seventeen and twenty-two</a></h3><small>Page 49</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Advance.triples18" href="ProofIndex.html#9567"><code>Advance.triples18</code></a><small>C29 &nbsp; 2,272</small></li>
+<li><a title="Audit43.Binary.Eight.Early.FullSupport.split22" href="ProofIndex.html#9573"><code>FullSupport.split22</code></a><small>C29 &nbsp; 2,429</small></li>
+<li><a title="Audit43.Binary.Eight.Early.FullSupport.full23" href="ProofIndex.html#9634"><code>FullSupport.full23</code></a><small>C31 &nbsp; 174</small></li>
+</ul></article>
+<article id="s29"><div><h3><a href="Binary43_book.pdf#page=51">29. What a projected word can miss</a></h3><small>Page 51</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.flipped_rate" href="ProofIndex.html#8450"><code>Early.flipped_rate</code></a><small>C23 &nbsp; 1,961</small></li>
+</ul></article>
+<article id="s30"><div><h3><a href="Binary43_book.pdf#page=53">30. A binary word from nine positions</a></h3><small>Page 53</small></div><ul>
+<li><a title="Audit43.Growth.growth6" href="ProofIndex.html#8794"><code>Growth.growth6</code></a><small>C25 &nbsp; 1,298</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Puncture.length33" href="ProofIndex.html#9383"><code>Puncture.length33</code></a><small>C28 &nbsp; 1,772</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Advance.small_plane" href="ProofIndex.html#9568"><code>Advance.small_plane</code></a><small>C29 &nbsp; 2,286</small></li>
+</ul></article>
+<article id="s31"><div><h3><a href="Binary43_book.pdf#page=54">31. A full ruling needs twenty-four positions</a></h3><small>Page 54</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.NextFull.full24" href="ProofIndex.html#9735"><code>NextFull.full24</code></a><small>C31 &nbsp; 1,686</small></li>
+</ul></article>
+</section>
+<section id="partIV"><header><h2>IV &ensp; Small planes and the first flag bounds</h2><a href="#top">Contents</a></header>
+<article id="s32"><div><h3><a href="Binary43_book.pdf#page=56">32. Four dimensions inside the full neighbour</a></h3><small>Page 56</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.ShortFour.four23" href="ProofIndex.html#9754"><code>ShortFour.four23</code></a><small>C31 &nbsp; 2,338</small></li>
+<li><a title="Audit43.Binary.Eight.Early.ShortFour.higher21" href="ProofIndex.html#9757"><code>ShortFour.higher21</code></a><small>C31 &nbsp; 2,388</small></li>
+</ul></article>
+<article id="s33"><div><h3><a href="Binary43_book.pdf#page=58">33. The next dimension in the full neighbour</a></h3><small>Page 58</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.FullFive.five27" href="ProofIndex.html#10245"><code>FullFive.five27</code></a><small>C33 &nbsp; 1,542</small></li>
+<li><a title="Audit43.Binary.Eight.Early.TableProof.Change.compressed" href="ProofIndex.html#10169"><code>Change.compressed</code></a><small>C33 &nbsp; 203</small></li>
+</ul></article>
+<article id="s34"><div><h3><a href="Binary43_book.pdf#page=60">34. Ruling triples through twenty</a></h3><small>Page 60</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Edge.Setting.triples19" href="ProofIndex.html#9838"><code>Setting.triples19</code></a><small>C31 &nbsp; 3,640</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Edge.Setting.lower20" href="ProofIndex.html#9860"><code>Setting.lower20</code></a><small>C31 &nbsp; 4,201</small></li>
+</ul></article>
+<article id="s35"><div><h3><a href="Binary43_book.pdf#page=63">35. Two short arguments at 27</a></h3><small>Page 63</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.TableProof.post27" href="ProofIndex.html#10324"><code>TableProof.post27</code></a><small>C33 &nbsp; 3,161</small></li>
+</ul></article>
+<article id="s36"><div><h3><a href="Binary43_book.pdf#page=65">36. The full neighbour must use all 34 positions</a></h3><small>Page 65</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.FullThirtyThree.length34" href="ProofIndex.html#10398"><code>FullThirtyThree.length34</code></a><small>C34 &nbsp; 887</small></li>
+</ul></article>
+<article id="s37"><div><h3><a href="Binary43_book.pdf#page=67">37. Improved bounds in every plane block</a></h3><small>Page 67</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.TableProof.Data.table" href="ProofIndex.html#10334"><code>Data.table</code></a><small>C33 &nbsp; 3,405</small></li>
+<li><a title="Audit43.Binary.Eight.Early.TableProof.Across.push" href="ProofIndex.html#10156"><code>Across.push</code></a><small>C32 &nbsp; 3,408</small></li>
+</ul></article>
+<article id="s38"><div><h3><a href="Binary43_book.pdf#page=68">38. The rank-two threshold at eight</a></h3><small>Page 68</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.EightCase.rank_test" href="ProofIndex.html#10450"><code>EightCase.rank_test</code></a><small>C34 &nbsp; 1,822</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.EightCase.split" href="ProofIndex.html#10451"><code>EightCase.split</code></a><small>C34 &nbsp; 1,831</small></li>
+</ul></article>
+<article id="s39"><div><h3><a href="Binary43_book.pdf#page=70">39. The three rows on 34 positions</a></h3><small>Page 70</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.EightCase.data" href="ProofIndex.html#10627"><code>EightCase.data</code></a><small>C35 &nbsp; 1,405</small></li>
+<li><a title="Audit43.Binary.Eight.Early.ThirtyFour.Rows.impossible" href="ProofIndex.html#10673"><code>Rows.impossible</code></a><small>C35 &nbsp; 1,975</small></li>
+</ul></article>
+<article id="s40"><div><h3><a href="Binary43_book.pdf#page=70">40. Why a four-point entry is impossible</a></h3><small>Page 70</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.ThirtyFour.Rows.not_four" href="ProofIndex.html#10555"><code>Rows.not_four</code></a><small>C35 &nbsp; 645</small></li>
+</ul></article>
+<article id="s41"><div><h3><a href="Binary43_book.pdf#page=72">41. Charging distinct messages</a></h3><small>Page 72</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.ThirtyFour.Incident.charged" href="ProofIndex.html#10713"><code>Incident.charged</code></a><small>C35 &nbsp; 2,506</small></li>
+</ul></article>
+<article id="s42"><div><h3><a href="Binary43_book.pdf#page=73">42. The final count</a></h3><small>Page 73</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.ThirtyFour.Incident.impossible" href="ProofIndex.html#10714"><code>Incident.impossible</code></a><small>C35 &nbsp; 2,532</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Ready.plane10" href="ProofIndex.html#10715"><code>Ready.plane10</code></a><small>C35 &nbsp; 2,553</small></li>
+</ul></article>
+<article id="s43"><div><h3><a href="Binary43_book.pdf#page=74">43. From thirteen to fifteen</a></h3><small>Page 74</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Edge.Strong.lower15" href="ProofIndex.html#10902"><code>Strong.lower15</code></a><small>C36 &nbsp; 2,156</small></li>
+</ul></article>
+</section>
+<section id="partV"><header><h2>V &ensp; Ten, eleven and twelve positions</h2><a href="#top">Contents</a></header>
+<article id="s44"><div><h3><a href="Binary43_book.pdf#page=80">44. Six and seven dimensions with six pivots</a></h3><small>Page 80</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Ready.min_six" href="ProofIndex.html#10953"><code>Ready.min_six</code></a><small>C37 &nbsp; 70</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Ready.min_seven" href="ProofIndex.html#10963"><code>Ready.min_seven</code></a><small>C37 &nbsp; 270</small></li>
+</ul></article>
+<article id="s45"><div><h3><a href="Binary43_book.pdf#page=81">45. Seven dimensions opposite ten or eleven positions</a></h3><small>Page 81</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.SevenCase.distance" href="ProofIndex.html#11004"><code>SevenCase.distance</code></a><small>C37 &nbsp; 811</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.SevenCase.five27" href="ProofIndex.html#11021"><code>SevenCase.five27</code></a><small>C37 &nbsp; 1,197</small></li>
+</ul></article>
+<article id="s46"><div><h3><a href="Binary43_book.pdf#page=83">46. How much can two checks leave?</a></h3><small>Page 83</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Checks.tail" href="ProofIndex.html#11065"><code>Checks.tail</code></a><small>C37 &nbsp; 1,729</small></li>
+</ul></article>
+<article id="s47"><div><h3><a href="Binary43_book.pdf#page=85">47. The rank-two threshold at ten</a></h3><small>Page 85</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.TenCase.joint_cap" href="ProofIndex.html#11081"><code>TenCase.joint_cap</code></a><small>C37 &nbsp; 1,955</small></li>
+</ul></article>
+<article id="s48"><div><h3><a href="Binary43_book.pdf#page=86">48. Distance nine at twelve</a></h3><small>Page 86</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.TwelveCase.distance" href="ProofIndex.html#11240"><code>TwelveCase.distance</code></a><small>C38 &nbsp; 2,265</small></li>
+</ul></article>
+<article id="s49"><div><h3><a href="Binary43_book.pdf#page=89">49. Eleven positions are impossible</a></h3><small>Page 89</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Ready.no_eleven" href="ProofIndex.html#11340"><code>Ready.no_eleven</code></a><small>C38 &nbsp; 3,896</small></li>
+</ul></article>
+<article id="s50"><div><h3><a href="Binary43_book.pdf#page=92">50. Excluding ten positions</a></h3><small>Page 92</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Ready.plane11" href="ProofIndex.html#11741"><code>Ready.plane11</code></a><small>C39 &nbsp; 4,285</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Ready.planes12" href="ProofIndex.html#11743"><code>Ready.planes12</code></a><small>C40 &nbsp; 29</small></li>
+</ul></article>
+<article id="s51"><div><h3><a href="Binary43_book.pdf#page=97">51. Five dimensions need twenty-eight at twelve</a></h3><small>Page 97</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.TwelveCase.need28" href="ProofIndex.html#11815"><code>TwelveCase.need28</code></a><small>C40 &nbsp; 1,958</small></li>
+</ul></article>
+<article id="s52"><div><h3><a href="Binary43_book.pdf#page=100">52. The unused positions at twelve</a></h3><small>Page 100</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Wing.run_high" href="ProofIndex.html#11968"><code>Wing.run_high</code></a><small>C42 &nbsp; 2,260</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Wing.no_twenty" href="ProofIndex.html#11978"><code>Wing.no_twenty</code></a><small>C42 &nbsp; 2,500</small></li>
+</ul></article>
+<article id="s53"><div><h3><a href="Binary43_book.pdf#page=103">53. The first two gains five and three</a></h3><small>Page 103</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Wing.overlap" href="ProofIndex.html#12002"><code>Wing.overlap</code></a><small>C43 &nbsp; 440</small></li>
+</ul></article>
+<article id="s54"><div><h3><a href="Binary43_book.pdf#page=105">54. The first two gains and the last one</a></h3><small>Page 105</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.Wing.final_checks" href="ProofIndex.html#12042"><code>Wing.final_checks</code></a><small>C43 &nbsp; 1,608</small></li>
+<li><a title="Audit43.Binary.Eight.Early.PlaneRise.no_twelve" href="ProofIndex.html#12071"><code>PlaneRise.no_twelve</code></a><small>C44 &nbsp; 526</small></li>
+</ul></article>
+</section>
+<section id="partVI"><header><h2>VI &ensp; The last short planes and triples</h2><a href="#top">Contents</a></header>
+<article id="s55"><div><h3><a href="Binary43_book.pdf#page=109">55. A projection that preserves input rank</a></h3><small>Page 109</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Sixteen.support23" href="ProofIndex.html#11851"><code>Sixteen.support23</code></a><small>C41 &nbsp; 109</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Sixteen.no_sixteen" href="ProofIndex.html#11872"><code>Sixteen.no_sixteen</code></a><small>C41 &nbsp; 418</small></li>
+</ul></article>
+<article id="s56"><div><h3><a href="Binary43_book.pdf#page=111">56. The last ruling planes and triples</a></h3><small>Page 111</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Edge.Strong.lower16" href="ProofIndex.html#11841"><code>Strong.lower16</code></a><small>C40 &nbsp; 2,607</small></li>
+<li><a title="Audit43.Binary.Eight.Early.DualGain.no17" href="ProofIndex.html#12049"><code>DualGain.no17</code></a><small>C44 &nbsp; 48</small></li>
+<li><a title="Audit43.Binary.Eight.Early.DualGain.planes18" href="ProofIndex.html#12050"><code>DualGain.planes18</code></a><small>C44 &nbsp; 63</small></li>
+<li><a title="Audit43.Binary.Eight.Early.DualGain.triples23" href="ProofIndex.html#12064"><code>DualGain.triples23</code></a><small>C44 &nbsp; 408</small></li>
+</ul></article>
+<article id="s57"><div><h3><a href="Binary43_book.pdf#page=114">57. From two ruling bounds to the block estimates</a></h3><small>Page 114</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.TableProof.complete" href="ProofIndex.html#10333"><code>TableProof.complete</code></a><small>C33 &nbsp; 3,395</small></li>
+<li><a title="Audit43.Binary.Eight.Early.TableProof.starters" href="ProofIndex.html#10336"><code>TableProof.starters</code></a><small>C33 &nbsp; 3,417</small></li>
+<li><a title="Audit43.Binary.Eight.Global.rank43_of_rulings" href="ProofIndex.html#10340"><code>Global.rank43_of_rulings</code></a><small>C33 &nbsp; 3,459</small></li>
+</ul></article>
+</section>
+<section id="partVII"><header><h2>VII &ensp; Short words and the last two planes</h2><a href="#top">Contents</a></header>
+<article id="s58"><div><h3><a href="Binary43_book.pdf#page=120">58. Ruling planes on 21 and 22 positions</a></h3><small>Page 120</small></div><ul>
+<li><a title="Audit43.Binary.TwentyOne.four_in_three" href="ProofIndex.html#713"><code>TwentyOne.four_in_three</code></a><small>C06 &nbsp; 32</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Raise.only_twenty" href="ProofIndex.html#9284"><code>Raise.only_twenty</code></a><small>C27 &nbsp; 1,672</small></li>
+<li><a title="Audit43.Binary.TwentyTwo.Border.not_three" href="ProofIndex.html#936"><code>Border.not_three</code></a><small>C07 &nbsp; 317</small></li>
+</ul></article>
+<article id="s59"><div><h3><a href="Binary43_book.pdf#page=121">59. Counting the unions of three supports</a></h3><small>Page 121</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.Raise.basis_cover" href="ProofIndex.html#9281"><code>Raise.basis_cover</code></a><small>C27 &nbsp; 1,596</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Raise.mixed" href="ProofIndex.html#9287"><code>Raise.mixed</code></a><small>C27 &nbsp; 1,828</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Raise.plane_both" href="ProofIndex.html#9290"><code>Raise.plane_both</code></a><small>C27 &nbsp; 1,981</small></li>
+<li><a title="Audit43.Binary.TwentyTwo.row22" href="ProofIndex.html#937"><code>TwentyTwo.row22</code></a><small>C07 &nbsp; 376</small></li>
+</ul></article>
+<article id="s60"><div><h3><a href="Binary43_book.pdf#page=123">60. No nonzero word has weight below eight</a></h3><small>Page 123</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Early.six_from_four" href="ProofIndex.html#9257"><code>Early.six_from_four</code></a><small>C27 &nbsp; 1,201</small></li>
+<li><a title="Audit43.Binary.Eight.Early.Raise.plane_both" href="ProofIndex.html#9290"><code>Raise.plane_both</code></a><small>C27 &nbsp; 1,981</small></li>
+<li><a title="Audit43.Binary.Eight.Early.eight_from_six" href="ProofIndex.html#9104"><code>Early.eight_from_six</code></a><small>C26 &nbsp; 3,018</small></li>
+<li><a title="Audit43.Binary.Eight.Early.eight_from_table" href="ProofIndex.html#9291"><code>Early.eight_from_table</code></a><small>C27 &nbsp; 2,001</small></li>
+</ul></article>
+<article id="s61"><div><h3><a href="Binary43_book.pdf#page=131">61. The large neighbour at 22 has full width</a></h3><small>Page 131</small></div><ul>
+<li><a title="Audit43.Binary.TwentyThree.Piece.coords" href="ProofIndex.html#1087"><code>Piece.coords</code></a><small>C07 &nbsp; 1,963</small></li>
+<li><a title="Audit43.Binary.TwentyThree.Piece.fixed_test" href="ProofIndex.html#1100"><code>Piece.fixed_test</code></a><small>C07 &nbsp; 2,192</small></li>
+</ul></article>
+<article id="s62"><div><h3><a href="Binary43_book.pdf#page=131">62. Four dimensions and two checks</a></h3><small>Page 131</small></div><ul>
+<li><a title="Audit43.Binary.TwentyThree.WideFour.three_bad" href="ProofIndex.html#956"><code>WideFour.three_bad</code></a><small>C07 &nbsp; 568</small></li>
+<li><a title="Audit43.Binary.TwentyThree.Dark.impossible" href="ProofIndex.html#985"><code>Dark.impossible</code></a><small>C07 &nbsp; 875</small></li>
+</ul></article>
+<article id="s63"><div><h3><a href="Binary43_book.pdf#page=133">63. Two restrictions on the original labels</a></h3><small>Page 133</small></div><ul>
+<li><a title="Audit43.Binary.TwentyThree.Axes.equal" href="ProofIndex.html#1040"><code>Axes.equal</code></a><small>C07 &nbsp; 1,304</small></li>
+<li><a title="Audit43.Binary.TwentyThree.Sheet.isolate" href="ProofIndex.html#1044"><code>Sheet.isolate</code></a><small>C07 &nbsp; 1,376</small></li>
+</ul></article>
+<article id="s64"><div><h3><a href="Binary43_book.pdf#page=134">64. The count at full width</a></h3><small>Page 134</small></div><ul>
+<li><a title="Audit43.Binary.TwentyThree.Sheet.tight_pair" href="ProofIndex.html#1043"><code>Sheet.tight_pair</code></a><small>C07 &nbsp; 1,336</small></li>
+<li><a title="Audit43.Binary.TwentyThree.sheet22" href="ProofIndex.html#1065"><code>TwentyThree.sheet22</code></a><small>C07 &nbsp; 1,789</small></li>
+</ul></article>
+</section>
+<section id="partVIII"><header><h2>VIII &ensp; A word of weight eight</h2><a href="#top">Contents</a></header>
+<article id="s65"><div><h3><a href="Binary43_book.pdf#page=136">65. Rulings through a light test</a></h3><small>Page 136</small></div><ul>
+<li><a title="Audit43.Binary.TwentyThree.shortest23" href="ProofIndex.html#9604"><code>TwentyThree.shortest23</code></a><small>C30 &nbsp; 388</small></li>
+</ul></article>
+<article id="s66"><div><h3><a href="Binary43_book.pdf#page=136">66. The two neighbours of a weight-eight test</a></h3><small>Page 136</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Setup.high" href="ProofIndex.html#1161"><code>Setup.high</code></a><small>C08 &nbsp; 142</small></li>
+<li><a title="Audit43.Binary.Eight.Setup.middle" href="ProofIndex.html#1162"><code>Setup.middle</code></a><small>C08 &nbsp; 159</small></li>
+</ul></article>
+<article id="s67"><div><h3><a href="Binary43_book.pdf#page=137">67. At most eleven exceptions</a></h3><small>Page 137</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Setup.long_count" href="ProofIndex.html#1177"><code>Setup.long_count</code></a><small>C08 &nbsp; 375</small></li>
+</ul></article>
+<article id="s68"><div><h3><a href="Binary43_book.pdf#page=138">68. What the parity bit forces</a></h3><small>Page 138</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Quadratic.spectrum" href="ProofIndex.html#1201"><code>Quadratic.spectrum</code></a><small>C08 &nbsp; 615</small></li>
+<li><a title="Audit43.Binary.Eight.paddedQuadratic" href="ProofIndex.html#1209"><code>Eight.paddedQuadratic</code></a><small>C08 &nbsp; 714</small></li>
+</ul></article>
+<article id="s69"><div><h3><a href="Binary43_book.pdf#page=139">69. Four short transform rows</a></h3><small>Page 139</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Geo.single_formula" href="ProofIndex.html#1321"><code>Geo.single_formula</code></a><small>C08 &nbsp; 1,498</small></li>
+<li><a title="Audit43.Binary.Eight.Setup.no_eleven" href="ProofIndex.html#1243"><code>Setup.no_eleven</code></a><small>C08 &nbsp; 925</small></li>
+</ul></article>
+<article id="s70"><div><h3><a href="Binary43_book.pdf#page=141">70. Counting the lifts</a></h3><small>Page 141</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Geo.Chart" href="ProofIndex.html#1333"><code>Geo.Chart</code></a><small>C08 &nbsp; 1,666</small></li>
+<li><a title="Audit43.Binary.Eight.Rect.entry" href="ProofIndex.html#1260"><code>Rect.entry</code></a><small>C08 &nbsp; 1,013</small></li>
+</ul></article>
+<article id="s71"><div><h3><a href="Binary43_book.pdf#page=142">71. The equality forced on eight positions</a></h3><small>Page 142</small></div><ul>
+<li><a title="Audit43.Binary.Eight.line_average" href="ProofIndex.html#1282"><code>Eight.line_average</code></a><small>C08 &nbsp; 1,132</small></li>
+<li><a title="Audit43.Binary.Eight.Setup.ten_each" href="ProofIndex.html#1299"><code>Setup.ten_each</code></a><small>C08 &nbsp; 1,268</small></li>
+</ul></article>
+<article id="s72"><div><h3><a href="Binary43_book.pdf#page=142">72. Small subspaces of the ten-dimensional neighbour</a></h3><small>Page 142</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Setup.triple_count" href="ProofIndex.html#1470"><code>Setup.triple_count</code></a><small>C08 &nbsp; 2,941</small></li>
+<li><a title="Audit43.Binary.Eight.Geo.spread_bound" href="ProofIndex.html#1494"><code>Geo.spread_bound</code></a><small>C09 &nbsp; 230</small></li>
+</ul></article>
+<article id="s73"><div><h3><a href="Binary43_book.pdf#page=144">73. Testing a specified quadratic</a></h3><small>Page 144</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Fixed.common_factor" href="ProofIndex.html#1518"><code>Fixed.common_factor</code></a><small>C09 &nbsp; 592</small></li>
+<li><a title="Audit43.Binary.Eight.Fixed.necessary" href="ProofIndex.html#1523"><code>Fixed.necessary</code></a><small>C09 &nbsp; 672</small></li>
+</ul></article>
+<article id="s74"><div><h3><a href="Binary43_book.pdf#page=144">74. The plane of equations</a></h3><small>Page 144</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Coverage.frequency_all" href="ProofIndex.html#2433"><code>Coverage.frequency_all</code></a><small>C13 &nbsp; 1,407</small></li>
+<li><a title="Audit43.Binary.Eight.Coverage.force_atoms" href="ProofIndex.html#3157"><code>Coverage.force_atoms</code></a><small>C14 &nbsp; 3,464</small></li>
+</ul></article>
+<article id="s75"><div><h3><a href="Binary43_book.pdf#page=147">75. Two ways to use the weights</a></h3><small>Page 147</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Coverage.Prices.force_bonus" href="ProofIndex.html#1559"><code>Prices.force_bonus</code></a><small>C09 &nbsp; 1,046</small></li>
+<li><a title="Audit43.Binary.Eight.Coverage.PriceList.table_valid" href="ProofIndex.html#3070"><code>PriceList.table_valid</code></a><small>C14 &nbsp; 2,645</small></li>
+</ul></article>
+<article id="s76"><div><h3><a href="Binary43_book.pdf#page=148">76. Averaging over a few shifts</a></h3><small>Page 148</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Coverage.shift_check" href="ProofIndex.html#2639"><code>Coverage.shift_check</code></a><small>C14 &nbsp; 66</small></li>
+<li><a title="Audit43.Binary.Eight.Coverage.abs_guard" href="ProofIndex.html#2485"><code>Coverage.abs_guard</code></a><small>C13 &nbsp; 1,884</small></li>
+</ul></article>
+<article id="s77"><div><h3><a href="Binary43_book.pdf#page=148">77. The remaining spectra</a></h3><small>Page 148</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Coverage.alternatives" href="ProofIndex.html#1535"><code>Coverage.alternatives</code></a><small>C09 &nbsp; 841</small></li>
+<li><a title="Audit43.Binary.Eight.Coverage.pair_support" href="ProofIndex.html#2251"><code>Coverage.pair_support</code></a><small>C12 &nbsp; 2,295</small></li>
+</ul></article>
+<article id="s78"><div><h3><a href="Binary43_book.pdf#page=151">78. The last column tests</a></h3><small>Page 151</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Coverage.Search.seven_checked" href="ProofIndex.html#3842"><code>Search.seven_checked</code></a><small>C15 &nbsp; 5,750</small></li>
+<li><a title="Audit43.Binary.Eight.Coverage.Search.full_cover" href="ProofIndex.html#3843"><code>Search.full_cover</code></a><small>C15 &nbsp; 5,759</small></li>
+</ul></article>
+</section>
+<section id="partIX"><header><h2>IX &ensp; Finishing eight and excluding nine</h2><a href="#top">Contents</a></header>
+<article id="s79"><div><h3><a href="Binary43_book.pdf#page=153">79. A pair of invertible tests</a></h3><small>Page 153</small></div><ul>
+<li><a title="Audit43.Binary.Eight.InvPair.prescribed" href="ProofIndex.html#1983"><code>InvPair.prescribed</code></a><small>C11 &nbsp; 1,424</small></li>
+<li><a title="Audit43.Binary.Eight.InvPair.profile" href="ProofIndex.html#2009"><code>InvPair.profile</code></a><small>C11 &nbsp; 1,902</small></li>
+</ul></article>
+<article id="s80"><div><h3><a href="Binary43_book.pdf#page=154">80. Counting disjoint invertibles</a></h3><small>Page 154</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Block.count_pairs" href="ProofIndex.html#1634"><code>Block.count_pairs</code></a><small>C09 &nbsp; 1,618</small></li>
+</ul></article>
+<article id="s81"><div><h3><a href="Binary43_book.pdf#page=156">81. The support of four and five dimensions</a></h3><small>Page 156</small></div><ul>
+<li><a title="Audit43.Binary.Eight.InvPair.four_space" href="ProofIndex.html#1959"><code>InvPair.four_space</code></a><small>C11 &nbsp; 917</small></li>
+<li><a title="Audit43.Binary.Eight.InvPair.five_space" href="ProofIndex.html#1966"><code>InvPair.five_space</code></a><small>C11 &nbsp; 1,063</small></li>
+</ul></article>
+<article id="s82"><div><h3><a href="Binary43_book.pdf#page=158">82. Small sets of invertibles</a></h3><small>Page 158</small></div><ul>
+<li><a title="Audit43.Binary.Eight.InvPair.small" href="ProofIndex.html#1932"><code>InvPair.small</code></a><small>C11 &nbsp; 489</small></li>
+<li><a title="Audit43.Binary.Eight.InvPair.profile" href="ProofIndex.html#2009"><code>InvPair.profile</code></a><small>C11 &nbsp; 1,902</small></li>
+</ul></article>
+<article id="s83"><div><h3><a href="Binary43_book.pdf#page=159">83. Two counts for the same subspace</a></h3><small>Page 159</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Global.LocalData.loss_fourteen" href="ProofIndex.html#5281"><code>LocalData.loss_fourteen</code></a><small>C18 &nbsp; 1,154</small></li>
+</ul></article>
+<article id="s84"><div><h3><a href="Binary43_book.pdf#page=161">84. Using the second moment</a></h3><small>Page 161</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Block.of_bias" href="ProofIndex.html#1610"><code>Block.of_bias</code></a><small>C09 &nbsp; 1,456</small></li>
+<li><a title="Audit43.Binary.Eight.Block.lower_to_limit" href="ProofIndex.html#1615"><code>Block.lower_to_limit</code></a><small>C09 &nbsp; 1,493</small></li>
+</ul></article>
+<article id="s85"><div><h3><a href="Binary43_book.pdf#page=162">85. Pairing the fifteen directions</a></h3><small>Page 162</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Block.least_direction" href="ProofIndex.html#1642"><code>Block.least_direction</code></a><small>C09 &nbsp; 1,776</small></li>
+</ul></article>
+<article id="s86"><div><h3><a href="Binary43_book.pdf#page=163">86. Excluding a full square</a></h3><small>Page 163</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Block.Model.exclude_three" href="ProofIndex.html#1866"><code>Model.exclude_three</code></a><small>C10 &nbsp; 3,238</small></li>
+<li><a title="Audit43.Binary.Eight.Block.Model.no_square" href="ProofIndex.html#2017"><code>Model.no_square</code></a><small>C11 &nbsp; 2,065</small></li>
+</ul></article>
+<article id="s87"><div><h3><a href="Binary43_book.pdf#page=165">87. The last type and its three rows</a></h3><small>Page 165</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Rect.Formal.cost26" href="ProofIndex.html#8447"><code>Formal.cost26</code></a><small>C23 &nbsp; 1,813</small></li>
+<li><a title="Audit43.Binary.Eight.Rect.support33" href="ProofIndex.html#8264"><code>Rect.support33</code></a><small>C22 &nbsp; 2,897</small></li>
+<li><a title="Audit43.Binary.Eight.RowEnd.count_rows" href="ProofIndex.html#2060"><code>RowEnd.count_rows</code></a><small>C12 &nbsp; 207</small></li>
+<li><a title="Audit43.Binary.Eight.RowEnd.square_chart" href="ProofIndex.html#2246"><code>RowEnd.square_chart</code></a><small>C12 &nbsp; 2,200</small></li>
+</ul></article>
+<article id="s88"><div><h3><a href="Binary43_book.pdf#page=168">88. Six hits from a single hit</a></h3><small>Page 168</small></div><ul>
+<li><a title="Audit43.Binary.Eight.RowEnd.six_hits" href="ProofIndex.html#2075"><code>RowEnd.six_hits</code></a><small>C12 &nbsp; 473</small></li>
+</ul></article>
+<article id="s89"><div><h3><a href="Binary43_book.pdf#page=168">89. A short sum of characters</a></h3><small>Page 168</small></div><ul>
+<li><a title="Audit43.Binary.Eight.RowEnd.signal_out" href="ProofIndex.html#2099"><code>RowEnd.signal_out</code></a><small>C12 &nbsp; 748</small></li>
+<li><a title="Audit43.Binary.Eight.RowEnd.mass_bound" href="ProofIndex.html#2111"><code>RowEnd.mass_bound</code></a><small>C12 &nbsp; 870</small></li>
+</ul></article>
+<article id="s90"><div><h3><a href="Binary43_book.pdf#page=170">90. No rank-one test has weight nine</a></h3><small>Page 170</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Light.skip_nine" href="ProofIndex.html#4032"><code>Light.skip_nine</code></a><small>C16 &nbsp; 1,344</small></li>
+</ul></article>
+</section>
+<section id="partX"><header><h2>X &ensp; The last weights and the global count</h2><a href="#top">Contents</a></header>
+<article id="s91"><div><h3><a href="Binary43_book.pdf#page=173">91. One argument for weights ten and eleven</a></h3><small>Page 173</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Light.Later.eleven_points" href="ProofIndex.html#4084"><code>Later.eleven_points</code></a><small>C16 &nbsp; 2,177</small></li>
+<li><a title="Audit43.Binary.Eight.NinePrice.raise_twelve_local" href="ProofIndex.html#8271"><code>NinePrice.raise_twelve_local</code></a><small>C22 &nbsp; 3,063</small></li>
+</ul></article>
+<article id="s92"><div><h3><a href="Binary43_book.pdf#page=176">92. The last two blocks at ten and eleven</a></h3><small>Page 176</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Rect.support33" href="ProofIndex.html#8264"><code>Rect.support33</code></a><small>C22 &nbsp; 2,897</small></li>
+<li><a title="Audit43.Binary.Eight.NinePrice.raise_twelve_local" href="ProofIndex.html#8271"><code>NinePrice.raise_twelve_local</code></a><small>C22 &nbsp; 3,063</small></li>
+</ul></article>
+<article id="s93"><div><h3><a href="Binary43_book.pdf#page=176">93. Twelve and thirteen use the same weights</a></h3><small>Page 176</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Light.Later.active_seven" href="ProofIndex.html#4147"><code>Later.active_seven</code></a><small>C16 &nbsp; 3,339</small></li>
+<li><a title="Audit43.Binary.Eight.Light.Later.seven" href="ProofIndex.html#4151"><code>Later.seven</code></a><small>C16 &nbsp; 3,369</small></li>
+</ul></article>
+<article id="s94"><div><h3><a href="Binary43_book.pdf#page=178">94. Seven dimensions off a rank-one word</a></h3><small>Page 178</small></div><ul>
+<li><a title="Audit43.Binary.Eight.ShortPair.two_exceptions" href="ProofIndex.html#5170"><code>ShortPair.two_exceptions</code></a><small>C17 &nbsp; 6,354</small></li>
+<li><a title="Audit43.Binary.Eight.Global.three_atoms" href="ProofIndex.html#5515"><code>Global.three_atoms</code></a><small>C19 &nbsp; 508</small></li>
+</ul></article>
+<article id="s95"><div><h3><a href="Binary43_book.pdf#page=183">95. Seven dimensions inside a square</a></h3><small>Page 183</small></div><ul>
+<li><a title="Audit43.Binary.Eight.SquareLate.not_seventeen" href="ProofIndex.html#5446"><code>SquareLate.not_seventeen</code></a><small>C18 &nbsp; 3,084</small></li>
+</ul></article>
+<article id="s96"><div><h3><a href="Binary43_book.pdf#page=185">96. One global count</a></h3><small>Page 185</small></div><ul>
+<li><a title="Audit43.Binary.Eight.Global.local_s" href="ProofIndex.html#5152"><code>Global.local_s</code></a><small>C17 &nbsp; 5,947</small></li>
+<li><a title="Audit43.Binary.Eight.Global.Five.exclude" href="ProofIndex.html#9621"><code>Five.exclude</code></a><small>C30 &nbsp; 566</small></li>
+</ul></article>
+<article id="s97"><div><h3><a href="Binary43_book.pdf#page=188">97. The lower bound of 43</a></h3><small>Page 188</small></div><ul>
+<li><a title="Audit43.Binary.rank43" href="ProofIndex.html#12072"><code>Binary.rank43</code></a><small>C44 &nbsp; 535</small></li>
+<li><a title="Audit43.Binary.matrix_multiplication" href="ProofIndex.html#12076"><code>Binary.matrix_multiplication</code></a><small>C44 &nbsp; 573</small></li>
+<li><a title="BinaryMM.coefficient_bound" href="ProofIndex.html#0"><code>BinaryMM.coefficient_bound</code></a><small>Root &nbsp; 36</small></li>
+</ul></article>
+</section></main></body></html>
