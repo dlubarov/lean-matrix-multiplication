@@ -82,15 +82,8 @@ The [workflow](.github/workflows/lean.yml) also runs `lake exe bench` and
 the native evaluation dependencies. The [manuscript calculations](bilinear/check_book.py)
 can be repeated separately with Python.
 
-## Citation and credits
+## Credits
 
-Cite the relevant paper and, for a specific proof, the repository commit.
-The [inner-dimension-two paper](commutative/docs/inner_dimension_two.pdf)
-is archived at [doi:10.5281/zenodo.25543647](https://doi.org/10.5281/zenodo.25543647).
-[CITATION.cff](CITATION.cff) describes the repository as a whole.
-
-Daniel Lubarov. ChatGPT contributed to proof discovery, formalization and
-writing. Claude assisted with review of the commutative argument and formal
-statements.
+Astra 6.3 did most of the work.
 
 Released under the [Apache License 2.0](LICENSE).
