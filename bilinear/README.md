@@ -25,13 +25,26 @@ itself, page 27 states it entirely in bits.
 | [The cost of a fifth column](docs/Binary425.pdf) · [TeX](docs/Binary425.tex) | 8 | The 32-product lower bound and a general criterion |
 | [The two-row product](docs/Binary424.pdf) · [TeX](docs/Binary424.tex) | 4 | The 26-product lower bound by squaring and differentiation |
 
-The [section map](docs/Concordance.md) links all 97 manuscript sections to
-the corresponding Lean source lines. For interactive navigation, open
-[ReadingMap.html](docs/ReadingMap.html) in a local copy of this directory.
-Select a section to read the manuscript or a lemma to see its source in the
-[proof index](docs/ProofIndex.html). The index can search by name, show the
-surrounding chapter and trace dependencies from the main result. Both pages
-work offline. The same links are available as a [table](docs/Locations.tsv).
+### From the manuscript to Lean
+
+The [interactive reading map](https://dlubarov.github.io/lean-matrix-multiplication/ReadingMap.html)
+links all 97 sections to the [proof index](https://dlubarov.github.io/lean-matrix-multiplication/ProofIndex.html).
+Select a section to open the PDF at that page, or a declaration to see
+its Lean source, dependencies and a path from the main theorem.
+Start at the [matrix theorem](https://dlubarov.github.io/lean-matrix-multiplication/ProofIndex.html#12076)
+or the [last count](https://dlubarov.github.io/lean-matrix-multiplication/ProofIndex.html#9621).
+
+- For offline use, [download the repository](https://github.com/dlubarov/lean-matrix-multiplication/archive/refs/heads/main.zip),
+  extract it and open [ReadingMap.html](docs/ReadingMap.html) in a modern browser.
+  Keep [ProofIndex.html](docs/ProofIndex.html) and the PDFs beside it.
+- For source links on GitHub, use the [section map](docs/Concordance.md)
+  or [location table](docs/Locations.tsv).
+- The [supplementary ZIP](https://dlubarov.github.io/lean-matrix-multiplication/Binary43-supplement-v0.2.0.zip)
+  contains an alternative single-file Lean proof, its verification report
+  and the older 122-section audit. Its numbering differs from the manuscript.
+  Check the single-file edition separately because it declares the same theorems.
+
+### Scope of verification
 
 The manuscript and Lean reach the same bound by slightly different arguments.
 In §§57–60 the manuscript excludes 21 positions before handling weights four

@@ -26,7 +26,7 @@ necessary**. Requiring one factor from each input raises the lower bound to
 - In a [bilinear formula](bilinear/), the output is a sum of fixed matrices
   $P_i$ scaled by $a_i(A)b_i(B)$, where $a_i$ and $b_i$ are linear.
 - In the [commutative model](commutative/), each factor may use both inputs.
-  The formula above for positive $m,n$ also gives the exact one-layer AND
+  For positive $m,n$, the same $mn+m+n-1$ gives the exact one-layer AND
   count over $\mathbb F_2$ with XOR and constants free.
 - In [unrestricted Boolean circuits](unrestricted/), an AND gate may use
   earlier AND outputs. For the $3 \times 3$ output with inner dimension two,
@@ -36,9 +36,11 @@ necessary**. Requiring one factor from each input raises the lower bound to
 
 For two binary $4 \times 4$ matrices, the proof rules out every exact
 bilinear formula of length 42 or less. The [28-page guide](bilinear/docs/BinaryMM.pdf)
-explains the central counting argument. A light word in one of three binary
-codes forces many words with disjoint support in the other two. Counting
-these pairs in both directions gives a contradiction.
+explains the central counting argument. Write the formula for $\mathrm{tr}(ABC)$
+so the three matrices play symmetric roles. If a rank-three matrix in one
+slot activates just 12 terms, at least 30 rank-one matrices across the other
+two slots must avoid all 12. Counting such pairs from both sides, together
+with five Fourier inequalities, gives a contradiction.
 
 [Tomar](https://hexagonmath.org/2611.00372v2) proved a lower bound of 35.
 [Wu and Peng](https://hexagonmath.org/2612.00461v1) reached 39 using
@@ -47,12 +49,12 @@ the bound here leaves the exact rank between **43 and 47**.
 The lower bound concerns exact bilinear rank over the two-element field.
 Border rank and arbitrary-depth AND counts are separate questions.
 
-Use the [section-by-section map](bilinear/docs/Concordance.md) to move from
-the [189-page manuscript](bilinear/docs/Binary43_book.pdf) to the Lean proofs.
-For an interactive version, [download the source](https://github.com/dlubarov/lean-matrix-multiplication/archive/refs/heads/main.zip),
-extract it and open [ReadingMap.html](bilinear/docs/ReadingMap.html) in a browser.
-The [proof index](bilinear/docs/ProofIndex.html) includes the source and dependency graph
-and works offline.
+The [interactive reading map](https://dlubarov.github.io/lean-matrix-multiplication/ReadingMap.html)
+connects all 97 sections of the [189-page manuscript](bilinear/docs/Binary43_book.pdf)
+to the [searchable proof index](https://dlubarov.github.io/lean-matrix-multiplication/ProofIndex.html).
+For example, follow [§96](https://dlubarov.github.io/lean-matrix-multiplication/ReadingMap.html#s96)
+to the [final inequality](https://dlubarov.github.io/lean-matrix-multiplication/ProofIndex.html#9621).
+There is also a [map of source lines](bilinear/docs/Concordance.md) on GitHub.
 
 ## Verify the proofs
 
