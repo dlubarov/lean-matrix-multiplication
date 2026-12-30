@@ -50,8 +50,9 @@ bound first and the construction in §§15–16. The earlier
 [fifth-column proof](bilinear/docs/Binary425.pdf) establishes 32 in
 [Lean](bilinear/Binary425.lean#L1536). The new [rank theorems](bilinear/Binary425Exact/Bounds.lean)
 prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
-the remaining 12-dimensional space to exclude. Lean also verifies the
-[binary residual rank argument](bilinear/Binary425Exact/residual.md#the-lean-argument)
+the remaining 12-dimensional space to exclude. Lean also proves the
+[second product bounds](bilinear/Binary425Exact/growth.md) and the
+[reduction to a residual line](bilinear/Binary425Exact/Small.lean)
 under explicit hypotheses. The lower bound of 33 still relies on the
 paper and searches, and makes no claim about arbitrary fields.
 

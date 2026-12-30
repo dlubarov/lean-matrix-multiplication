@@ -3,10 +3,11 @@
 Here is a restriction independent of the orbit searches. It applies to
 all the lifts of a complete space, so one can test it on a partial list.
 The proof builds on [The cost of a fifth column](../docs/Binary425.tex).
-The dimension inequalities `expand` and `upper` are checked in
-[NextProduct.lean](NextProduct.lean). The passage to three generators,
-the application to the binary formula and the corollaries below are paper
-arguments.
+Lean proves the growth bounds directly for a 32-term formula in
+[BinaryGrowth.lean](BinaryGrowth.lean) and for the list extended by
+all available nonzero products in [Lifts.lean](Lifts.lean). The Lean
+proof of the three-generator step uses a univariate argument given
+[below](#a-univariate-proof-in-lean).
 
 ## Statement
 
@@ -139,6 +140,45 @@ neighbors there are therefore at most three further collisions, attained
 by groups of sizes three and one. This again gives at least 13.
 Distinct leading monomials give independent polynomials, finishing the
 claim.
+
+### A univariate proof in Lean
+
+Normalize the four directions to $1,a,b,c$ with the first invertible
+before normalization. Write $V$ for the five-dimensional space and
+$W=V+aV+bV+cV$ for the twelve-dimensional one. It suffices to find
+three directions that generate $W$, with the first still invertible.
+[Generators425.generate](Generators.lean) works on **any** infinite set
+of parameters $r$ and uses the triple
+
+$$
+1-rc,\qquad a-r^7c,\qquad b-r^{11}c.
+$$
+
+Discard the finitely many parameters where the first direction has a
+zero coordinate. If generation always fails, take a separating functional
+at each of sufficiently many distinct parameters. [Interpolation.lean](Interpolation.lean)
+combines them into a polynomial-valued linear map $P$ with $P(cV)\ne0$ and
+
+$$
+P(v)=X P(cv),\quad P(av)=X^7P(cv),\quad P(bv)=X^{11}P(cv)
+\qquad(v\in V).
+$$
+
+Put $m=\dim P(cV)$ and $d=\dim P(W)$. A basis of $P(cV)$ with distinct
+leading degrees supplies $m$ translates of $\{0,1,7,11\}$ among the
+leading degrees in $P(W)$. [Degrees.lean](Degrees.lean) and
+[Shifts.lean](Shifts.lean) give the following bounds. Consecutive
+gaps can be capped at 12 since larger gaps never create overlaps.
+
+| $m$ | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Lower bound for $d$ | 4 | 7 | 9 | 10 | 13 |
+
+But the four directions send the kernel of $v\mapsto P(cv)$ on $V$
+into $W\cap\ker P$. [Expansion.lean](Expansion.lean) therefore gives
+$29(5-m)\le14(12-d)$, contradicting every column of the table.
+[Directions.lean](Directions.lean) implements the change of directions,
+and [WordGrowth.lean](WordGrowth.lean) applies the second product bound.
 
 ## The second product
 

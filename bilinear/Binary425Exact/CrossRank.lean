@@ -132,7 +132,7 @@ theorem lower_three (form : Formula a b p) (len : Fintype.card J = 32) (clean : 
   have small : Fintype.card T = 3 := by
     change Fintype.card {v : Fin (rank a b P) → F // ¬v = 0} = 3
     rw [Fintype.card_subtype_compl]
-    simp [Fintype.card_fun,eq,F,ZMod.card]
+    simp [eq,F,ZMod.card]
   omega
 
 theorem reduction (eight : NoEight) (seven : NoSmallThirteen) (six : NoDirectFourteen)

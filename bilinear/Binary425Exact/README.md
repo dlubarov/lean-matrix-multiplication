@@ -118,20 +118,25 @@ on the lifted rows improves the bound to three by
 | Application to the four coefficient blocks and a rank-one matrix on the lifts | [ResidualRank.lean](ResidualRank.lean), [LiftRank.lean](LiftRank.lean) | Lean kernel, conditional |
 | $YC=D$ on a basis or the full list of lifts, given the block identities and dimension of $D$ | [FirstProduct.lean](FirstProduct.lean), `FirstProduct425.fills` | Lean kernel |
 | Expansion and the second product bound and equality case given three generators | [NextProduct.lean](NextProduct.lean) | Lean kernel |
-| Three generators suffice, and the dimension is at least 21 | [Growth](growth.md) and [residuals](residual.md) | Paper proofs |
+| Three generators suffice on an infinite field under the expansion bound | [Generators.lean](Generators.lean), [univariate proof](growth.md#a-univariate-proof-in-lean) | Lean kernel |
+| Second product has dimension 20 to 22 on the basis and on all lifts. Equality at 22 gives a scaled copy | [BinaryGrowth.lean](BinaryGrowth.lean), [Lifts.lean](Lifts.lean) | Lean kernel |
+| Dimension 20 would allow at most eight rank-two left factors | [Endpoint.lean](Endpoint.lean) | Lean kernel |
 | Dimension 22 is impossible | [Scaled copy](scaled/README.md) | Paper proof and exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
+| Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
+| A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
 | Three groups and passage from a plane on each minimal pair of dependencies to a common plane, given local geometry and dimension bounds | [CommonPlane.lean](CommonPlane.lean) | Lean kernel |
 | Coefficient comparison and splitting a dependency in adapted coordinates, given the wedge equations and the two-label exclusion | [TwoLabels.lean](TwoLabels.lean) | Lean kernel |
 | Support on the rank-two positions in dimension 21 | [Circuits](circuits.md) | Paper proof using the preceding lemmas |
 | Specialization at zero, relation coverage from full row rank, and final dimension inequality | [LastDimension.lean](LastDimension.lean), `LastDimension425.last` | Lean kernel |
 
-The Lean statements give the exact hypotheses. The formalizations
-are separate lemmas. The main remaining proof obligations include
-generation by a hyperplane, the classification of the cubic scalings,
-the correspondence with the search programs, polynomial factorization
-and support of the residual, and the local geometry of circuit labels.
-The numerical exclusions have reproducible replay programs outside Lean.
+[Small425.reduction](Small.lean) uses `NoEight`, `NoSmallThirteen` and
+`NoDirectFourteen`. Its other hypotheses are a clean 32-term formula and
+the absence of a scaled copy on the enlarged list. The latter still
+needs the cubic classification and the scaled search. In dimension 21
+the local geometry of circuit labels and the application of the circuit
+lemmas to the formula remain to be formalized. The finite searches and
+their coverage arguments are external to Lean.
 
 ## Reproducing the result
 

@@ -37,10 +37,14 @@ leanOptions = { autoImplicit = false }
 
 [[lean_lib]]
 name = "Binary425"
+# This library intentionally uses conventional imports with Mathlib.
+allowNonModules = true
 srcDir = "bilinear"
 leanOptions = { autoImplicit = false }
 
 [[lean_lib]]
 name = "Binary425Exact"
+# This library intentionally uses conventional imports with Mathlib.
+allowNonModules = true
 srcDir = "bilinear"
 leanOptions = { autoImplicit = false }

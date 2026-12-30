@@ -214,3 +214,179 @@ import Binary425Exact
 /-- info: 'LiftRank425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LiftRank425.lower
+
+/-- info: 'Cubic425.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.injective
+
+/-- info: 'Cubic425.encode_mask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.encode_mask
+
+/-- info: 'Cubic425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.lower
+
+/-- info: 'Cubic425.remaining' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.remaining
+
+/-- info: 'PolynomialLine425.principal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PolynomialLine425.principal
+
+/-- info: 'PolynomialLine425.linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PolynomialLine425.linear
+
+/-- info: 'Generator425.generator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Generator425.generator
+
+/-- info: 'Shifts425.count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shifts425.count
+
+/-- info: 'Degrees425.growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Degrees425.growth
+
+/-- info: 'Interpolation425.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Interpolation425.interpolate
+
+/-- info: 'Generators425.generate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Generators425.generate
+
+/-- info: 'Expansion425.expand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Expansion425.expand
+
+/-- info: 'Expansion425.generate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Expansion425.generate
+
+/-- info: 'Directions425.Frame.upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Directions425.Frame.upper
+
+/-- info: 'WordGrowth425.bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WordGrowth425.bounds
+
+/-- info: 'BinaryGrowth425.kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms BinaryGrowth425.kernel
+
+/-- info: 'BinaryGrowth425.growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms BinaryGrowth425.growth
+
+/-- info: 'ResidualWords425.residual_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualWords425.residual_mem
+
+/-- info: 'ResidualWords425.close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualWords425.close
+
+/-- info: 'Wedge425.raw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Wedge425.raw
+
+/-- info: 'Wedge425.wedge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Wedge425.wedge
+
+/-- info: 'Wedge425.support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Wedge425.support
+
+/-- info: 'Endpoint425.count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Endpoint425.count
+
+/-- info: 'Endpoint425.twenty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Endpoint425.twenty
+
+/-- info: 'Endpoint425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Endpoint425.lower
+
+/-- info: 'Endpoint425.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Endpoint425.nonzero
+
+/-- info: 'CubicWords425.range_of_delta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CubicWords425.range_of_delta
+
+/-- info: 'CubicWords425.vanish' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CubicWords425.vanish
+
+/-- info: 'CubicWords425.generator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CubicWords425.generator
+
+/-- info: 'Lifts425.graph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Lifts425.graph
+
+/-- info: 'Lifts425.first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Lifts425.first
+
+/-- info: 'Lifts425.growth_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Lifts425.growth_lifts
+
+/-- info: 'Lifts425.in_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Lifts425.in_line
+
+/-- info: 'Transfer425.transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Transfer425.transfer
+
+/-- info: 'Transfer425.relation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Transfer425.relation
+
+/-- info: 'Transfer425.shared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Transfer425.shared
+
+/-- info: 'Encoding425.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Encoding425.residual_eq
+
+/-- info: 'Encoding425.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Encoding425.rank_eq
+
+/-- info: 'Encoding425.lift_entry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Encoding425.lift_entry
+
+/-- info: 'Small425.restrict_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Small425.restrict_le
+
+/-- info: 'Small425.small_dims' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Small425.small_dims
+
+/-- info: 'Small425.line_on_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Small425.line_on_lifts
+
+/-- info: 'Small425.reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Small425.reduction
+
+/-- info: 'Cubic425.coeffs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.coeffs

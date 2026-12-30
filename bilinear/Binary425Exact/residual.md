@@ -139,6 +139,18 @@ search supplies the stronger five-extra assumption used above.
   injective binary linear encoding into a field. A shared right
   factor would give a nonzero binary row times the encoding of the
   mask. The minors would then force binary rank at most one.
+* [Encoding.lean](Encoding.lean) identifies the encoded residual with
+  the difference of words over $\mathbb F_2(t)$ and proves equality of
+  the two binary ranks. [Small.lean](Small.lean) deduces the minor
+  condition on every available product from the growth bound on the
+  enlarged list, assuming there is no scaled copy there.
+* [Endpoint.lean](Endpoint.lean) also excludes dimension 20 directly.
+  Vanishing residuals put all words supported on the rank-two left
+  positions into the second product. Counting the remaining positions
+  gives $f\le8$, so `NoEight` alone suffices here.
+* [CubicWords.lean](CubicWords.lean) applies the polynomial argument
+  below. Its `generator` theorem gives the two binary coefficient words,
+  including their support and membership in the first product.
 
 ## From a binary dimension to the degree of a polynomial
 

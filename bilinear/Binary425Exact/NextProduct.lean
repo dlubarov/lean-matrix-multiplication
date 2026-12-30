@@ -5,8 +5,8 @@ import Binary425
 
 After dividing by a unit in the four-dimensional space, let the three
 remaining generators act by a, b, c. Assume the first three generators
-1, a, b already generate W from V. The paper argument in growth.md
-supplies that hypothesis. The rank bound below is purely linear algebra.
+1, a, b already generate W from V. Directions425.Frame.generate supplies
+that hypothesis in the application. The rank bound below is purely linear algebra.
 -/
 set_option autoImplicit false
 namespace NextProduct425
