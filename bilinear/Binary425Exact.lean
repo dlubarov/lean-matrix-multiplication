@@ -1,5 +1,6 @@
 import Binary425Exact.Bounds
 import Binary425Exact.CommonPlane
+import Binary425Exact.CrossRank
 import Binary425Exact.CrossRows
 import Binary425Exact.Elimination
 import Binary425Exact.EqualRows

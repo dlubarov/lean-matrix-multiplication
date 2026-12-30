@@ -57,8 +57,10 @@ jobs:
           build: "false"
       - name: Replay the integer calculations in the manuscript
         run: python3 -B bilinear/check_book.py
-      - name: Check both witnesses and replay the bilinear theorems in Nanoda
-        run: bash bilinear/check.sh
+      - name: Check the rank 33 Lean proofs, axiom audit and witnesses
+        run: bilinear/Binary425Exact/verify.sh --quick
+      - name: Build the other bilinear proofs and replay all public roots in Nanoda
+        run: bash bilinear/check.sh --nanoda
       - name: Check the reading map and proof index
         run: bash bilinear/tools/make_index.sh --check
 

@@ -174,3 +174,19 @@ import Binary425Exact
 /-- info: 'EqualRows425.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms EqualRows425.two
+
+/-- info: 'CrossRank425.sample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.sample
+
+/-- info: 'CrossRank425.lower_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.lower_two
+
+/-- info: 'CrossRank425.lower_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.lower_three
+
+/-- info: 'CrossRank425.reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.reduction
