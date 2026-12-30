@@ -214,3 +214,31 @@ import Binary425Exact
 /-- info: 'LiftRank425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LiftRank425.lower
+
+/-- info: 'Cubic425.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.injective
+
+/-- info: 'Cubic425.encode_mask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.encode_mask
+
+/-- info: 'Cubic425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.lower
+
+/-- info: 'Cubic425.remaining' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubic425.remaining
+
+/-- info: 'PolynomialLine425.principal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PolynomialLine425.principal
+
+/-- info: 'PolynomialLine425.linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PolynomialLine425.linear
+
+/-- info: 'Generator425.generator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Generator425.generator
