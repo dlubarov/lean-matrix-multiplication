@@ -50,12 +50,13 @@ bound first and the construction in §§15–16. The earlier
 [fifth-column proof](bilinear/docs/Binary425.pdf) establishes 32 in
 [Lean](bilinear/Binary425.lean#L1536). The new [rank theorems](bilinear/Binary425Exact/Bounds.lean)
 prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
-the remaining 12-dimensional space to exclude. Lean now proves the
-[dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof)
-and [both exact ranks](bilinear/Binary425Exact/Reduction.lean) under
-[four explicit hypotheses](bilinear/Binary425Exact/#what-lean-proves).
-Three are projection exclusions. The fourth concerns a scaled copy
-on all nonzero lifts. These still rely on the paper and searches.
+the remaining 12-dimensional space to exclude. Lean proves the
+[dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof),
+the [cubic normal form](bilinear/Binary425Exact/scaled/README.md#lean-reduction)
+and [both exact ranks](bilinear/Binary425Exact/FiniteReduction.lean) under
+[four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
+The remaining work is to certify the finite searches, including their
+coverage of the cases.
 
 ## Why 42 products cannot suffice
 
@@ -99,8 +100,8 @@ to limit concurrency. Each directory describes its checks in detail.
 
 | Proof | Additional checks | Dependencies beyond the Lean kernel |
 | --- | --- | --- |
-| [Bilinear Lean proofs](bilinear/) | `bash bilinear/check.sh` audits the theorems, checks both witnesses and replays nine statements in Nanoda. | Only `propext`, `Classical.choice` and `Quot.sound`. |
-| [Rank 33 draft](bilinear/Binary425Exact/) | `bilinear/Binary425Exact/verify.sh` includes the three required search replays. | The lower bound also relies on the paper and external C++17 computations. |
+| [Bilinear Lean proofs](bilinear/) | `bash bilinear/check.sh` audits the theorems, checks both witnesses and replays eleven statements in Nanoda. | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Rank 33 draft](bilinear/Binary425Exact/) | `bilinear/Binary425Exact/verify.sh` includes the three required search replays. | Four finite exclusions rely on external computations and coverage arguments. |
 | [Commutative](commutative/) | `lake env lean commutative/Audit.lean` | The same three standard axioms. |
 | [Unrestricted](unrestricted/) | `lake env lean unrestricted/Audit.lean` | Also trusts the Lean native compiler for 14 finite checks with `native_decide`. |
 

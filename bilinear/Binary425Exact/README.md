@@ -94,20 +94,26 @@ their count.
 `NoSmallThirteen` and `NoDirectFourteen`, every such clean formula
 forces a scaled copy on the list enlarged by all nonzero lifts.
 The proof covers the full [dimension-21 argument](circuits.md#lean-proof).
-In particular, the theorem [Reduction425.exact_ranks](Reduction.lean)
-gives both ranks equal to 33 under **four explicit hypotheses**.
+[FiniteReduction425.rank_eq_33_iff](FiniteReduction.lean) now replaces
+that scaled case with a finite search. Given the three projection
+exclusions, binary rank 33 is equivalent to `Shapes425.Excluded`.
+[FiniteReduction425.exact_ranks](FiniteReduction.lean) gives both
+ranks equal to 33 under **four finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
 | --- | --- |
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `Reduction425.NoScaled` | A clean formula of length 32 with the multiplier and colon condition on the enlarged list |
+| `Shapes425.Excluded` | A successful list of 32 lifts for an admissible [cubic shape](Shapes.lean) and two independent binary five-vectors |
 
-The first three hypotheses concern [finite configurations](#an-exact-test-for-32).
-The fourth uses the [scaled-copy argument](scaled/README.md), including
-its passage to finite lists. These hypotheses are inputs to the Lean
-theorem. The C++ and Python replays do not supply Lean proofs.
+The first three hypotheses concern the [projection test](#an-exact-test-for-32).
+The fourth uses the [scaled-copy reduction](scaled/README.md#lean-reduction).
+Lean proves the reduction all the way to eight unknown cubic entries
+and two binary vectors. The external search reduces these possibilities
+further by symmetry. Checking the four hypotheses still requires the
+finite computations and the arguments that their reductions cover every
+case. The external replays do not supply Lean proofs.
 
 ## Verification by step
 
@@ -135,7 +141,10 @@ theorem. The C++ and Python replays do not supply Lean proofs.
 | Three generators suffice on an infinite field under the expansion bound | [Generators.lean](Generators.lean), [univariate proof](growth.md#a-univariate-proof-in-lean) | Lean kernel |
 | Second product has dimension 20 to 22 on the basis and on all lifts. Equality at 22 gives a scaled copy | [BinaryGrowth.lean](BinaryGrowth.lean), [Lifts.lean](Lifts.lean) | Lean kernel |
 | Dimension 20 would allow at most eight rank-two left factors | [Endpoint.lean](Endpoint.lean) | Lean kernel |
-| Dimension 22 is impossible | [Scaled copy](scaled/README.md) | Paper proof and exhaustive enumeration |
+| Squaring the colon condition and obtaining a linear coefficient vector | [Squares.lean](Squares.lean), [Ratios.lean](Ratios.lean), [Normalize.lean](Normalize.lean), [Multiplier.lean](Multiplier.lean) | Lean kernel |
+| Cubic matrix and three prescribed columns after a binary change of basis | [Cubics.lean](Cubics.lean), [ThreeTargets.lean](ThreeTargets.lean), [OuterBases.lean](OuterBases.lean), [MovePencils.lean](MovePencils.lean) | Lean kernel |
+| Passage to the finite cubic problem | [Shapes.lean](Shapes.lean), [FiniteReduction425.exclude_scaled](FiniteReduction.lean) | Lean kernel |
+| `Shapes425.Excluded` | [Scaled search](scaled/README.md) | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -145,7 +154,7 @@ theorem. The C++ and Python replays do not supply Lean proofs.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [Reduction425.exact_ranks](Reduction.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [FiniteReduction425.exact_ranks](FiniteReduction.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 

@@ -21,7 +21,9 @@
     "Upper425.matrix_multiplication",
     "Binary425Exact.integer_bounds",
     "Binary425Exact.rank_eq_33_iff",
-    "Binary425Exact.integer_of_binary"
+    "Binary425Exact.integer_of_binary",
+    "FiniteReduction425.rank_eq_33_iff",
+    "FiniteReduction425.exact_ranks"
   ],
   "pp_options": {
     "explicit": false,

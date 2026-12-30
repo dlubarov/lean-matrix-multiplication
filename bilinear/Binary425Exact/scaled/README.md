@@ -103,6 +103,55 @@ makes the first three columns of $G$ equal to $\beta e_1,\beta e_2,
 \beta e_3$. Also $\beta e_4$ and $t\beta e_4$ are images under $G$ of
 vectors with entries of degree at most one.
 
+## Lean reduction
+
+[FiniteReduction425.exclude_scaled](../FiniteReduction.lean) reduces the
+scaled-copy case to [Shapes425.Excluded](../Shapes.lean). The latter
+quantifies over eight four-bit polynomials, two binary five-vectors and
+finite lists of products and coefficients. The proof works directly
+over $\mathbb F_2(t)$.
+
+**Squaring.** [Squares.lean](../Squares.lean) writes a rational function
+uniquely as $u^2+t v^2$. The output and the extension to all available
+products commute with squaring. Thus $\lambda Y_i^2\in D$ implies that
+both $uY_i$ and $vY_i$ lie in $D$ for $\lambda=u^2+t v^2$. The colon
+condition puts $u,v$ in $C$.
+
+**The degree-one argument.** Write $H=\langle 1,t\rangle_{\mathbb F_2}$.
+Call a scalar $c$ attainable if for every binary four-vector $x$,
+$cx$ has a preimage $A(x)\in H^5$ under $G$. The output equations
+give the attainable values $\beta l_j$, with at least two distinct
+nonzero values by differentiation.
+
+Let $c,d$ be two such values and choose preimages $A(x),B(x)$.
+If $dH\cap cH=0$, the sixteen vectors $dA(x)-cB(x)$ are distinct
+and belong to the kernel line of $G$. A nonzero coordinate on this
+line takes all sixteen values of $dH+cH$. The ratio of any other
+coordinate to this one preserves that finite set by multiplication.
+It must be binary, since a nonconstant rational function is
+transcendental. Uniqueness of the decomposition in $dH+cH$ now forces
+$A(x)=0$ whenever its chosen coordinate vanishes. That coordinate
+vanishes for four of the sixteen pairs, yet $G A(x)=cx$ forces
+$x=0$. This contradiction proves [the ratio lemma](../Ratios.lean).
+
+Rescale $G$ so that $c,d$ become two distinct nonzero elements of $H$.
+Attainability is additive, so $1,t$ are attainable. For any attainable
+$x$, both $x$ and $x+t$ are ratios of linear polynomials. Write
+$xu=v$ and $(x+t)p=q$. If both denominators were nonconstant,
+$(v+tu)p=qu$ would have degree three on the left and at most two
+on the right. Hence $x\in H$. [Normalize.lean](../Normalize.lean)
+and [Multiplier.lean](../Multiplier.lean) apply this argument and
+restore the factor $\beta$.
+
+**Cubic entries and fixed columns.** [Cubics.lean](../Cubics.lean)
+reads $G_{ij}$ and $tG_{ij}$ using the two left input slices,
+so both have degree at most four. [ThreeTargets.lean](../ThreeTargets.lean)
+takes degree four in the minors on the kernel line to obtain three
+independent binary preimages. [OuterBases.lean](../OuterBases.lean)
+and [MovePencils.lean](../MovePencils.lean) extend these to bases
+and transport the multiplication slices, multiplier and targets.
+This yields the prescribed first three columns used in [generate.py](generate.py).
+
 ## Generating the finite lists
 
 Run [replay.sh](replay.sh) from this directory or the parent. It rebuilds
@@ -240,5 +289,6 @@ for each. The figures below count repetitions.
 | 2 | 7 | 7 | 27,195 | 0 | 0 |
 
 This finishes the finite part of the exclusion. It is a computational
-proof with replayable source. The classification and the searches have
-not been formalized in Lean.
+proof with replayable source. The Lean reduction stops at the finite
+shape conditions. Further symmetry reductions, pruning and the exhaustive
+computations are external to Lean.

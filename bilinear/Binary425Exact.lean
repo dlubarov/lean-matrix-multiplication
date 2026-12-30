@@ -9,12 +9,14 @@ import Binary425Exact.CubicWords
 import Binary425Exact.Elimination
 import Binary425Exact.Endpoint
 import Binary425Exact.EqualRows
+import Binary425Exact.FiniteReduction
 import Binary425Exact.FirstProduct
 import Binary425Exact.Generator
 import Binary425Exact.LastDimension
 import Binary425Exact.LiftRank
 import Binary425Exact.Minimal
 import Binary425Exact.Moments
+import Binary425Exact.Multiplier
 import Binary425Exact.NextProduct
 import Binary425Exact.PolynomialLine
 import Binary425Exact.Projection
@@ -23,6 +25,7 @@ import Binary425Exact.ResidualLine
 import Binary425Exact.ResidualRank
 import Binary425Exact.Ring425
 import Binary425Exact.Small
+import Binary425Exact.ThreeTargets
 import Binary425Exact.Transfer
 import Binary425Exact.TwoLabels
 import Binary425Exact.Upper425
@@ -34,7 +37,7 @@ import Binary425Exact.Upper425
 `Binary425.matrix_multiplication` gives a lower bound of 32 over the two-element field.
 `Binary425Exact.integer_bounds` puts both ranks between 32 and 33, and
 `Binary425Exact.rank_eq_33_iff` identifies the remaining condition over the binary field.
-`Reduction425.exact_ranks` gives both ranks equal to 33 under the three
-projection exclusions and `Reduction425.NoScaled`. The companion paper
-and search programs address these hypotheses outside Lean.
+`FiniteReduction425.exact_ranks` gives both ranks equal to 33 under the
+three projection exclusions and `Shapes425.Excluded`. The four hypotheses
+are finite. Their search replays and coverage arguments remain external.
 -/

@@ -478,3 +478,119 @@ import Binary425Exact
 /-- info: 'Reduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Reduction425.exact_ranks
+
+/-- info: 'Squares425.decompose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Squares425.decompose
+
+/-- info: 'Squares425.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Squares425.unique
+
+/-- info: 'Squares425.descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Squares425.descend
+
+/-- info: 'Squares425.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Squares425.multiplier
+
+/-- info: 'Pencils425.scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Pencils425.scalar
+
+/-- info: 'Ratios425.ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ratios425.ratio
+
+/-- info: 'Normalize425.shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Normalize425.shift
+
+/-- info: 'Normalize425.normalize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Normalize425.normalize
+
+/-- info: 'Multiplier425.Model.target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Multiplier425.Model.target
+
+/-- info: 'Multiplier425.Model.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Multiplier425.Model.distinct
+
+/-- info: 'Multiplier425.Model.normalize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Multiplier425.Model.normalize
+
+/-- info: 'Cubics425.cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubics425.cubic
+
+/-- info: 'Cubics425.normal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Cubics425.normal
+
+/-- info: 'ThreeTargets425.leading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ThreeTargets425.leading
+
+/-- info: 'ThreeTargets425.three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ThreeTargets425.three
+
+/-- info: 'OuterBases425.matched' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OuterBases425.matched
+
+/-- info: 'OuterBases425.spans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OuterBases425.spans
+
+/-- info: 'MovePencils425.fit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MovePencils425.fit
+
+/-- info: 'MovePencils425.target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MovePencils425.target
+
+/-- info: 'MovePencils425.first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MovePencils425.first
+
+/-- info: 'MovePencils425.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MovePencils425.distinct
+
+/-- info: 'Shapes425.represent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shapes425.represent
+
+/-- info: 'Shapes425.images' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shapes425.images
+
+/-- info: 'Shapes425.independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shapes425.independent
+
+/-- info: 'Shapes425.lifted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shapes425.lifted
+
+/-- info: 'FiniteReduction425.exclude_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FiniteReduction425.exclude_scaled
+
+/-- info: 'FiniteReduction425.necessary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FiniteReduction425.necessary
+
+/-- info: 'FiniteReduction425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FiniteReduction425.rank_eq_33_iff
+
+/-- info: 'FiniteReduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FiniteReduction425.exact_ranks

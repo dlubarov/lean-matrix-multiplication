@@ -23,10 +23,11 @@ pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z
 and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
 particular 12-dimensional subspace. The [second product bounds](Binary425Exact/growth.md)
 and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
-[Reduction425.exact_ranks](Binary425Exact/Reduction.lean) under
-[four explicit hypotheses](Binary425Exact/#what-lean-proves). The
-projection exclusions and scaled-copy argument still rely on paper
-proofs and external computations.
+[FiniteReduction425.exact_ranks](Binary425Exact/FiniteReduction.lean)
+under [four finite hypotheses](Binary425Exact/#what-lean-proves). Lean
+also verifies the [scaled-copy reduction](Binary425Exact/scaled/README.md#lean-reduction)
+to eight unknown cubics and two binary vectors. The search programs
+and their coverage arguments remain external.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product
@@ -124,7 +125,7 @@ bash bilinear/check.sh
 The [script](check.sh) builds all four libraries, runs the axiom audits
 for the [lower bounds](Audit.lean) and [rank 33 project](Audit425Exact.lean),
 and checks both 33-term witnesses with Python. It streams the four original
-statements and five new ones with their transitive dependencies from
+statements and seven rank-33 statements with their transitive dependencies from
 `leanexport` to the separate Nanoda kernel. The [configuration](nanoda.json)
 rejects any axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The printed statements omit proof bodies for readability. Nanoda receives
