@@ -2,6 +2,7 @@ import Binary425Exact.Bounds
 import Binary425Exact.CommonPlane
 import Binary425Exact.FirstProduct
 import Binary425Exact.LastDimension
+import Binary425Exact.Minimal
 import Binary425Exact.NextProduct
 import Binary425Exact.Projection
 import Binary425Exact.ResidualLine

@@ -118,3 +118,19 @@ import Binary425Exact
 /-- info: 'Binary425Exact.integer_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Binary425Exact.integer_of_binary
+
+/-- info: 'Minimal425.exchange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.exchange
+
+/-- info: 'Minimal425.clean_of_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.clean_of_min
+
+/-- info: 'Minimal425.choose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.choose
+
+/-- info: 'Minimal425.rank_eq_33_iff_no_clean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.rank_eq_33_iff_no_clean
