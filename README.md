@@ -55,7 +55,9 @@ the remaining 12-dimensional space to exclude. Lean proves the
 the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lean-reduction),
 the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean)
 and the [reduction of the exceptional system to four cases](bilinear/Binary425Exact/FortyOrbit.lean).
-It proves [both exact ranks](bilinear/Binary425Exact/FortyOrbit.lean)
+With the three projection exclusions, [a dimension count](bilinear/Binary425Exact/FortyTriples.lean)
+eliminates two of those cases.
+Lean proves [both exact ranks](bilinear/Binary425Exact/FortyTriples.lean)
 under [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
 The three projection exclusions and the final defect-space searches
 still need Lean certificates.

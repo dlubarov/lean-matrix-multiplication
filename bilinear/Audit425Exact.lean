@@ -1278,3 +1278,67 @@ import Binary425Exact
 /-- info: 'FortyOrbit425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FortyOrbit425.exact_ranks
+
+/-- info: 'FortyCost425.realization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCost425.realization
+
+/-- info: 'FortyCost425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCost425.lower
+
+/-- info: 'FifthBudget425.pure_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBudget425.pure_sum
+
+/-- info: 'FifthBudget425.budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBudget425.budget
+
+/-- info: 'FortyTypes425.unique' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FortyTypes425.unique
+
+/-- info: 'FortyTypes425.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTypes425.coordinate
+
+/-- info: 'FortyTypes425.left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTypes425.left
+
+/-- info: 'FortyTypes425.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTypes425.vanishes
+
+/-- info: 'FortyTriples425.count_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.count_le
+
+/-- info: 'FortyTriples425.eleven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.eleven
+
+/-- info: 'FortyTriples425.fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.fits
+
+/-- info: 'FortyTriples425.capacities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.capacities
+
+/-- info: 'FortyTriples425.representative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.representative
+
+/-- info: 'FortyTriples425.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.sufficient
+
+/-- info: 'FortyTriples425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.rank_eq_33_iff
+
+/-- info: 'FortyTriples425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.exact_ranks

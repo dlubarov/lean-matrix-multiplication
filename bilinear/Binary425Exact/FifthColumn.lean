@@ -134,7 +134,7 @@ theorem kernel_iff {W : Space} {a : Z × D} (m : a ∈ lifts W) :
   · intro h
     exact ⟨⟨m.1,LinearMap.mem_ker.mpr (congrArg Prod.snd h)⟩,m.2⟩
 
-private theorem left_unique {x y u v x' y' u' v' : X}
+theorem left_unique {x y u v x' y' u' v' : X}
     (e : blocks4 x y u v = blocks4 x' y' u' v') (n : blocks4 x y u v ≠ 0) :
     x = x' ∧ y = y' := by
   have bit : ∀ a b s t c d l m : F, (s ≠ 0 ∨ t ≠ 0) →

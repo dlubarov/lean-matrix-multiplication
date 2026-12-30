@@ -55,6 +55,10 @@ roots=(
   FortyOrbit425.iff_catalog
   FortyOrbit425.rank_eq_33_iff
   FortyOrbit425.exact_ranks
+  FortyTriples425.eleven
+  FortyTriples425.representative
+  FortyTriples425.rank_eq_33_iff
+  FortyTriples425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

@@ -471,6 +471,37 @@ requires no claim about the order of the full symmetry group.
 | 1 | `0x70921818` | 30 | 30 |
 | 2 | `0x202027f01` | 29 | 28 or 29 |
 
+### At least eleven triples
+
+Call the 16 points with three nonzero label coordinates *triples*.
+There are 16, 12, 10 and 9 available in the four rows of the table.
+[FortyTriples425.eleven](../FortyTriples.lean) shows that a basis must
+use **at least 11** under the three projection exclusions. Thus the
+last two cases disappear, and the second can omit at most one triple.
+
+Here is the dimension argument. Write $P$ for projection to four
+columns. For each defect block $a$ let $N_a=W\cap\ker a$.
+Rank-nullity applied first to $a$ and then to $P$ gives
+
+$$
+\dim a(W)+\dim P(N_a)+\dim(K\cap N_a)=12.
+$$
+
+* [FortyCost.lean](../FortyCost.lean) realizes a complete $W$ as
+  the defect space of a 32-product basis. The projection exclusions
+  then imply $\sum_a\dim a(W)\ge15$.
+* [FifthBudget.lean](../FifthBudget.lean) bounds the pure contribution
+  by $s\le\sum_a\dim(K\cap N_a)$, using the three linear output maps.
+* [FortyTypes.lean](../FortyTypes.lean) partitions the other 24 points
+  according to which of $x,y,x+y$ vanishes. Every lift in that class
+  has the corresponding block $a$ zero. Within each class the labels
+  are distinct coordinate vectors, so at most $\dim P(N_a)$ of its
+  points can be chosen.
+
+The pure terms and the selected non-triples therefore use at most
+$3\cdot12-15=21$ places in the basis. The external replay below still
+tests the original larger set of cases independently.
+
 ### External extension search
 
 For each projected space, omit the required number of products up to the
