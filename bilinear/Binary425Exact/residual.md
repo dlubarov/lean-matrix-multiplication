@@ -104,6 +104,42 @@ rank two.
 Thus $\delta\ge3$. Even without minimizing the basis, the argument up
 to $R_j\ne0$ shows that a list consisting of any basis has $\delta>0$.
 
+## The Lean argument
+
+The formalization follows the four-extra version in [circuits.md](circuits.md).
+It uses the three required finite exclusions. The optional overlap
+search supplies the stronger five-extra assumption used above.
+
+* [Minimal.lean](Minimal.lean) exchanges a basis product with any
+  product whose coefficient at that position is nonzero. Minimizing
+  the rank-two left count therefore gives the clean span property.
+* [CrossRows.lean](CrossRows.lean) chooses a basis in $Z/E$ and
+  reads $m_{ji}(a_j+a_i)$ by a functional on the row $R_j$.
+  [Elimination.lean](Elimination.lean) shows that $R_j$ cannot be
+  zero. In a collision on different extra positions, both products
+  reduce to simple products on their original left factors.
+* [EqualRows.lean](EqualRows.lean) proves that these products share
+  a nonzero right factor and the same left plane. Their left sum is
+  full by cleanliness. In particular their first columns are different.
+  A plane over the binary field has only three nonzero vectors, so
+  four extras cannot all have the same reduced row.
+* [CrossRank.lean](CrossRank.lean) selects columns spanning the image
+  of a binary linear residual map. Whenever its kernel words are read
+  by the crosses modulo $E$, restriction to these columns preserves
+  zero tests and equality tests on the reduced rows. Two distinct
+  nonzero strings need at least two bits. With the shared-right
+  exclusion all four strings are distinct and need at least three.
+* [ResidualRank.lean](ResidualRank.lean) uses all ordered pairs of
+  left indices, including the zero diagonal and the repeated minors.
+  The four binary entries in positions $(0,1),(0,0),(1,1),(1,0)$
+  give the coefficients in increasing degree. A zero column gives
+  exactly the block identities needed to read the word on $Z/E$.
+* [LiftRank.lean](LiftRank.lean) requires only that every two-by-two
+  minor comparing an available row with a basis row vanish after
+  injective binary linear encoding into a field. A shared right
+  factor would give a nonzero binary row times the encoding of the
+  mask. The minors would then force binary rank at most one.
+
 ## From a binary dimension to the degree of a polynomial
 
 Use $F(t),P_*,\beta$ from [growth.md](growth.md). For a binary basis

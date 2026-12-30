@@ -83,6 +83,18 @@ The binary rank equals 33 exactly when there is **no complete space of
 dimension 12** in the [test below](#an-exact-test-for-32). This equivalence
 is unconditional. The paper and searches supply the nonexistence argument.
 
+A second reduction starts with the products themselves.
+[Minimal425.rank_eq_33_iff_no_clean](Minimal.lean) proves that it suffices
+to exclude a **clean** formula of length 32. Here clean means that
+every nonzero product in the span of the terms of left rank two
+itself has left rank two. Otherwise a change of product basis decreases
+their count.
+
+Under the three finite exclusions, [ResidualRank425.two](ResidualRank.lean) gives a binary
+rank of at least two for the residual columns. A rank-one condition
+on the lifted rows improves the bound to three by
+[LiftRank425.lower](LiftRank.lean).
+
 ## Verification by step
 
 | Result | Where | Verification |
@@ -99,6 +111,11 @@ is unconditional. The paper and searches supply the nonexistence argument.
 | `NoOverlapFifteen` (optional) | [Overlap search](overlap/README.md) | Exhaustive enumeration |
 | Lower bounds of ten, then eleven, and remaining dimension pairs at eleven | `Projection425.reduction`, `eleven`, `frontier` | Lean kernel, conditional |
 | At least five extra rank-two terms per side after picking the independent crosses | `Projection425.extras` | Lean kernel, conditional |
+| A formula may be chosen clean | [Minimal.lean](Minimal.lean) | Lean kernel |
+| At least four extra rank-two left terms using only the three required exclusions | [CrossRows.lean](CrossRows.lean), `CrossRows425.four` | Lean kernel, conditional |
+| The reduced rows are nonzero, at most three coincide, and they are distinct given the common-right-factor exclusion | [Elimination.lean](Elimination.lean), [EqualRows.lean](EqualRows.lean) | Lean kernel |
+| Binary rank bounds by restricting to a basis of columns | [CrossRank.lean](CrossRank.lean) | Lean kernel, conditional |
+| Application to the four coefficient blocks and a rank-one matrix on the lifts | [ResidualRank.lean](ResidualRank.lean), [LiftRank.lean](LiftRank.lean) | Lean kernel, conditional |
 | $YC=D$ on a basis or the full list of lifts, given the block identities and dimension of $D$ | [FirstProduct.lean](FirstProduct.lean), `FirstProduct425.fills` | Lean kernel |
 | Expansion and the second product bound and equality case given three generators | [NextProduct.lean](NextProduct.lean) | Lean kernel |
 | Three generators suffice, and the dimension is at least 21 | [Growth](growth.md) and [residuals](residual.md) | Paper proofs |
@@ -129,7 +146,8 @@ bilinear/Binary425Exact/verify.sh
 ```
 
 The [quick check](verify.sh) builds Lean, runs the [axiom audit](../Audit425Exact.lean)
-and checks both formulas against the Lean data. CI includes this check.
+and checks both formulas against the Lean data. CI reports this step
+separately before the longer Nanoda replay.
 The full command repeats it and runs all three required searches.
 To run the searches on GitHub, open the [Lean workflow](https://github.com/dlubarov/lean-matrix-multiplication/actions/workflows/lean.yml),
 select **Run workflow** and enable **Replay the three external searches for the rank 33 draft**.

@@ -118,3 +118,99 @@ import Binary425Exact
 /-- info: 'Binary425Exact.integer_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Binary425Exact.integer_of_binary
+
+/-- info: 'Minimal425.exchange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.exchange
+
+/-- info: 'Minimal425.clean_of_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.clean_of_min
+
+/-- info: 'Minimal425.choose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.choose
+
+/-- info: 'Minimal425.rank_eq_33_iff_no_clean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Minimal425.rank_eq_33_iff_no_clean
+
+/-- info: 'CrossRows425.chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.chart
+
+/-- info: 'CrossRows425.four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.four
+
+/-- info: 'CrossRows425.read' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.read
+
+/-- info: 'CrossRows425.detect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.detect
+
+/-- info: 'Elimination425.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Elimination425.nonzero
+
+/-- info: 'Elimination425.different' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Elimination425.different
+
+/-- info: 'Elimination425.simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Elimination425.simple
+
+/-- info: 'EqualRows425.collision' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms EqualRows425.collision
+
+/-- info: 'EqualRows425.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms EqualRows425.distinct
+
+/-- info: 'EqualRows425.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms EqualRows425.two
+
+/-- info: 'CrossRank425.sample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.sample
+
+/-- info: 'CrossRank425.lower_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.lower_two
+
+/-- info: 'CrossRank425.lower_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.lower_three
+
+/-- info: 'CrossRank425.reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRank425.reduction
+
+/-- info: 'ResidualRank425.reads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualRank425.reads
+
+/-- info: 'ResidualRank425.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualRank425.two
+
+/-- info: 'ResidualRank425.three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualRank425.three
+
+/-- info: 'LiftRank425.not_additive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LiftRank425.not_additive
+
+/-- info: 'LiftRank425.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LiftRank425.unique
+
+/-- info: 'LiftRank425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LiftRank425.lower

@@ -4,7 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
-bilinear/Binary425Exact/verify.sh --quick
+case "$#:${1-}" in
+  0:) bilinear/Binary425Exact/verify.sh --quick ;;
+  1:--nanoda) lake build Binary425Exact ;;
+  *) echo "usage: $0 [--nanoda]" >&2; exit 2 ;;
+esac
 modules=(BinaryMM Binary424 Binary425)
 roots=(
   Audit43.Binary.matrix_multiplication
