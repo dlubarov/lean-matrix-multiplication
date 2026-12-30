@@ -29,8 +29,7 @@ def encode : Bits →ₗ[F] Binary425.R where
 private theorem coeffs (w : Bits) :
     (poly w).coeff 0 = w 0 1 ∧ (poly w).coeff 1 = w 0 0 ∧
     (poly w).coeff 2 = w 1 1 ∧ (poly w).coeff 3 = w 1 0 := by
-  simp only [poly,coeff_add,coeff_C_mul_X_pow]
-  simp
+  simp only [poly,coeff_add,coeff_C_mul_X_pow] <;> simp
 
 theorem injective : Function.Injective encode := by
   intro w v h

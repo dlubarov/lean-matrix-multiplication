@@ -20,8 +20,8 @@ theorem degree (v : Bits) : encode v ∈ scaled 1 4 := by
   have plus (f g : F[X]) (hf : f.natDegree < 4) (hg : g.natDegree < 4) :
       (f+g).natDegree < 4 := (natDegree_add_le _ _).trans_lt (max_lt hf hg)
   unfold poly
-  exact plus _ _ (plus _ _ (plus _ _ (term _ _ (by decide)) (term _ _ (by decide)))
-    (term _ _ (by decide))) (term _ _ (by decide))
+  exact plus _ _ (plus _ _ (plus _ _ (term (v 0 1) 0 (by decide))
+    (term (v 0 0) 1 (by decide))) (term (v 1 1) 2 (by decide))) (term (v 1 0) 3 (by decide))
 
 variable {J : Type} [Fintype J] {a : J → Input} {b : J → Other} {p : J → Z}
 
@@ -44,8 +44,7 @@ theorem generator (eight : NoEight) (seven : NoSmallThirteen) (six : NoDirectFou
     fun _ _ h => funext fun j => Cubic425.injective (congrFun h j)
   have m : T.map encodeWord = U := by
     unfold T U
-    rw [Submodule.map_span,← Set.range_comp]
-    rfl
+    simp only [Submodule.map_span,← Set.range_comp,Function.comp_def,word]
   have d : 3 ≤ finrank F U := by
     rw [← m,← (Submodule.equivMapOfInjective _ inj _).finrank_eq]
     exact (Cubic425.lower eight seven six form len clean line).1
@@ -71,13 +70,14 @@ theorem generator (eight : NoEight) (seven : NoSmallThirteen) (six : NoDirectFou
       ⟨Pi.single s 1,by intro A B; simp [Pi.single_apply,ite_mul]⟩
     have e : word a b p c s * word a b p r j = word a b p r s * word a b p c j :=
       line _ _ avail j c r
-    rw [Pi.smul_apply,smul_eq_mul,div_mul_eq_mul_div,div_eq_iff nz,mul_comm]
-    exact e
+    change word a b p r j / word a b p c j * word a b p c s = word a b p r s
+    rw [div_mul_eq_mul_div,div_eq_iff nz]
+    exact (mul_comm _ _).trans e
   have deg (w) (hw : w ∈ U) (i : J) : w i ∈ scaled 1 4 := by
     have h : U ≤ (scaled 1 4).comap (LinearMap.proj i) := by
       apply Submodule.span_le.mpr
       rintro _ ⟨r,rfl⟩
-      exact degree (residual a b p (CrossRank425.columns a b r) i)
+      exact Generator425.degree (residual a b p (CrossRank425.columns a b r) i)
     exact h hw
   obtain ⟨g,_,ng,lo,fac⟩ := PolynomialLine425.linear dim sub d deg
   exact ⟨g,ng,lo,fun r => fac _ (Submodule.subset_span (Set.mem_range_self r))⟩
