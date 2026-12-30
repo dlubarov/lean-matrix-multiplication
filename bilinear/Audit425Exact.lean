@@ -190,3 +190,27 @@ import Binary425Exact
 /-- info: 'CrossRank425.reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms CrossRank425.reduction
+
+/-- info: 'ResidualRank425.reads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualRank425.reads
+
+/-- info: 'ResidualRank425.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualRank425.two
+
+/-- info: 'ResidualRank425.three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualRank425.three
+
+/-- info: 'LiftRank425.not_additive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LiftRank425.not_additive
+
+/-- info: 'LiftRank425.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LiftRank425.unique
+
+/-- info: 'LiftRank425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LiftRank425.lower
