@@ -90,10 +90,24 @@ every nonzero product in the span of the terms of left rank two
 itself has left rank two. Otherwise a change of product basis decreases
 their count.
 
-Under the three finite exclusions, [ResidualRank425.two](ResidualRank.lean) gives a binary
-rank of at least two for the residual columns. A rank-one condition
-on the lifted rows improves the bound to three by
-[LiftRank425.lower](LiftRank.lean).
+[Reduction425.scaled](Reduction.lean) proves that under `NoEight`,
+`NoSmallThirteen` and `NoDirectFourteen`, every such clean formula
+forces a scaled copy on the list enlarged by all nonzero lifts.
+The proof covers the full [dimension-21 argument](circuits.md#lean-proof).
+In particular, the theorem [Reduction425.exact_ranks](Reduction.lean)
+gives both ranks equal to 33 under **four explicit hypotheses**.
+
+| Hypothesis | What remains to exclude |
+| --- | --- |
+| `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
+| `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
+| `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
+| `Reduction425.NoScaled` | A clean formula of length 32 with the multiplier and colon condition on the enlarged list |
+
+The first three hypotheses concern [finite configurations](#an-exact-test-for-32).
+The fourth uses the [scaled-copy argument](scaled/README.md), including
+its passage to finite lists. These hypotheses are inputs to the Lean
+theorem. The C++ and Python replays do not supply Lean proofs.
 
 ## Verification by step
 
@@ -125,18 +139,13 @@ on the lifted rows improves the bound to three by
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
-| Three groups and passage from a plane on each minimal pair of dependencies to a common plane, given local geometry and dimension bounds | [CommonPlane.lean](CommonPlane.lean) | Lean kernel |
-| Coefficient comparison and splitting a dependency in adapted coordinates, given the wedge equations and the two-label exclusion | [TwoLabels.lean](TwoLabels.lean) | Lean kernel |
-| Support on the rank-two positions in dimension 21 | [Circuits](circuits.md) | Paper proof using the preceding lemmas |
-| Specialization at zero, relation coverage from full row rank, and final dimension inequality | [LastDimension.lean](LastDimension.lean), `LastDimension425.last` | Lean kernel |
-
-[Small425.reduction](Small.lean) uses `NoEight`, `NoSmallThirteen` and
-`NoDirectFourteen`. Its other hypotheses are a clean 32-term formula and
-the absence of a scaled copy on the enlarged list. The latter still
-needs the cubic classification and the scaled search. In dimension 21
-the local geometry of circuit labels and the application of the circuit
-lemmas to the formula remain to be formalized. The finite searches and
-their coverage arguments are external to Lean.
+| Separation of right sums and at least three labels per circuit | [Labels.lean](Labels.lean) | Lean kernel |
+| Weighted sums on dependencies, obtained from the polynomial generator | [Moments.lean](Moments.lean) | Lean kernel |
+| A common plane when the linear case has two independent dependencies | [CircuitRank.lean](CircuitRank.lean), [LocalPlane.lean](LocalPlane.lean), [CommonLabels.lean](CommonLabels.lean) | Lean kernel |
+| Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
+| A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
+| Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [Reduction425.exact_ranks](Reduction.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 

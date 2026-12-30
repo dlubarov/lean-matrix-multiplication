@@ -21,11 +21,12 @@ uses binary masks. Lean checks both.
 [Bounds.lean](Binary425Exact/Bounds.lean) defines rank by minimizing over
 pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$
 and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
-particular 12-dimensional subspace. The [basis exchange](Binary425Exact/Minimal.lean), [second product bounds](Binary425Exact/growth.md)
-and [residual rank bounds](Binary425Exact/Small.lean)
-formalize further steps of the lower bound. The [proof and verification guide](Binary425Exact/)
-distinguishes the Lean lemmas from the paper arguments and finite searches
-that exclude this last case.
+particular 12-dimensional subspace. The [second product bounds](Binary425Exact/growth.md)
+and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
+[Reduction425.exact_ranks](Binary425Exact/Reduction.lean) under
+[four explicit hypotheses](Binary425Exact/#what-lean-proves). The
+projection exclusions and scaled-copy argument still rely on paper
+proofs and external computations.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product

@@ -50,11 +50,12 @@ bound first and the construction in §§15–16. The earlier
 [fifth-column proof](bilinear/docs/Binary425.pdf) establishes 32 in
 [Lean](bilinear/Binary425.lean#L1536). The new [rank theorems](bilinear/Binary425Exact/Bounds.lean)
 prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
-the remaining 12-dimensional space to exclude. Lean also proves the
-[second product bounds](bilinear/Binary425Exact/growth.md) and the
-[reduction to a residual line](bilinear/Binary425Exact/Small.lean)
-under explicit hypotheses. The lower bound of 33 still relies on the
-paper and searches, and makes no claim about arbitrary fields.
+the remaining 12-dimensional space to exclude. Lean now proves the
+[dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof)
+and [both exact ranks](bilinear/Binary425Exact/Reduction.lean) under
+[four explicit hypotheses](bilinear/Binary425Exact/#what-lean-proves).
+Three are projection exclusions. The fourth concerns a scaled copy
+on all nonzero lifts. These still rely on the paper and searches.
 
 ## Why 42 products cannot suffice
 

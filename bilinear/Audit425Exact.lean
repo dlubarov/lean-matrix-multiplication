@@ -390,3 +390,91 @@ import Binary425Exact
 /-- info: 'Cubic425.coeffs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Cubic425.coeffs
+
+/-- info: 'Labels425.good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Labels425.good
+
+/-- info: 'Labels425.Good.total_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Labels425.Good.total_ne
+
+/-- info: 'Labels425.Good.many' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Labels425.Good.many
+
+/-- info: 'Moments425.contraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Moments425.contraction
+
+/-- info: 'Moments425.calculation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Moments425.calculation
+
+/-- info: 'CircuitRank425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CircuitRank425.lower
+
+/-- info: 'CircuitRank425.group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CircuitRank425.group
+
+/-- info: 'LocalPlane425.triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalPlane425.triple
+
+/-- info: 'CommonLabels425.local_plane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CommonLabels425.local_plane
+
+/-- info: 'CommonLabels425.common' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CommonLabels425.common
+
+/-- info: 'CommonLabels425.linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CommonLabels425.linear
+
+/-- info: 'Adapted425.split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Adapted425.split
+
+/-- info: 'Adapted425.linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Adapted425.linear
+
+/-- info: 'SingleCircuit425.exclude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SingleCircuit425.exclude
+
+/-- info: 'ConstantCase425.independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ConstantCase425.independent
+
+/-- info: 'ConstantCase425.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ConstantCase425.at_most_one
+
+/-- info: 'Separation425.separate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Separation425.separate
+
+/-- info: 'Separation425.inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Separation425.inj
+
+/-- info: 'Reduction425.fill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Reduction425.fill
+
+/-- info: 'Reduction425.scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Reduction425.scaled
+
+/-- info: 'Reduction425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Reduction425.rank_eq_33_iff
+
+/-- info: 'Reduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Reduction425.exact_ranks

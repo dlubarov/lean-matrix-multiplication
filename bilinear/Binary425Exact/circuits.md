@@ -6,6 +6,46 @@ exclusions in [the overview](README.md), it gives a computer-assisted
 proof of binary bilinear rank 33. This step is entirely algebraic. The earlier overlap search and the
 six-label calculation below are optional.
 
+## Lean proof
+
+[Reduction425.fill](Reduction.lean) formalizes the support conclusion.
+The proof uses [the binary residual rank bound](residual.md#the-lean-argument)
+and the three required projection exclusions. It needs neither the
+overlap search nor the optional independent check below.
+
+* [Labels.lean](Labels.lean) separates the right sums of disjoint
+  groups with one left label each. Thus a nonempty set with at most
+  two labels has nonzero right sum. A dependency on such a set would
+  contradict this after selecting the positions with a fixed minor one.
+* [Moments.lean](Moments.lean) derives (1) and (2) below by comparing
+  coefficients and contracting the wedge relation. In a minimal set
+  with two relations, [CircuitRank.lean](CircuitRank.lean) takes the
+  quotient by $V_Q$ for one circuit $Q$. The image of $\Gamma$ has
+  dimension at most one in the linear case. This limits the labels on
+  $P\setminus Q$ to two for any other circuit $P$ in that set.
+* [LocalPlane.lean](LocalPlane.lean) reads each minor of the common
+  group sum. A nonzero value must be the total right sum in at least
+  two of the three groups, since two proper selections would give
+  disjoint single-label groups with the same right sum. Thus there is
+  only one nonzero value. Within each group it determines the selected
+  subset uniquely. Every position occurs in some selection, so the
+  subset is the entire group. This gives a common plane, which
+  [CommonLabels.lean](CommonLabels.lean) propagates to all dependencies.
+* [SingleCircuit.lean](SingleCircuit.lean) treats a circuit where the
+  two weighted sums take the form $B_x=Y\otimes r$ and
+  $B_y=Y\otimes s+Z\otimes r$. Choose $p$ with $Y_p=1$ and put
+  $\alpha=x_p,\ \beta'=y_p$. Every entry is affine in these bits.
+  Each minor through $p$ is **linear** in the bits since the two mixed
+  terms cancel and $\alpha^2=\alpha$. A nonzero selection by such a
+  minor has at most two labels, a contradiction. This also proves
+  independence of $X,Y'$ in [the constant case](ConstantCase.lean).
+* [Separation.lean](Separation.lean) uses the single-circuit result or
+  [the adapted-coordinate split](Adapted.lean) to prove injectivity at
+  zero. The matrix uses every alternating column and the eight words
+  $Y_i g_0,Y_i g_1$, restricted to $I$. [Specialization](LastDimension.lean)
+  gives full row rank over $\mathbb F_2(t)$. Extending by zero proves
+  the support claim directly, without choosing a basis of relations.
+
 ## Setup
 
 Suppose a 32-term formula exists. Use a basis minimizing the number $f$
