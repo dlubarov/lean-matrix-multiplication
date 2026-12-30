@@ -29,6 +29,10 @@ roots=(
   OrbitData425.count
   OrbitReduction425.rank_eq_33_iff
   OrbitReduction425.exact_ranks
+  Separators425.count
+  Separators425.distinct
+  SeparatorReduction425.rank_eq_33_iff
+  SeparatorReduction425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

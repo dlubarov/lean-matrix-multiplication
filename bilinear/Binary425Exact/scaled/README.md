@@ -200,11 +200,43 @@ checks two tables in [OrbitData.lean](../OrbitData.lean).
 * Each listed operation sequence at a chosen shape returns to the same
   shape, acting on the two five-bit multiplier masks.
 
-For each chosen shape, minimize $c+32d$ over successful pairs of masks.
+For each chosen shape, minimize $32c+d$ over successful pairs of masks.
 No listed sequence fixing that shape can lower this value.
 [OrbitReduction425.survivor](../OrbitReduction.lean) proves that one of
 the 861 surviving cases suffices if a solution exists. Coverage does not
 require a proof that all pairs of surviving cases are inequivalent.
+
+### Checking 836 separating equations
+
+[Separators.lean](../Separators.lean) gives one 80-bit linear functional
+for each system to eliminate. Write a product in the four blocks
+$xu,xv,yu,yv$ and write the functional as
+
+$$
+\sum_{i=0}^3 x_i f_i(u,v) + y_i g_i(u,v).
+$$
+
+The first 40 bits give the four ten-bit masks of $f_i$ and the last
+40 those of $g_i$. In each mask the low five bits act on $u$.
+On the desired output $(0,Z,Z,0)$ the two cross blocks add.
+A disagreement on one coefficient gives a matrix unit on which the
+functional is nonzero.
+
+The [verifier](../Truth.lean) processes all 1,024 choices of $u,v$
+simultaneously. Bit $u+32v$ of a truth table refers to the corresponding
+right input. For each row, the four choices of $(x_i,y_i)$ allow the
+polynomial values $0,\lambda,t\lambda,(1+t)\lambda$ respectively,
+where $\lambda=(c+td)\cdot(u+t^2 v)$. Record two sets of right inputs,
+according to whether the row can contribute zero or one to the
+functional. Both can hold when $\lambda=0$. Combining rows adds their
+possible parities modulo two.
+
+[Functional425.excludes_sound](../Functional.lean) proves that an empty
+odd-parity set and a disagreement on a cross coefficient preclude a
+successful formula. The kernel checks all 836 certificates and the
+[reduction to 25 systems](../SeparatorReduction.lean). A zero certificate
+retains the case. The remaining pairs use the same ordering as the
+external search.
 
 ## Generating the finite lists
 

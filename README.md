@@ -52,8 +52,8 @@ bound first and the construction in §§15–16. The earlier
 prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
 the remaining 12-dimensional space to exclude. Lean proves the
 [dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof),
-the [reduction to 861 cubic systems](bilinear/Binary425Exact/scaled/README.md#lean-reduction)
-and [both exact ranks](bilinear/Binary425Exact/OrbitReduction.lean) under
+the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lean-reduction)
+and [both exact ranks](bilinear/Binary425Exact/SeparatorReduction.lean) under
 [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
 The remaining work is to certify the finite searches, including their
 coverage of the cases.

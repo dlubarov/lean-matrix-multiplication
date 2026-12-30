@@ -23,11 +23,12 @@ pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z
 and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
 particular 12-dimensional subspace. The [second product bounds](Binary425Exact/growth.md)
 and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
-[OrbitReduction425.exact_ranks](Binary425Exact/OrbitReduction.lean)
+[SeparatorReduction425.exact_ranks](Binary425Exact/SeparatorReduction.lean)
 under [four finite hypotheses](Binary425Exact/#what-lean-proves). Lean
 also verifies the [scaled-copy reduction](Binary425Exact/scaled/README.md#lean-reduction)
-to 861 systems on 16 cubic shapes.
-The subsequent searches and the three projection exclusions remain external.
+to 25 systems, including 836 separating equations checked by bit-parallel
+evaluation. The final defect-space searches and the three projection
+exclusions remain external.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product

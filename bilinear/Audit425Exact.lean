@@ -770,3 +770,83 @@ import Binary425Exact
 /-- info: 'OrbitReduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OrbitReduction425.exact_ranks
+
+/-- info: 'TruthBits425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthBits425.lower
+
+/-- info: 'TruthBits425.upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthBits425.upper
+
+/-- info: 'TruthBits425.get_form' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthBits425.get_form
+
+/-- info: 'TruthPoly425.image_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthPoly425.image_at
+
+/-- info: 'TruthPoly425.scaled_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthPoly425.scaled_at
+
+/-- info: 'TruthRows425.agrees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthRows425.agrees
+
+/-- info: 'TruthRows425.allowed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthRows425.allowed
+
+/-- info: 'TruthRows425.combine_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TruthRows425.combine_holds
+
+/-- info: 'Functional425.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Functional425.vanishes
+
+/-- info: 'Functional425.weights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Functional425.weights
+
+/-- info: 'Functional425.separates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Functional425.separates
+
+/-- info: 'Functional425.excludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Functional425.excludes_sound
+
+/-- info: 'Separators425.count' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Separators425.count
+
+/-- info: 'Separators425.distinct' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Separators425.distinct
+
+/-- info: 'Separators425.verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Separators425.verified
+
+/-- info: 'SeparatorReduction425.keep_success' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SeparatorReduction425.keep_success
+
+/-- info: 'SeparatorReduction425.survives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SeparatorReduction425.survives
+
+/-- info: 'SeparatorReduction425.exclude_orbits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SeparatorReduction425.exclude_orbits
+
+/-- info: 'SeparatorReduction425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SeparatorReduction425.rank_eq_33_iff
+
+/-- info: 'SeparatorReduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SeparatorReduction425.exact_ranks
