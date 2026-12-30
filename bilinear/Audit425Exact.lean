@@ -1,0 +1,120 @@
+import Binary425Exact
+
+-- The audit checks the axioms of each result, including those with explicit hypotheses.
+-- The finite exclusions in the paper are not added as axioms.
+
+/-- info: 'CommonPlane425.common_of_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CommonPlane425.common_of_dimensions
+
+/-- info: 'CommonPlane425.three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CommonPlane425.three
+
+/-- info: 'FirstProduct425.twelve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FirstProduct425.twelve
+
+/-- info: 'FirstProduct425.fills' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FirstProduct425.fills
+
+/-- info: 'LastDimension425.cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LastDimension425.cover
+
+/-- info: 'LastDimension425.last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LastDimension425.last
+
+/-- info: 'NextProduct425.expand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NextProduct425.expand
+
+/-- info: 'NextProduct425.upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NextProduct425.upper
+
+/-- info: 'Projection425.rank32_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.rank32_iff
+
+/-- info: 'Projection425.matrix_multiplication' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.matrix_multiplication
+
+/-- info: 'Projection425.extract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.extract
+
+/-- info: 'Projection425.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.simultaneous
+
+/-- info: 'Projection425.reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.reduction
+
+/-- info: 'Projection425.eleven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.eleven
+
+/-- info: 'Projection425.frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.frontier
+
+/-- info: 'Projection425.extras' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Projection425.extras
+
+/-- info: 'ResidualLine425.transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualLine425.transfer
+
+/-- info: 'ResidualLine425.no_shared_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ResidualLine425.no_shared_right
+
+/-- info: 'Ring425.matrix_multiplication' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ring425.matrix_multiplication
+
+/-- info: 'TwoLabels425.split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TwoLabels425.split
+
+/-- info: 'TwoLabels425.injective_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TwoLabels425.injective_at_zero
+
+/-- info: 'Upper425.matrix_multiplication' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Upper425.matrix_multiplication
+
+/-- info: 'Binary425Exact.upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.upper
+
+/-- info: 'Binary425Exact.reduce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.reduce
+
+/-- info: 'Binary425Exact.rank_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.rank_mono
+
+/-- info: 'Binary425Exact.binary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.binary_bounds
+
+/-- info: 'Binary425Exact.integer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.integer_bounds
+
+/-- info: 'Binary425Exact.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.rank_eq_33_iff
+
+/-- info: 'Binary425Exact.integer_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.integer_of_binary

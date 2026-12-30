@@ -1,17 +1,24 @@
 #!/usr/bin/env bash
-# Check the four public statements using a second kernel. No export file is saved.
+# Audit Lean proofs and both 33-term witnesses, then replay the main statements
+# in Nanoda. The long, external lower-bound searches have their own verify.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+bilinear/Binary425Exact/verify.sh --quick
 modules=(BinaryMM Binary424 Binary425)
 roots=(
   Audit43.Binary.matrix_multiplication
   BinaryMM.coefficient_bound
   Binary424.matrix_multiplication
   Binary425.matrix_multiplication
+  Ring425.matrix_multiplication
+  Upper425.matrix_multiplication
+  Binary425Exact.integer_bounds
+  Binary425Exact.rank_eq_33_iff
+  Binary425Exact.integer_of_binary
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean
 prefix="$(lean --print-prefix)"
-lake env leanexport "${modules[@]}" -- "${roots[@]}" |
+lake env leanexport "${modules[@]}" Binary425Exact -- "${roots[@]}" |
   "$prefix/bin/nanoda_bin" bilinear/nanoda.json

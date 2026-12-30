@@ -2,7 +2,7 @@
 
 Every exact bilinear formula for multiplying two $4 \times 4$ matrices over
 $\mathbb F_2$ needs **at least 43 products**. The proof also gives tools for
-rectangular problems. All three lower bounds below have separate Lean targets.
+rectangular problems. The following lower bounds are fully formalized.
 
 | Product | Lower bound | Lean theorem | Build command |
 | --- | ---: | --- | --- |
@@ -10,7 +10,28 @@ rectangular problems. All three lower bounds below have separate Lean targets.
 | $4 \times 2$ by $2 \times 5$ | 32 | [Binary425.matrix_multiplication](Binary425.lean#L1536) | `lake build Binary425` |
 | $4 \times 2$ by $2 \times 4$ | 26 | [Binary424.matrix_multiplication](Binary424.lean#L1243) | `lake build Binary424` |
 
-## Reading the proof
+## The fifth column and the 33-product construction
+
+For the $4 \times 2$ by $2 \times 5$ product, a [computer-assisted draft](docs/Binary425Exact.pdf)
+gives **exactly 33** over $\mathbb F_2$ and $\mathbb Z$.
+The [signed formula](Binary425Exact/Ring425.lean) works over every ring,
+including noncommutative rings. A [second formula](Binary425Exact/Upper425.lean)
+uses binary masks. Lean checks both.
+
+[Bounds.lean](Binary425Exact/Bounds.lean) defines rank by minimizing over
+pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$
+and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
+particular 12-dimensional subspace. The [proof and verification guide](Binary425Exact/)
+distinguishes the Lean lemmas from the paper arguments and finite searches
+that exclude this last case.
+
+```sh
+lake build Binary425Exact                 # Lean proofs for this product
+bilinear/Binary425Exact/verify.sh --quick # Also audit axioms and check the formulas
+bilinear/Binary425Exact/verify.sh         # Also run the lower-bound searches
+```
+
+## Reading the four-by-four proof
 
 Start with the [guide](docs/BinaryMM.pdf). Pages 3–4 derive the two
 inequalities that turn a small support into constraints on the other
@@ -22,6 +43,7 @@ itself, page 27 states it entirely in bits.
 | [Why 42 products cannot suffice](docs/BinaryMM.pdf) · [TeX](docs/BinaryMM.tex) | 28 | Strategy and selected arguments in full |
 | [Binary four-by-four matrix multiplication](docs/Binary43_book.pdf) · [TeX](docs/Binary43_book.tex) | 189 | Detailed proof, with the implications collected in §97 |
 | [The cost of four extra dimensions](docs/Binary43_growth.pdf) · [TeX](docs/Binary43_growth.tex) | 10 | The growth estimate from §2 as a separate note |
+| [The binary bilinear rank of 4 × 2 by 2 × 5 matrix multiplication](docs/Binary425Exact.pdf) · [TeX](docs/Binary425Exact.tex) | 18 | Rank 33 draft, including the signed construction and replay instructions |
 | [The cost of a fifth column](docs/Binary425.pdf) · [TeX](docs/Binary425.tex) | 8 | The 32-product lower bound and a general criterion |
 | [The two-row product](docs/Binary424.pdf) · [TeX](docs/Binary424.tex) | 4 | The 26-product lower bound by squaring and differentiation |
 
@@ -44,7 +66,7 @@ or the [last count](https://dlubarov.github.io/lean-matrix-multiplication/ProofI
   and the older 122-section audit. Its numbering differs from the manuscript.
   Check the single-file edition separately because it declares the same theorems.
 
-### Scope of verification
+### Scope of the four-by-four verification
 
 The manuscript and Lean reach the same bound by slightly different arguments.
 In §§57–60 the manuscript excludes 21 positions before handling weights four
@@ -96,13 +118,16 @@ lake exe cache get
 bash bilinear/check.sh
 ```
 
-The [script](check.sh) builds all three libraries, runs the [axiom audit](Audit.lean)
-and streams the four statements and their transitive dependencies from
+The [script](check.sh) builds all four libraries, runs the axiom audits
+for the [lower bounds](Audit.lean) and [rank 33 project](Audit425Exact.lean),
+and checks both 33-term witnesses with Python. It streams the four original
+statements and five new ones with their transitive dependencies from
 `leanexport` to the separate Nanoda kernel. The [configuration](nanoda.json)
 rejects any axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The printed statements omit proof bodies for readability. Nanoda receives
 the complete proof terms. There are no native evaluations or external
-certificates in these proofs.
+certificates in these proofs. This script runs in CI. It skips the long
+searches for the draft, which can be run separately as shown above.
 
 To build just one library, use the command in the first table. Chapters 15
 and 19–22 can run silently for several minutes. Later builds reuse unchanged

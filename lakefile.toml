@@ -39,3 +39,8 @@ leanOptions = { autoImplicit = false }
 name = "Binary425"
 srcDir = "bilinear"
 leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Binary425Exact"
+srcDir = "bilinear"
+leanOptions = { autoImplicit = false }

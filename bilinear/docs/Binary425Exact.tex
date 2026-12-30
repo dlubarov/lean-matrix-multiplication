@@ -1,0 +1,872 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The binary bilinear rank of 4 by 2 by 5 matrix multiplication}}
+\setlength{\textwidth}{6.27in}
+\setlength{\oddsidemargin}{.115in}
+\setlength{\evensidemargin}{.115in}
+\setlength{\textheight}{8.76in}
+\setlength{\topmargin}{-.36in}
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{29pt}
+\setlength{\parskip}{.53em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\ink}[1]{\special{color push rgb 0.01 0.32 0.34}#1\special{color pop}}
+\makeatletter
+\def\ps@rank{%
+  \def\@oddhead{\small\sffamily\ink{BINARY MATRIX MULTIPLICATION}\hfil
+     \small\sffamily Research draft\quad 29 December 2026}%
+  \def\@oddfoot{\small\sffamily\leftmark\hfil\ink{\textbf{\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{rank}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sq}[1]{#1^{[2]}}
+\newcommand{\code}[1]{\mbox{\small\texttt{#1}}}
+\newcommand{\hd}[1]{\par\medskip{\sffamily\large\bfseries\ink{#1}}\par\nobreak}
+\newcounter{partno}
+\newcommand{\sheet}[1]{\clearpage\stepcounter{partno}
+  \pdfbookmark[1]{\thepartno. #1}{sheet.\thepartno}\markboth{#1}{#1}
+  {\sffamily\LARGE\bfseries\ink{\thepartno}\quad #1}\par\smallskip}
+\newcommand{\paper}{\href{https://github.com/dlubarov/lean-matrix-multiplication/blob/a142389d6d97088a44956d4da828801d72546d8b/bilinear/docs/Binary425.tex}{\textbf{The cost of a fifth column}}}
+\renewcommand{\sfdefault}{lmr}
+\renewcommand{\ttdefault}{lmr}
+\begin{document}
+\fontsize{11.6pt}{14.35pt}\selectfont
+\markboth{The theorem}{The theorem}
+\pdfbookmark[0]{The theorem}{theorem}
+{\sffamily\fontsize{24pt}{28pt}\selectfont\bfseries
+The binary bilinear rank of\\[2pt]
+$4\times2$ by $2\times5$ matrix multiplication\par}
+\medskip
+\ink{\hrule height 1.2pt}
+\medskip
+Let $A\in\F^{4\times2}$ and $B\in\F^{2\times5}$. In a bilinear formula
+\[
+                  AB=\sum_{j=1}^n a_j(A)b_j(B)P_j ,
+\]
+each $a_j,b_j$ is a linear form on the indicated input and $P_j$ is a
+fixed $4\times5$ matrix. We count the $n$ products of scalars.
+
+\hd{Theorem}
+The minimum length of such a formula is
+\[
+                   \boxed{\displaystyle R_{\F}(4,2,5)=33.}
+\]
+The same minimum holds over $\mathbb Z$. A single signed formula with
+33 products works over every ring, including noncommutative rings.
+The lower bound over $\F$ is computer-assisted.
+Both witnesses and several reductions have Lean proofs. The full lower
+bound still uses arguments on paper and finite enumerations outside Lean.
+
+\hd{Why 32 is impossible}
+At length 32 the output map has a 12-dimensional kernel. Think of a
+word as a list of 32 scalars, one per product. Multiplying the kernel
+coordinatewise by a suitable four-dimensional space of words gives
+a second space of dimension between 20 and 22.
+
+At 22, a scaled copy of one input space lies in the other. A
+differentiation argument reduces the possible scalings to cubics.
+A short exhaustive check eliminates all 25 resulting cases.
+
+At 20 or 21, the key statistic is the number of left coefficient
+matrices of rank two. A finite geometric argument forces at least
+eleven. We show that the second space contains every word supported
+on those positions. Its restriction to the remaining positions still
+has dimension at least eleven. This would require dimension at least 22.
+
+\hd{Reading and verification}
+Sections 1--2 give the first finite reduction. Sections 3--5 develop
+the two word products. Sections 6--8 treat the scaled copy. Sections
+9--14 prove the support assertion. Sections 15--16 give the universal
+formula. Section 17 gives a binary witness and replay commands. The
+\href{https://github.com/dlubarov/lean-matrix-multiplication/tree/main/bilinear/Binary425Exact}{\ink{companion directory}}
+contains the code and the search details.
+
+\sheet{A twelve-dimensional defect space}
+Write $X=\F^4$, $U=\F^5$, $Z=X\otimes U$. Write $xu$ for an outer
+product. A term has left coefficient columns $(x,y)$ and right
+coefficient rows $(v,u)$, in that order. Its four blocks can be put in
+new coordinates by the invertible change
+\[
+ (xv,xu,yv,yu)\longmapsto
+ (M,p,q,r)=\bigl(xv,xu,yv,(x+y)(u+v)\bigr).
+\]
+Indeed $N=yu=M+p+q+r$. The target is the subspace
+$\Delta=Z\times\{0\}\subset Z\times Z^3$. Exactness says precisely that
+the span of the products contains $\Delta$.
+
+We use the rank lower bound of 32 from \paper. At length 32 the raw
+products are therefore independent. Otherwise we could eliminate one
+and absorb its output into the other outputs. Their span is
+$Z\times W$, where $W\subset Z^3$ is the 12-dimensional span of the
+defects $(p,q,r)$. A \textbf{lift} is any nonzero product with defect
+in $W$. The space $W$ is \textbf{complete} if its lifts span $Z\times W$.
+A complete 12-space conversely gives a basis formula of length 32.
+
+\hd{Counting zero directions}
+Write $P,Q,R$ for the three projections of $W$ and set
+\[
+       E=P+Q+R,\qquad h=\dim E,\qquad
+       d=\dim P+\dim Q+\dim R .
+\]
+In a basis let $f$ count the left coefficients of rank two.
+If $x=0$ then $M=0$ and the product projects injectively into
+the kernel of $W\to P$ on the span of these terms. The analogous
+identities for all three directions are
+\[
+\begin{array}{c|ccc}
+ &x=0& y=0& x+y=0\\ \hline
+ M&0&p+r&q\\
+ \text{maximum count}&12-\dim P&12-\dim Q&12-\dim R .
+\end{array}
+\]
+Every rank-one left coefficient has exactly one zero direction. Thus
+$32-f\le36-d$, or $f\ge d-4$.
+
+\hd{The finite input to the rest of the proof}
+The next section gives $h\ge13$ and $d\ge15$ by exhaustive searches.
+The only consequences needed later are
+\[
+              f\ge11,\qquad f-(20-h)\ge4.                 \tag{1}
+\]
+Take a basis minimizing $f$. Its $f$ rank-two left terms span no
+nonzero product with rank-one left coefficient. Such a product would
+be a lift and could replace one of these basis terms.
+
+\sheet{Independent crosses and three searches}
+Choose $20-h$ products whose $M$ blocks are independent modulo $E$.
+Both coefficients in each have rank two. For the right coefficient
+this follows from $M=q+r,0,p$ when $u,v,u+v$ respectively vanish.
+The three pairs
+\[
+                   (x,u),\quad(y,v),\quad(x+y,u+v)
+\]
+make a triangle. Their matched outer products are $p,q,r$. A cross
+takes the left vector of one pair and the right vector of another.
+All six crosses agree modulo the three matches. In every subset the
+chosen crosses remain independent modulo its own matched span.
+
+\hd{Finite lemma}
+The accompanying searches give the following exclusions.
+\begin{center}\small
+\begin{tabular}{llr}
+Object sought & Source directory & Successful cases\\ \hline
+Eight triangles with independent crosses & \code{proof} & 0\\
+Complete spaces with $h=13$, $d\le14$ & \code{proof} & 0\\
+Complete spaces with $h=d=14$ & \code{direct} & 0
+\end{tabular}
+\end{center}
+Here and below, a finite lemma includes the indicated source and its
+coverage argument. We summarize the enumeration to specify its scope.
+There are $35\cdot155\cdot6=32{,}550$ triangles, from two planes
+and a bijection of their nonzero vectors. Order vertices and name
+independent vectors consecutively on each side, then minimize over
+the allowed orders. This identifies lists only by invertible basis
+changes and permutations. The first test leaves 78,893 four-triangle
+seeds and no eight-triangle list.
+
+For seven triangles the first search retains 15,045 representatives.
+Assign the matches to the three projections, one per color in each
+triangle. Complete each projected space by simple matrices up to the
+specified dimension. This suffices because the projections are generated
+by matches of basis lifts. Inside the external sum of the three colors,
+$W$ is cut out by $d-12$ independent equations. A successful set of
+equations must preserve $\Delta$ even when some equations are dropped.
+Test surviving lifts by binary elimination.
+
+When $h=d=14$ the sum is direct, so every basis match appearing in
+the expansion of a dependent match must have its color. The six-triangle
+search retains 5,337,657 representatives, then examines 18,710,363,882
+completions with repetitions. Of the 253 equation planes reaching the
+last test, 22 give product rank 28 and 231 give rank 29. See the
+companion and \code{direct} readmes for the extension and pruning proofs.
+
+Since $h\le d$, the three exclusions imply (1).
+
+\sheet{The first word product}
+For the next arguments take either the basis list or the full list of
+lifts of $W$. On the full list give additional positions zero outputs.
+Extend scalars to $K=\F(t)$ and multiply words coordinatewise. Write
+$P_*$ for the constant map taking the $j$th unit word to its output.
+The kernel on the basis list has dimension twelve.
+
+Regard each entry of $x,y,u,v$ as a binary word and write
+\[
+ Y_i=x_i+t y_i\quad (1\le i\le4),\qquad
+ C_j=u_j+t v_j\quad (1\le j\le5).
+\]
+Let $Y,C$ be their respective spans. Products of spaces mean the spans
+of all pairwise products. Write $\sq Y$ for the span of the squares.
+Use $p,M,N,q,r$ also for matrices with one row per position and twenty
+columns. The matrix-unit identities are
+\[
+   P_*p=P_*q=P_*r=0,\qquad P_*M=P_*N=\mathrm{Id}.
+\]
+Since the entries of the coefficient words are binary, with $\beta=t+t^2$,
+\[
+ \begin{aligned}
+ P_*(Y_i C_j)&=0,& P_*(y_i C_j)&=E_{ij},\\
+ P_*(Y_i^2 C_j)&=\beta E_{ij},&
+ P_*(Y_i C_j^2)&=\beta E_{ij}.
+ \end{aligned}                                             \tag{2}
+\]
+In particular $\sq Y C$ has dimension twenty. The columns of
+$[p\ q\ r]$ span a constant 12-space $D$, since the row rank is
+$\dim W$. We have $YC\subseteq D$ by expanding
+$p+t(p+q+r)+t^2q$.
+
+\hd{Why equality holds}
+We use the product bound $\dim YC\ge12$ from pages 2--6 of \paper.
+To specify exactly what is invoked, suppose $\dim YC\le11$. Divide
+$Y$ by a word nonzero in every position. The common-vector argument
+there uses only the bound of eleven and the twenty independent square
+products. It produces $\lambda Y\subset C$ for a nonzero multiplier
+$\lambda$. Differentiating using (2) gives ten independent products
+$\lambda Y_iY_j$ for $i\le j$. The alternating three-form argument there
+shows that a fifth generator of $C$ adds at least two dimensions.
+The Lean theorem \code{FirstProduct425.fills} verifies the result even
+when the output kernel is larger.
+
+Thus $YC=D$ on a basis and on the full list. The second product
+$YD$ contains $\sq Y C$, so it has dimension at least twenty.
+
+\sheet{Three generators suffice}
+We show that a general hyperplane in $Y$ still generates $D$ by
+multiplying $C$. First take any subspace $V\subset C$ of dimension
+$v>0$, and set $w=\dim YV$. Choose a word $u_0\in Y$ nonzero in
+every position, possible over the infinite field $K$. Set
+$L=Y/u_0=\langle1,a,b,c\rangle$ and $T=LV$. Order $a,b,c$ so that
+$V+aV$ has the largest pair dimension, say $v+s$.
+
+\hd{Expansion}
+The spaces $V,a^2 V,b^2 V,c^2 V$ span $4v$ dimensions by (2).
+Each of the last three adds at most $s$ dimensions to $T$.
+Also $aT$ adds at most $w-v$ to $T$, since $aV\subseteq T$.
+Both $b$ and $c$ carry $V+aV$ into $T+aT$, so their images of $T$
+each add at most $w-v-s$ beyond that. Hence
+\[
+  4v\le w+3s,\qquad 4v\le w+3(w-v)-2s .
+\]
+Twice the first inequality plus three times the second gives
+$29v\le14w$, in particular $w\ge2v+1$.
+
+\hd{A hyperplane that works}
+Let $S\subseteq Y^*\otimes C^*$ be the 12-dimensional image of the
+dual of multiplication. If every hyperplane failed, for each nonzero
+$z\in Y^*$ there would be a nonzero $b$ with $z\otimes b\in S$,
+by annihilating $(\ker z)C$. This linear system for $b$ has all maximal
+minors identically zero since $K$ is infinite. Solve over the rational
+function field in the four coordinates of $z$, clear denominators and
+take a nonzero homogeneous part to get a polynomial vector $b(z)$.
+
+Let $B$ be the span of its coefficients, of dimension $m$. In a basis
+of $B$ the $m$ coordinate polynomials $b_j(z)$ are independent. The
+coefficient tensors of $z\otimes b(z)$ span a space of dimension
+$l=\dim\langle z_i b_j(z)\rangle$ by equality of row and column ranks.
+They annihilate $YB^\perp$, so expansion gives $l\le 1+2m$ for $m<5$.
+For $m=5$ we have $l\le12$.
+
+\[
+\begin{array}{c|ccccc}
+m&1&2&3&4&5\\ \hline
+\text{maximum allowed }l&3&5&7&9&12\\
+\text{minimum by monomials}&4&7&9&10&13
+\end{array}
+\]
+The next page establishes the last line, giving the contradiction.
+
+\sheet{The second product stops at 22}
+Put the coordinate polynomials in echelon form for a monomial order.
+Their leading monomials are distinct and have the same degree. Multiply
+each by all four variables. Two distinct starting monomials can have at
+most one common multiple in this list. Subtracting one collision per
+pair gives $4m-\binom m2$, enough for $m\le4$.
+
+For five monomials join pairs that share a multiple. If all degrees are
+at most three, there are at most seven edges and at least thirteen
+distinct multiples. Otherwise a center $M$ has four neighbors
+$Mz_i/z_j$, $i\ne j$. Each gives one collision with $M$. Two neighbors
+can collide only for a common numerator or a common denominator. A
+common numerator gives a multiple already counted at the center.
+A denominator has at most three possible numerators. Thus at most
+three additional collisions arise, giving $20-4-3=13$. Distinct
+leading monomials yield independent polynomials.
+
+\hd{The equality case}
+Choose a generating hyperplane containing a word $u_0$ nonzero at all
+positions. Generation is an open condition by minors, and we need avoid
+only finitely many hyperplanes vanishing at individual positions. Choose
+a basis $1,a,b,c$ of $Y/u_0$ with
+\[
+   T=D/u_0=C+aC+bC,\qquad e=\dim(C+aC)\ge\dim(C+bC).
+\]
+Then $12\le 2e-5$, so $e\ge9$. As before $aT$ adds at most seven
+dimensions to $T$, and $bT$ adds at most $12-e$ beyond $T+aT$.
+Since $cC\subseteq T$, commutativity gives $cT\subseteq T+aT+bT$.
+We conclude
+\[
+   \dim YD=\dim (T+aT+bT+cT)\le 12+7+12-e\le22 .
+\]
+
+At 22, $e=9$ and $T\cap a^{-1}T=C$ by equality in the first
+increment, with inverse denoting preimage. Consequently
+\[
+     D:Y=\{w:wY\subseteq D\}=C
+\]
+since the left side lies in that intersection. Take $0\ne v\in C$ with
+$av\in C$, possible since the pair has dimension nine. Both $bv,cv$
+lie in $T$ and multiplication by $a$ sends them back to $T$. Hence
+$bv,cv\in C$. Thus $\lambda=v/u_0$ satisfies $\lambda Y\subset C$.
+This proves the two properties of the equality case used below.
+
+\sheet{A pencil forces a cubic multiplier}
+Suppose both equality properties hold. Write
+$\lambda Y_i=\sum_j G_{ij}C_j$. Then $G$ has rank four. Indeed
+$\lambda w=0$ for $0\ne w\in Y$ would give $w^2(\lambda Y_i)=0$
+for every $i$, contradicting injectivity on $\sq Y\otimes C$ and the
+fact that some $\lambda Y_i\ne0$.
+
+Since $\lambda Y_i^2\in D$, square the entries in the equations
+for $D:Y=C$. The equations defining $D$ are binary, so this gives
+the equations for $D:\sq Y$. Squaring preserves rank by minors even
+over the imperfect field $K$. The squared basis words of $C$ form a
+basis of the new kernel. Thus, with $l$ a column of length five,
+\[
+  \lambda=\sum_j l_j C_j^2,\qquad
+  A(t)G^\top=\beta (I_4\otimes l),\qquad
+  A(t)=[P_* C_1,\ldots,P_* C_5].
+                                                               \tag{3}
+\]
+The second identity follows from (2). The joint image of the two
+binary coefficient matrices of the pencil $A(t)$ has dimension at most
+ten. It contains all $e_i\otimes z$ for the binary coefficient vectors
+$z$ of a polynomial representative of $l$, by passing to the constant
+quotient and comparing coefficients. Those $z$ thus span at most two
+dimensions.
+
+\hd{The projective parameter has degree one}
+Differentiate $P_*(\lambda Y_iY_j)=0$ using (2). We obtain
+\[
+ P_*(\lambda'Y_iY_j)= e_i\otimes G_{j,*}+e_j\otimes G_{i,*}.
+\]
+This is nonzero for $i\ne j$, even after any rescaling of $\lambda$
+and $G$. A constant projective $l$ is impossible. Rescale to
+$l=c+f(t)d$ for independent binary $c,d$. Then $f'\ne0$.
+
+If $\deg f>1$, a generic fiber contains two distinct points $s,t$.
+Indeed, write $f=A_0/B_0$ in lowest terms and take a transcendental
+value $z$. A repeated root of $A_0-zB_0$ would annul the nonzero
+binary polynomial $A_0'B_0-A_0B_0'$, hence be algebraic. The roots
+avoid fixed poles and zeros. At two such points the images of the
+pencil both contain the same four-space with second factor $c+zd$.
+Their sum has dimension at most six. But this is the joint coefficient
+image of the pencil, of dimension at least eight. This contradiction
+permits a new binary pair and rescaling with $l=c+td$.
+
+\sheet{From cubics to 25 cases}
+We have $\lambda=(c+td)\cdot(u+t^2v)$ at each position. The ten right
+coefficient words $u_j,v_j$ are independent since the formula separates
+right inputs. Read the coefficients of $\lambda Y_i$ by constant dual
+functionals on these ten words. Both $G_{ij}$ and $tG_{ij}$ are
+polynomials of degree at most four, so $G$ has degree at most three.
+
+\hd{Three prescribed columns}
+Project the second output factor in (3) onto coordinates dual to $c,d$.
+The resulting pencils satisfy
+\[
+       (B+tL)G^\top=\beta I,\qquad
+       (J+tM)G^\top=t\beta I .
+\]
+Consequently $J+t(M+B)+t^2L$ has rank at most one since it annihilates
+$\im G^\top$. Its two-rowed minors show $\rk L\le1$.
+For three independent binary $z_i\in\ker L^\top$ we have
+$GB^\top z_i=\beta z_i$. Changing binary bases in the outer factors
+makes the first three columns of $G$ equal to $\beta e_i$.
+Also $\beta e_4$ and $t\beta e_4$ must be images under $G$ of vectors
+of degree at most one.
+
+\hd{The finite lists}
+Reduce the bottom pair of cubics in the last two columns by $\GL_2$.
+Its entries span a line or a plane. There are 50 choices before testing
+both bottom images. Reduce each upper pair modulo $(\beta,0),(0,\beta)$
+by column shears and modulo the bottom pair by a row shear. Only the
+span of the three reduced rows matters, as a row basis change can be
+undone on the first three columns. Enumerate subspaces of dimension at
+most three of this quotient. Of 7,582 forms, 105 give both required
+images.
+
+For each of the $31\cdot30$ ordered pairs $c,d$ take all nonzero
+products satisfying
+\[
+         G(t)(u+tv)=\big((c+td)\cdot(u+t^2v)\big)(x+ty).
+\]
+Only 4,962 of 97,650 lists span $\Delta$ or more. Equal images of the
+map from five coordinates to the four coefficient vectors of $G$ and
+the two bits for $c,d$ are equivalent by a right basis change. This
+leaves 3,111 images. Allow also $\GL_4$ on the left and simultaneous
+binary substitutions of the two homogeneous variables in $G,l$.
+These act on both input pencils and preserve $\Delta$ by the determinant
+identity. The search in \code{scaled} finds 25 representatives.
+
+\sheet{Eliminating the finite lists}
+For 24 representatives there are at most 113 allowed products.
+Suppose a successful 12-space $W$ of defects exists. At a stage with
+$n$ active products and defect dimension $12+k$, the equations killing
+$W$ on the active defect span have dimension $k$. At least 32 products
+have defects in $W$. For $k>0$, counting nonzero equations gives a
+least weight of at most
+\[
+           \left\lfloor (n-32)2^{k-1}/(2^k-1)\right\rfloor .
+\]
+Weight counts products removed. Cut by a least equation, breaking
+ties by support mask. The defect dimension drops by exactly one. A
+larger drop would give a nonzero equation on a strict subset of the
+deleted positions, also killing $W$ since $W$ is spanned by survivors.
+Their raw span must contain $\Delta$ and have rank $31+k$.
+
+The search checks every lift of subsequent equations against earlier
+minima. Up to the stabilizer of the preceding masks it suffices to keep
+the least current mask, by considering a successful space with least
+greedy sequence. The \code{scaled} readme proves the details of the
+cached equation lists. No search reaches $k=0$.
+
+\hd{The exceptional representative}
+For $G=\beta[I_4\mid0]$, $c=e_1,d=e_2$, there are 765 pure fifth-column
+products and 40 nonzero projections onto the first four columns, each
+with four possible lifts. The projected defect span has dimension
+twelve. Of 4,095 equations, 60 retain all sixteen targets, with 48
+viable planes of equations and no independent triple. Thus the vertical
+kernel of $W$ has dimension $d'=0,1,2$.
+
+Enumerate this kernel and start a basis with all independent pure
+products it allows, say $s$ of them. Two lifts of one projection differ
+by a pure product or zero, so the remaining $32-s$ projections are
+distinct. Enumerate these subsets up to 576 symmetries. Assign each
+chosen projection two unknown fifth bits. Every dependence of projected
+defects must have extra defect in the kernel, giving linear equations.
+For each solution, the relations on the projected raw products must
+generate $4+d'$ vertical dimensions together with the pure products.
+A first bound uses all basis solutions combined. Of 403,565 extension
+systems only one passes that bound, and testing the image of its solution
+space gives no success. This excludes dimension 22 on either list.
+
+\sheet{A binary measure of the residual}
+Return to the minimizing basis. Let $I$ index the $f$ rank-two left
+positions. At position $j$ put
+\[
+ a_j=(x_j,y_j),\quad b_j=(u_j,v_j),\quad
+ m_j=[x_jv_j]\in Z/E,\quad
+ T_j=(x_j\wedge y_j)\otimes b_j .
+\]
+Here $a_j,b_j$ denote coefficient vectors. Let $J,H$ be the binary
+column spaces of the matrices with rows $m_j,T_j$, using the same
+letters for their scalar extensions. Put $q_0=20-h=\dim J$ and
+$\delta=\dim(H+J)-q_0$.
+
+\hd{Subtracting a basis of crosses}
+Choose $q_0$ core positions with $m_i$ a basis. They lie in $I$.
+The remaining positions in $I$ are extras, at least four by (1).
+If $m_j=\sum_i c_{ji}m_i$, put
+\[
+               R_j=T_j+\sum_i c_{ji}T_i .
+\]
+Eliminating the core gives $\delta=\dim\langle R_j\rangle$ over the
+extras, since outside $I$ both rows vanish. There is a fixed linear
+map $L$ sending $T_j$ to $a_j\otimes m_j$. Indeed contract the
+alternating factor by $\ell\in X^*$, use the right component $u_j$,
+and reduce modulo $E$. The result is $\ell(x_j)m_j$ since
+$y_ju_j\equiv x_jv_j$ and $x_ju_j\in E$. The other component gives
+$\ell(y_j)m_j$. Hence
+\[
+                       L(R_j)_i=c_{ji}(a_j+a_i).
+\]
+
+If $L(R_j)=0$, all subtracted terms have the same left label as $j$.
+Subtract them also in the raw products. This replaces the product
+by $a_j\otimes b'_j$ with $b'_j\ne0$ by independence, so
+$R_j=(x_j\wedge y_j)\otimes b'_j\ne0$. These changes preserve
+independence. The same residual of this type occurs at most twice.
+It fixes both the right vector and the left plane. In that plane the
+changed left matrices span a space whose nonzero elements are invertible
+by minimality. Its first column is injective, giving dimension at most two.
+
+When $L(R_j)\ne0$, a nonzero column fixes $a_j$. Two equal residuals
+would then differ only by core terms with this same left label, giving
+a raw dependence. Thus $\delta\ge2$.
+
+\sheet{One residual line}
+Set $F(t)=p+tM+t^2N+t^3q$, the matrix of the $Y_i^2 C_j$.
+Use $H$ also for the matrix with all 60 columns. They belong to $YD$,
+since $Y_i p_{jl}+Y_j p_{il}=t(x_i y_j+x_j y_i)u_l$ as words, and
+$Y_i q_{jl}+Y_j q_{il}=(x_i y_j+x_j y_i)v_l$.
+Consider
+\[
+                  \beta H+F(t)\Phi,\qquad \Phi=P_*H.
+\]
+Its columns are in $YD\cap\ker P_*$, of dimension at most one by
+Sections 5--8 and (2).
+
+On binary $w\in H$ the kernel of $w\mapsto\beta w+F(t)P_*w$
+is exactly $H\cap J$. In fact the constant and leading coefficients
+and the value at one show that $P_*w$ annihilates $P,Q,R$. Comparing
+the linear coefficient gives $w=MP_*w\in J$. Conversely $F(t)z=\beta Mz$
+for $z$ annihilating $E$ and $P_*M=\mathrm{Id}$. Thus the rank obtained
+by stacking the four binary coefficient matrices is $\delta\ge2$.
+In particular $\dim YD=21$.
+
+Factor this rank-one polynomial matrix over $\F[t]$ as
+\[
+                \beta H+F(t)\Phi=g(t)\gamma(t).               \tag{4}
+\]
+Take $g$ a nonzero column divided by its gcd. B\'ezout's identity
+makes all multipliers polynomial. Since $g$ is primitive and nonzero,
+the coefficient rows $\gamma_i$ span a space $\Gamma$ of dimension
+$\delta$ by the same binary kernel test. Thus $\delta\le4-\deg g$.
+
+\hd{Linearity on all lifts}
+Extend the matrices to the full list. The extended equation still has
+rank one and the same row line over $K$, since the second product is
+still at most 21-dimensional and the additional output columns are
+zero. Any binary relation on the raw products cancels $F$. It must
+cancel the $T_j$ as well, since otherwise the row line of $\gamma$
+would contain a nonzero binary vector, contrary to $\delta\ge2$.
+
+In the span of the $I$-products, two distinct products on the same
+right factor are therefore impossible. Their left labels $(x,y),(x',y')$
+and the sum all have rank two by minimality. Additivity gives
+$x\wedge y'+x'\wedge y=0$. Thus $x',y'$ lie in the plane of $x,y$ and
+their matrix in that basis has trace zero. Its determinant is one,
+so adding the identity makes it singular, a contradiction.
+
+\sheet{Dependencies of the wedge rows}
+The last observation makes even the residuals with $L(R_j)=0$ unique,
+by applying it to the changed products in Section 9. Four distinct
+nonzero residuals require $\delta\ge3$. Consequently $e=\deg g\le1$.
+
+The coefficients of $g$ belong to $D=\ker P_*$ on our basis. They
+are supported on $I$. To see this, homogenize (4) to degree three.
+At a rank-one left position the $H$ row is zero and the row of $F$ is
+divisible by the square of a linear form from the left pencil. A
+nonzero entry of $g$ there could supply at most $e$ factors, and
+$\gamma$ has at most $1-e$ common linear factors since its coefficient
+span has dimension at least three. This cannot give a square.
+
+\hd{The support claim}
+We will prove $YD$ contains every word supported on $I$. This holds
+already if the $T_j$ on $I$ are independent, since $H\subset YD$.
+For a minimal dependent set $S$, called a circuit, the unique binary
+relation is the sum. Put
+\[
+             B_S=\sum_{j\in S}a_j\otimes T_j,\qquad
+             V_S=\operatorname{rowspan} B_S .
+\]
+Then $\dim V_S$ is the affine dimension of the labels on $S$, since
+only constant coefficient lists kill the $T_j$ there. It is at least
+two. With one label the right factors sum to zero, contradicting raw
+independence. With two labels, sum within each label. Both right sums
+are nonzero, and equality of the two simple wedge tensors forces equal
+right sums, impossible by Section 10.
+
+\hd{Two identities}
+Writing the alternating matrix out gives $\sum_S(x_j\otimes N_j+
+y_j\otimes p_j)=\sum_S(y_j\otimes M_j+x_j\otimes q_j)=0$.
+Apply $\Phi$ to the second factors and use (4). For $g=g_0+t g_1$
+let $(X_i,Y'_i)=\sum_S g_{i,j} a_j$. If $g$ is constant, put
+$X_0=X'$, $Y'_0=Y'$. In the two cases we obtain respectively
+\[
+ B_S=\binom{X'\otimes\gamma_2+Y'\otimes\gamma_0}
+            {X'\otimes\gamma_3+Y'\otimes\gamma_1},\qquad
+ B_S=\underbrace{\begin{pmatrix}X_0&X_1&Y'_0\\X_1&Y'_0&Y'_1\end{pmatrix}}_{Z_S}
+         \begin{pmatrix}\gamma_2\\\gamma_1\\\gamma_0\end{pmatrix}.
+                                                               \tag{5}
+\]
+In particular $V_S\subseteq\Gamma$.
+
+\sheet{The constant case and three groups}
+If there are two independent relations, choose a minimal set carrying
+two. Its nullity is two and every index occurs in a relation, by
+deleting one index at a time. A basis of relations partitions it by
+the three nonzero column types into groups $A,B,C$. The relations
+are on the pairwise unions.
+
+If only two groups occur they are disjoint circuits with disjoint
+row spans, by nullity two. If all three occur, the three pairwise
+unions are circuits, each group is independent, and the three group
+sums of the $T_j$ equal the same $s\ne0$. The group spans modulo
+$\langle s\rangle$ sum directly by counting dimensions. Thus the
+three pairwise spans have common intersection $\langle s\rangle$.
+
+\hd{Constant $g$}
+For a circuit, $X',Y'$ in (5) are independent. If both vanished we
+would have $B_S=0$. If they spanned a line with generator $l$, every
+difference of labels would have its columns in that line, since
+projecting $B_S$ modulo the line gives zero and the circuit has only
+one relation. Write the labels as $(x+\alpha_j l,y+\eta_j l)$.
+If $x,y$ are independent modulo the line, the three wedges
+$x\wedge y,l\wedge y,x\wedge l$ are independent. Thus the sums of
+$b_j,\alpha_j b_j,\eta_j b_j$ all vanish, a raw dependence. Otherwise
+the labels lie in one plane. Determinant one is a nonconstant affine
+equation in $\alpha_j,\eta_j$, leaving at most two labels.
+
+Hence $V_S=\Gamma$ for every circuit, which precludes two relations
+by the intersection argument above. If there is one relation, $H$
+has codimension one on $I$. Applying this relation to the four words
+$Y_i g$ gives $X'+tY'\ne0$. These words lie in $YD$ and are supported on
+$I$, so the support claim follows.
+
+\hd{Linear $g$}
+Now $\dim\Gamma=3$. With just one relation the eight words $Y_i g_0$,
+$Y_i g_1$ similarly make up the missing dimension. Otherwise (5) would
+give $B_S=0$. With at least two relations choose the minimal set above.
+Disjoint circuits are impossible since both $V_S$ would have dimension
+at least two in the same three-space. Thus all three groups occur.
+
+\sheet{One plane for every circuit}
+Project modulo $\langle s\rangle$ onto the $A$ summand of the three
+independent group spans, extending the projection linearly if needed.
+It kills $V_{B\cup C}$, so its image on $\Gamma$ has dimension at most
+one. Its image on $V_{A\cup B}$ has dimension the affine dimension of
+the labels in $A$, since the sole relation there modulo $s$ is the
+sum. Thus each group has at most two labels. Each pair of groups
+uses at least three distinct labels since its union is a circuit.
+
+Sum products within each label of each group. The grouped products
+are independent with pairwise distinct right vectors by Section 10.
+Their wedge rows still sum to $s$ in each group. If $s$ had matrix
+rank two across the wedge and right factors, every group would have
+two products and all six right vectors would belong to the same
+two-space, impossible over $\F$. So $s$ is simple. In a two-label
+group the right factors are independent, hence both wedges equal the
+wedge factor of $s$. This holds for singletons too. Thus every left
+label lies in one plane, giving six invertible binary matrices.
+
+\hd{Extending from two relations to all circuits}
+Each circuit lies in a minimal set of nullity two. Start from the
+circuit and adjoin an inclusion-minimal set of other indices raising
+the nullity to two. Such an extension exists by our assumption on the
+number of relations, and a single index raises nullity by at most one.
+Removing an added index destroys the second relation by minimality.
+Removing an original index lowers the nullity as well, since this
+index occurs in the original circuit.
+
+Hence the labels of each circuit lie in one plane. Overlapping
+circuits have the same plane since a shared label has rank two.
+For disjoint circuits $S,S'$ the spaces $V_S,V_{S'}$ have nonzero
+intersection, since each has dimension at least two in $\Gamma$.
+Choose a nonzero vector there and express it on independent subsets
+of the $T_j$ from each circuit. Their union is dependent, and any
+circuit in it must meet both sides. It connects the two planes, so
+again they coincide.
+
+Thus one fixed plane contains the labels of every index occurring
+in a relation. Indeed a relation is a disjoint union of circuits by successively
+removing a minimal dependent subset. We can now use one choice of
+coordinates even for a relation containing many circuits.
+
+\sheet{Counting the missing words}
+In the linear case with at least two relations we claim the map
+\[
+         S\longmapsto (X_0,X_1)
+             =\left(\sum_S g_{0,j}x_j,\sum_S g_{1,j}x_j\right)
+\]
+is injective on the binary relation space. Here $S$ denotes the
+support of any relation. Identity (5) still holds by linearity.
+A nonempty relation uses at least three labels since it contains
+a circuit.
+
+Suppose $X_0=X_1=0$. Choose plane coordinates with $Y'_0=(0,v)$,
+where $v=0$ or $1$. Write $x_j=(a_j,b_j)$, $y_j=(c_j,d_j)$ in
+these coordinates, using local names for the four bits. If $e$ is
+the first coordinate of $Y'_1$, three rows of (5) read
+\[
+ \sum_S a_j T_j=0,\qquad \sum_S b_j T_j=v\gamma_0,\qquad
+ \sum_S c_j T_j=e\gamma_0 .
+\]
+Whenever a binary weight has zero weighted sum, both of its fibers
+on $S$ are relations, possibly empty. First take weight $a_j$.
+The fiber at zero has $x_j=(0,1)$ and only two choices of $y_j$,
+so is empty. Now $a_j=1$ throughout.
+
+If $v=0$, take weight $b_j$. Each fiber fixes $x_j$ and hence has
+at most two labels. If $v=1$, use instead $c_j+e b_j$. Within each
+fiber $b_j$ determines $c_j$, and $d_j=1+b_j c_j$ by invertibility.
+Again both fibers use at most two labels. Thus $S$ is empty, proving
+injectivity.
+
+The eight words $Y_i g_0,Y_i g_1$ belong to $YD$ and are supported
+on $I$. On a basis of the relations their values form rows
+$(X_0+tY'_0,X_1+tY'_1)$. These have full row rank already at $t=0$,
+so also over $K$. They fill the entire codimension of $H$ in the
+words supported on $I$. This proves the support claim.
+
+\hd{The contradiction}
+Every word of $D$ supported on $I$ now lies in $YD\cap D$, a line.
+On the complement each row of $F$ is a nonzero multiple of the
+corresponding row of $[Y_i C_j]$, since the left pencil is a scalar
+times a binary vector. As $YC=D$, the restriction of $F$ has rank
+at least eleven. Its columns lie in $YD$. Therefore
+\[
+                   21=\dim YD\ge11+f\ge22. \qquad\square
+\]
+
+\sheet{A formula over every ring}
+We give an upper bound that works even when entries do not commute.
+The construction uses thirteen pairs of products and seven more
+products that reuse the first product in each pair. It comes from
+the incidences of the seven full triangles in the binary witness
+on the last page, with new choices of signed vectors.
+
+For each vertex $i$ below, $x_i$ and $u_i$ are integer vectors of
+length four and five. Each character is one coordinate, with $+$
+and $-$ representing $1$ and $-1$. The three colors prescribe how to
+calculate $x_i^\top ABu_i$. The triangles specify seven additional
+quantities $x_p^\top ABu_q$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rc|cc}
+$i$ & Color & $x_i$ & $u_i$ \\ \hline
+1&$Q$&${0}\,{+}\,{0}\,{-}$&${0}\,{0}\,{+}\,{0}\,{-}$\\
+2&$P$&${0}\,{-}\,{0}\,{0}$&${0}\,{0}\,{-}\,{0}\,{0}$\\
+3&$R$&${0}\,{0}\,{0}\,{+}$&${0}\,{0}\,{0}\,{0}\,{-}$\\
+4&$Q$&${-}\,{+}\,{0}\,{0}$&${-}\,{0}\,{0}\,{0}\,{0}$\\
+5&$R$&${-}\,{0}\,{0}\,{0}$&${+}\,{0}\,{-}\,{0}\,{0}$\\
+6&$P$&${-}\,{0}\,{0}\,{-}$&${0}\,{+}\,{0}\,{0}\,{0}$\\
+7&$Q$&${+}\,{0}\,{0}\,{0}$&${0}\,{+}\,{0}\,{0}\,{+}$\\
+8&$Q$&${+}\,{0}\,{-}\,{0}$&${+}\,{0}\,{-}\,{+}\,{0}$\\
+9&$R$&${0}\,{+}\,{0}\,{+}$&${+}\,{+}\,{0}\,{0}\,{0}$\\
+10&$R$&${0}\,{+}\,{-}\,{+}$&${0}\,{0}\,{+}\,{+}\,{+}$\\
+11&$P$&${0}\,{0}\,{+}\,{0}$&${0}\,{0}\,{0}\,{+}\,{0}$\\
+12&$Q$&${0}\,{0}\,{-}\,{+}$&${0}\,{0}\,{0}\,{+}\,{+}$\\
+13&$R$&${+}\,{0}\,{-}\,{0}$&${+}\,{+}\,{0}\,{0}\,{0}$
+\end{tabular}
+\hspace{.36in}
+\begin{tabular}{rrr|rrrr}
+$p$&$q$&$r$&$a$&$b$&$c$&$d$\\ \hline
+6&4&9&$+$&$-$&$+$&$+$\\
+2&12&10&$+$&$-$&$+$&$-$\\
+2&4&5&$-$&$+$&$+$&$+$\\
+2&1&3&$-$&$-$&$-$&$+$\\
+6&7&3&$-$&$-$&$+$&$+$\\
+11&12&3&$-$&$+$&$+$&$+$\\
+11&8&5&$-$&$-$&$+$&$-$
+\end{tabular}
+\end{center}
+
+For every row of the triangle table the colors are $P,Q,R$ in that
+order, and the signs give the identities
+\[
+                 x_p-a x_q=b x_r,\qquad u_p-c u_q=d u_r .
+\]
+In the indicated order form a $20\times20$ integer matrix with rows
+$x_i\otimes u_i$ for the thirteen vertices followed by $x_p\otimes u_q$
+for the seven triangles. List the entries of each tensor in row order.
+Its determinant is $+1$. This small calculation is reproduced by
+\code{proof/integer.py}, which also checks the inverse by multiplication.
+Thus the twenty quantities determine $AB$ by integer linear combinations.
+No division is needed in the input ring.
+
+\sheet{Seven products by reuse}
+Write $X_i,Y_i$ for the two entries of $x_i^\top A$, and $U_i,V_i$
+for the two entries of $Bu_i$. They use only additions and subtractions
+of the inputs. At vertex $i$ compute two products $L_i,H_i$ using
+the row of the table for its color. Subscripts within the table are
+suppressed.
+\[
+\begin{array}{c|cc|c}
+\text{Color}& L & H & XU+YV\\ \hline
+ P &(X-Y)V & X(U+V)& H-L\\
+ Q &Y(U+V)&(Y-X)U& L-H\\
+ R &YV&XU&L+H
+\end{array}
+\]
+This gives all thirteen diagonal quantities in 26 products. For each
+triangle spend one further product
+\[
+                    Z=(X_p-aY_q)(cU_q+V_p).
+\]
+The desired cross is
+\[
+        X_pU_q+Y_pV_q=c\bigl(Z-L_p+acL_q-bdL_r\bigr).
+\]
+Indeed $bdL_r=(Y_p-aY_q)(V_p-cV_q)$. Substituting and expanding
+cancels all but $cX_pU_q+cY_pV_q$ inside the parentheses. Every
+product keeps the left input before the right input. This proves
+the universal upper bound $26+7=33$.
+
+\hd{Integer coefficients and optimality}
+The file \code{proof/425-integer.txt} gives the 33 expanded terms.
+After applying the inverse in Section 15 all input and output
+coefficients belong to $\{-1,0,1\}$. Run \code{python3 proof/integer.py}
+to reconstruct the terms and check all 1,600 integer identities.
+
+The theorem \code{Ring425.matrix\_multiplication} verifies the formula
+for arbitrary rings in Lean. Its proof checks the integer coefficients
+and distributes the products over the matrix entries.
+
+An integer-coefficient formula for multiplication over $\mathbb Z$
+reduces modulo two, so the binary lower bound rules out 32 products
+there too. The same lower bound holds for any ring admitting a unital
+homomorphism onto $\F$, and for any single integer formula required to
+work over all rings. The reduction does not apply to $\mathbb Q$ or to proper
+extensions of $\F$.
+
+\sheet{The witness and how to check it}
+Each triple $(a,b,P)$ below gives masks for two linear forms and
+the corresponding output matrix. Start bits at zero. For indices
+$0\le i<4,\ 0\le k<2,\ 0\le j<5$, the bits of $A_{ik}, B_{kj}$
+and output $(i,j)$ are $i+4k$, $j+5k$ and $5i+j$ respectively.
+Sum all 33 products over the binary field.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+$a$&$b$&$P$&$a$&$b$&$P$&$a$&$b$&$P$\\ \hline
+176 & 462 & 101399&72 & 1011 & 757907&183 & 30 & 557079\\
+6 & 31 & 132&3 & 17 & 953372&184 & 1006 & 101380\\
+192 & 576 & 784298&221 & 256 & 979997&237 & 281 & 953373\\
+13 & 264 & 953367&64 & 627 & 777952&96 & 992 & 622743\\
+16 & 858 & 31710&12 & 12 & 561299&187 & 16 & 422935\\
+238 & 25 & 393226&226 & 377 & 587690&232 & 992 & 622611\\
+2 & 363 & 572920&176 & 990 & 23&48 & 544 & 128989\\
+8 & 1023 & 236676&68 & 19 & 559251&192 & 960 & 753687\\
+6 & 24 & 405504&66 & 371 & 575200&224 & 825 & 31677\\
+17 & 26 & 6&18 & 378 & 31704&187 & 14 & 557075\\
+34 & 352 & 587626&96 & 768 & 759&189 & 272 & 979991\\
+\end{tabular}
+\end{center}
+
+The witness file \code{proof/425-33.txt} is checked on all 1,600 scalar
+coefficients by \code{proof/check.py}. The independent Lean proof in
+\code{Upper425.lean} checks the output masks on matrix units, then uses
+bilinearity to obtain the formula on arbitrary inputs.
+
+\hd{Replaying the lower bound}
+Run these commands from \code{bilinear/Binary425Exact} with assertions
+enabled. Use Python 3 and Clang or GCC with C++17 and unsigned
+128-bit integers.
+\begin{center}\small
+\begin{tabular}{ll}
+\code{./proof/replay.sh} & Sections 1--2 and the upper witness\\
+\code{./direct/replay.sh} & Direct sum case of Section 2\\
+\code{./scaled/replay.sh} & Cubic cases of Sections 7--8
+\end{tabular}
+\end{center}
+The three scripts regenerate the lists and compare their counts to
+the saved summaries. Sections 9--14 use no enumeration. In particular
+the optional overlap and six-label checks can both be omitted.
+
+From the repository root, run \code{lake build Binary425Exact} to
+check the Lean proofs. The theorem \code{Binary425Exact.rank\_eq\_33\_iff}
+identifies the remaining condition in Section 1. The
+\href{https://github.com/dlubarov/lean-matrix-multiplication/tree/main/bilinear/Binary425Exact}{\ink{companion readme}}
+lists the precise scope of the formalization and gives the full replay command.
+\end{document}

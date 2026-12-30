@@ -1,0 +1,274 @@
+cubic shapes 7582 both images 105
+total 97650
+0 54
+1 39
+2 15
+3 6
+4 1758
+5 1254
+6 522
+7 5460
+8 1122
+9 300
+10 294
+11 69
+12 543
+13 7038
+14 6369
+15 1905
+16 43017
+17 5769
+18 10302
+19 6852
+20 4962
+pass n0=0 rank=37 348
+pass n0=0 rank=38 2160
+pass n0=0 rank=39 1140
+pass n0=0 rank=40 888
+pass n0=0 rank=41 198
+pass n0=0 rank=42 18
+pass n0=3 rank=44 210
+distinct 3111
+representatives 25
+exceptional case delegated to fifth.cpp
+n=110 t=8
+aut 2688
+ 8 nodes 1 cuts 23 flats 17
+ 7 nodes 17 cuts 2669 flats 1758
+ 6 nodes 1758 cuts 178386 flats 50696
+ 5 nodes 50696 cuts 406625 flats 39285
+ 4 nodes 39285 cuts 194803 flats 18818
+ 3 nodes 18818 cuts 82666 flats 6176
+ 2 nodes 6176 cuts 17207 flats 905
+ 1 nodes 905 cuts 2763 flats 0
+n=77 t=7
+aut 24
+ 7 nodes 1 cuts 104 flats 64
+ 6 nodes 64 cuts 2245 flats 921
+ 5 nodes 921 cuts 5842 flats 1172
+ 4 nodes 1172 cuts 2856 flats 379
+ 3 nodes 379 cuts 474 flats 22
+ 2 nodes 22 cuts 8 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=76 t=6
+aut 24
+ 6 nodes 1 cuts 78 flats 50
+ 5 nodes 50 cuts 1004 flats 409
+ 4 nodes 409 cuts 2730 flats 545
+ 3 nodes 545 cuts 1349 flats 184
+ 2 nodes 184 cuts 322 flats 6
+ 1 nodes 6 cuts 9 flats 0
+n=112 t=9
+aut 192
+ 9 nodes 1 cuts 233 flats 158
+ 8 nodes 158 cuts 32935 flats 18907
+ 7 nodes 18907 cuts 587705 flats 109371
+ 6 nodes 109371 cuts 840331 flats 52457
+ 5 nodes 52457 cuts 170039 flats 9371
+ 4 nodes 9371 cuts 33288 flats 1280
+ 3 nodes 1280 cuts 2050 flats 93
+ 2 nodes 93 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=97 t=8
+aut 336
+ 8 nodes 1 cuts 48 flats 30
+ 7 nodes 30 cuts 2050 flats 1127
+ 6 nodes 1127 cuts 15754 flats 5409
+ 5 nodes 5409 cuts 16734 flats 4609
+ 4 nodes 4609 cuts 11054 flats 3200
+ 3 nodes 3200 cuts 1651 flats 605
+ 2 nodes 605 cuts 155 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=66 t=6
+aut 24
+ 6 nodes 1 cuts 46 flats 27
+ 5 nodes 27 cuts 342 flats 131
+ 4 nodes 131 cuts 838 flats 323
+ 3 nodes 323 cuts 333 flats 161
+ 2 nodes 161 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=98 t=9
+aut 336
+ 9 nodes 1 cuts 85 flats 53
+ 8 nodes 53 cuts 5842 flats 3062
+ 7 nodes 3062 cuts 47891 flats 15254
+ 6 nodes 15254 cuts 50341 flats 12159
+ 5 nodes 12159 cuts 21386 flats 4990
+ 4 nodes 4990 cuts 2261 flats 885
+ 3 nodes 885 cuts 99 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=78 t=8
+aut 24
+ 8 nodes 1 cuts 168 flats 87
+ 7 nodes 87 cuts 1857 flats 550
+ 6 nodes 550 cuts 2235 flats 311
+ 5 nodes 311 cuts 305 flats 79
+ 4 nodes 79 cuts 3 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=71 t=7
+aut 6
+ 7 nodes 1 cuts 120 flats 57
+ 6 nodes 57 cuts 817 flats 283
+ 5 nodes 283 cuts 969 flats 189
+ 4 nodes 189 cuts 332 flats 89
+ 3 nodes 89 cuts 38 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=54 t=6
+aut 2
+ 6 nodes 1 cuts 57 flats 17
+ 5 nodes 17 cuts 150 flats 36
+ 4 nodes 36 cuts 76 flats 27
+ 3 nodes 27 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=62 t=6
+aut 2
+ 6 nodes 1 cuts 122 flats 64
+ 5 nodes 64 cuts 407 flats 106
+ 4 nodes 106 cuts 228 flats 48
+ 3 nodes 48 cuts 20 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=78 t=8
+aut 8
+ 8 nodes 1 cuts 324 flats 166
+ 7 nodes 166 cuts 5086 flats 1577
+ 6 nodes 1577 cuts 10512 flats 1798
+ 5 nodes 1798 cuts 3319 flats 391
+ 4 nodes 391 cuts 216 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=77 t=7
+aut 8
+ 7 nodes 1 cuts 180 flats 96
+ 6 nodes 96 cuts 2180 flats 709
+ 5 nodes 709 cuts 3358 flats 685
+ 4 nodes 685 cuts 1084 flats 182
+ 3 nodes 182 cuts 98 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=67 t=7
+aut 8
+ 7 nodes 1 cuts 81 flats 28
+ 6 nodes 28 cuts 737 flats 174
+ 5 nodes 174 cuts 894 flats 269
+ 4 nodes 269 cuts 224 flats 104
+ 3 nodes 104 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=48 t=5
+aut 2
+ 5 nodes 1 cuts 24 flats 6
+ 4 nodes 6 cuts 14 flats 4
+ 3 nodes 4 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=78 t=8
+aut 8
+ 8 nodes 1 cuts 286 flats 140
+ 7 nodes 140 cuts 2963 flats 759
+ 6 nodes 759 cuts 3188 flats 427
+ 5 nodes 427 cuts 387 flats 54
+ 4 nodes 54 cuts 0 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=51 t=5
+aut 12
+ 5 nodes 1 cuts 17 flats 3
+ 4 nodes 3 cuts 13 flats 7
+ 3 nodes 7 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=49 t=5
+aut 4
+ 5 nodes 1 cuts 8 flats 5
+ 4 nodes 5 cuts 3 flats 3
+ 3 nodes 3 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=78 t=8
+aut 8
+ 8 nodes 1 cuts 279 flats 143
+ 7 nodes 143 cuts 3255 flats 846
+ 6 nodes 846 cuts 4905 flats 410
+ 5 nodes 410 cuts 817 flats 51
+ 4 nodes 51 cuts 23 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=99 t=10
+aut 24
+ 10 nodes 1 cuts 611 flats 181
+ 9 nodes 181 cuts 26722 flats 4943
+ 8 nodes 4943 cuts 104070 flats 13919
+ 7 nodes 13919 cuts 50457 flats 4416
+ 6 nodes 4416 cuts 9242 flats 655
+ 5 nodes 655 cuts 452 flats 124
+ 4 nodes 124 cuts 0 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=68 t=7
+aut 6
+ 7 nodes 1 cuts 122 flats 36
+ 6 nodes 36 cuts 474 flats 136
+ 5 nodes 136 cuts 466 flats 92
+ 4 nodes 92 cuts 114 flats 35
+ 3 nodes 35 cuts 18 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=113 t=10
+aut 384
+ 10 nodes 1 cuts 182 flats 90
+ 9 nodes 90 cuts 13402 flats 5847
+ 8 nodes 5847 cuts 132269 flats 18330
+ 7 nodes 18330 cuts 92067 flats 4708
+ 6 nodes 4708 cuts 12661 flats 640
+ 5 nodes 640 cuts 541 flats 22
+ 4 nodes 22 cuts 0 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=67 t=7
+aut 8
+ 7 nodes 1 cuts 78 flats 21
+ 6 nodes 21 cuts 321 flats 67
+ 5 nodes 67 cuts 336 flats 42
+ 4 nodes 42 cuts 51 flats 14
+ 3 nodes 14 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+n=113 t=10
+aut 64
+ 10 nodes 1 cuts 553 flats 348
+ 9 nodes 348 cuts 61513 flats 27001
+ 8 nodes 27001 cuts 409728 flats 55020
+ 7 nodes 55020 cuts 213822 flats 11908
+ 6 nodes 11908 cuts 26066 flats 1461
+ 5 nodes 1461 cuts 1086 flats 51
+ 4 nodes 51 cuts 0 flats 0
+ 3 nodes 0 cuts 0 flats 0
+ 2 nodes 0 cuts 0 flats 0
+ 1 nodes 0 cuts 0 flats 0
+group 576
+0 0 1
+1 0 3375
+1 1 675
+1 2 45
+2 3 22785
+2 4 735
+eq 60
+start 2 count 29 stabilizer 12
+planes 48 triples 0
+start 1 count 34 stabilizer 48
+start 1 count 30 stabilizer 12
+start 0 count 40 stabilizer 576
+0 reps 1 tests 140102 pass 118070 extensions 118070 nontrivial 0
+1 reps 2 tests 1403 pass 1232 extensions 258300 nontrivial 1
+2 reps 1 tests 7 pass 7 extensions 27195 nontrivial 0

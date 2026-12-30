@@ -1,0 +1,7 @@
+Prefix counts: 1 6 169 78893
+Four-subsets by rank: 8=6 9=59 10=993 11=10630 12=67205
+8 triangles, visits from depth 4: 78893 172695 36204 1684 0
+7 triangles, visits from depth 4: 78893 4240151 1140342 112812
+Seven-subsets by rank: 11=1 12=244 13=14800
+d=13 inputs=15045 orientations=35324 extensions=558320 completions=558320 eligible=175895 single_forms=18002069 planes=0 final_rank_tests=14158 maximum_tested=30
+d=14 inputs=15045 orientations=855151 extensions=4276773 completions=25661448 eligible=23758602 single_forms=5052166566 planes=26908 final_rank_tests=0 maximum_tested=0

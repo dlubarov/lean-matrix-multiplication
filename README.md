@@ -11,7 +11,7 @@ papers and Lean proofs for three models.
 | Model | Matrix product | Bound | Read | Check |
 | --- | --- | --- | --- | --- |
 | Bilinear rank over $\mathbb F_2$ | $4 \times 4$ by $4 \times 4$ | **At least 43** | [Guide](bilinear/docs/BinaryMM.pdf) · [Full proof](bilinear/docs/Binary43_book.pdf) | [Matrix theorem](bilinear/BinaryMM/C44Conclusion.lean#L575) · [Bit equations](bilinear/BinaryMM.lean#L38) |
-| Bilinear rank over $\mathbb F_2$ | $4 \times 2$ by $2 \times 5$ | **At least 32** | [The cost of a fifth column](bilinear/docs/Binary425.pdf) | [Lean](bilinear/Binary425.lean#L1536) |
+| Bilinear rank over $\mathbb F_2$ and $\mathbb Z$ | $4 \times 2$ by $2 \times 5$ | **33** (computer-assisted draft) | [Paper](bilinear/docs/Binary425Exact.pdf) · [Searches](bilinear/Binary425Exact/) | [Lean bounds 32–33](bilinear/Binary425Exact/Bounds.lean) · [Signed formula](bilinear/Binary425Exact/Ring425.lean) |
 | Bilinear rank over $\mathbb F_2$ | $4 \times 2$ by $2 \times 4$ | **At least 26** | [Squaring and differentiation](bilinear/docs/Binary424.pdf) | [Lean](bilinear/Binary424.lean#L1243) |
 | Commutative products over a nonzero commutative ring with identity | $m \times 2$ by $2 \times n$ | **Exactly** $mn+m+n-1$ | [Inner dimension two](commutative/docs/inner_dimension_two.pdf) | [Formal](commutative/Minors/Matrix.lean) · [Pointwise](commutative/Minors/Pointwise.lean) |
 | Boolean circuits over $\mathbb F_2$ | $3 \times 2$ by $2 \times 3$ | **Exactly 14 AND gates** | [Proof outline](unrestricted/) | [Lean](unrestricted/Fourteen/Conclusion.lean) |
@@ -20,8 +20,10 @@ papers and Lean proofs for three models.
 
 Consider a $4 \times 2$ matrix times a $2 \times 5$ matrix over $\mathbb F_2$.
 If each factor may mix entries of both matrices, **28 products suffice and are
-necessary**. Requiring one factor from each input raises the lower bound to
-**32**.
+necessary**. With one factor from each input, the new draft gives a
+minimum of **33**. Lean verifies the construction and rules out 31 or fewer.
+The last step, ruling out 32, combines a mathematical argument and
+exhaustive searches.
 
 - In a [bilinear formula](bilinear/), the output is a sum of fixed matrices
   $P_i$ scaled by $a_i(A)b_i(B)$, where $a_i$ and $b_i$ are linear.
@@ -31,6 +33,25 @@ necessary**. Requiring one factor from each input raises the lower bound to
 - In [unrestricted Boolean circuits](unrestricted/), an AND gate may use
   earlier AND outputs. For the $3 \times 3$ output with inner dimension two,
   the optimum stays at 14 at any depth.
+
+## How 33 products give 20 entries
+
+For the $4 \times 2$ by $2 \times 5$ product, start with 13 pairs of
+vectors $(x_i,u_i)$. Two products give each scalar $x_i^\top ABu_i$.
+Seven triangles among the pairs let us reuse those products to obtain
+seven more measurements for **one product each**. The 20 measurements
+form an invertible integer change of coordinates with determinant $1$.
+The [resulting formula](bilinear/Binary425Exact/proof/425-integer.txt)
+uses only additions, subtractions and 33 products, even over noncommutative
+rings.
+
+The [18-page draft](bilinear/docs/Binary425Exact.pdf) gives the lower
+bound first and the construction in §§15–16. The earlier
+[fifth-column proof](bilinear/docs/Binary425.pdf) establishes 32 in
+[Lean](bilinear/Binary425.lean#L1536). The new [rank theorems](bilinear/Binary425Exact/Bounds.lean)
+prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
+exactly what remains to formalize for equality. The lower bound of 33
+makes no claim about arbitrary fields.
 
 ## Why 42 products cannot suffice
 
@@ -64,7 +85,8 @@ from the repository root. The project pins Lean and Mathlib to 4.37.0.
 ```sh
 lake exe cache get
 lake build                               # Commutative and unrestricted proofs
-lake build BinaryMM Binary424 Binary425  # Bilinear proofs
+lake build BinaryMM Binary424 Binary425  # Bilinear lower bounds
+lake build Binary425Exact                # Both formulas, rank bounds and reductions
 ```
 
 To build one result, use its target alone. The 44-chapter proof of 43 is
@@ -73,14 +95,17 @@ to limit concurrency. Each directory describes its checks in detail.
 
 | Proof | Additional checks | Dependencies beyond the Lean kernel |
 | --- | --- | --- |
-| [Bilinear](bilinear/) | `bash bilinear/check.sh` audits the four statements and replays their dependencies in Nanoda. | Only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the finite calculations itself. |
+| [Bilinear Lean proofs](bilinear/) | `bash bilinear/check.sh` audits the theorems, checks both witnesses and replays nine statements in Nanoda. | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Rank 33 draft](bilinear/Binary425Exact/) | `bilinear/Binary425Exact/verify.sh` includes the three required search replays. | The lower bound also relies on the paper and external C++17 computations. |
 | [Commutative](commutative/) | `lake env lean commutative/Audit.lean` | The same three standard axioms. |
 | [Unrestricted](unrestricted/) | `lake env lean unrestricted/Audit.lean` | Also trusts the Lean native compiler for 14 finite checks with `native_decide`. |
 
 The [workflow](.github/workflows/lean.yml) also runs `lake exe bench` and
 `lake env leanchecker -v Minors Fourteen Check14`. Kernel replay preserves
 the native evaluation dependencies. The [manuscript calculations](bilinear/check_book.py)
-can be repeated separately with Python.
+can be repeated separately with Python. CI runs the quick checks for the
+rank 33 draft on every push. To reproduce its searches, use the full
+replay above or enable them when [running the workflow manually](https://github.com/dlubarov/lean-matrix-multiplication/actions/workflows/lean.yml).
 
 ## Credits
 

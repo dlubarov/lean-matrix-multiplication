@@ -5,6 +5,11 @@ on:
     branches: ["**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      replay_425:
+        description: Replay the three external searches for the rank 33 draft
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,7 +57,28 @@ jobs:
           build: "false"
       - name: Replay the integer calculations in the manuscript
         run: python3 -B bilinear/check_book.py
-      - name: Build, audit and replay all four bilinear theorems
+      - name: Check both witnesses and replay the bilinear theorems in Nanoda
         run: bash bilinear/check.sh
       - name: Check the reading map and proof index
         run: bash bilinear/tools/make_index.sh --check
+
+  searches425:
+    name: Rank 33 draft (external searches)
+    if: github.event_name == 'workflow_dispatch' && inputs.replay_425
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: bilinear/Binary425Exact
+    env:
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the cubic cases
+        run: ./scaled/replay.sh
+      - name: Enumerate triangles and projections
+        run: ./proof/replay.sh
+      - name: Exclude the direct sum of dimension 14
+        run: ./direct/replay.sh

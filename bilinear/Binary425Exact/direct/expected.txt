@@ -1,0 +1,25 @@
+total seeds 78893 representatives 5337657
+9 visits 1 direct 1 ways 2 distinct 1
+10 visits 1058 direct 39 ways 39 distinct 6
+11 visits 1085 direct 671 ways 1805 distinct 92
+12 visits 56576 direct 39261 ways 310161 distinct 7218
+13 visits 1453146 direct 1100789 ways 24537808 distinct 304533
+14 visits 24138527 direct 18518768 ways 1278912931 distinct 5025807
+11 tried=361539320 sparse=0 screened=361539320 forms=90764589790 projected=12480468621 single=4552095 planes=221 ranktests=221 maxrank=29
+seeds 92 orientations 255 completions 6739064473
+exact 28 = 10
+exact 29 = 211
+12 tried=93808543 sparse=0 screened=93808543 forms=23706344855 projected=3519242203 single=1832198 planes=0 ranktests=0 maxrank=0
+seeds 7218 orientations 57945 completions 6172061029
+13 tried=19125302 sparse=0 screened=19125302 forms=4857828756 projected=495585847 single=416459 planes=0 ranktests=0 maxrank=0
+seeds 304533 orientations 7120605 completions 2630053763
+14 tried=349322089 sparse=340834234 screened=8487855 forms=2164403025 projected=76972782 single=128464 planes=0 ranktests=0 maxrank=0
+seeds 5025807 orientations 349322089 completions 349322089
+10-4 tried=18427392 sparse=683564 screened=17743828 forms=4407770194 projected=1011766049 single=0 planes=0 ranktests=0 maxrank=0
+patterns 68040 canonical 6042 selected 6042 assignments 18427392 checks 18427392
+9-4 tried=2043826688 sparse=2038174213 screened=5652475 forms=2841476686 projected=92713618 single=292238 planes=0 ranktests=0 maxrank=0
+patterns 68040 canonical 551748 selected 551748 assignments 2043826688 checks 2043826688
+9-5 tried=757608448 sparse=753963162 screened=3645286 forms=1832028475 projected=59542233 single=690041 planes=32 ranktests=32 maxrank=29
+patterns 925344 canonical 27015 selected 27015 assignments 757608448 checks 757608448
+exact 28 = 12
+exact 29 = 20

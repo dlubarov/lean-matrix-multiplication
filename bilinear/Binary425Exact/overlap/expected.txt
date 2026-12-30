@@ -1,0 +1,6 @@
+cores=1 orientations=232 spaces=2940 pairs=682080 completions_by_added 0 0 17560200 17663831 120338552
+processed=155562583 eligible=10436205 single_tests=1972830003 single_ok=4993860 pair_tests=20996 pair_ok=0 final=0
+cores=244 orientations=60272 spaces=13373 pairs=3274496 completions_by_added 0 18298283 61024438 45043911 0
+processed=124366632 eligible=25073548 single_tests=2885876158 single_ok=6253073 pair_tests=6 pair_ok=0 final=0
+cores=14800 orientations=8720510 spaces=14800 pairs=8720510 completions_by_added 7870649 29164971 23068597 0 0
+processed=60104217 eligible=7907005 single_tests=823030099 single_ok=1219058 pair_tests=12 pair_ok=0 final=0

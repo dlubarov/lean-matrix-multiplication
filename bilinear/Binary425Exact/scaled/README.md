@@ -1,0 +1,244 @@
+# Excluding the scaled copy when the colon equals C
+
+Use the [word spaces](../growth.md) on a basis of 32 terms or on the
+full list of lifts. We prove, with a finite search, that the following two properties cannot hold together.
+
+* There is a nonzero multiplier $\lambda$ with $\lambda Y\subset C$.
+* $D:Y=\{w:wY\subseteq D\}=C$.
+
+In particular **dimension 22 for $YD$ is impossible**. The equality
+argument in the second product bound gives the multiplier. In its notation
+$T=D/u_0$, and $T\cap a^{-1}T=C$ where the inverse denotes preimage.
+Every element of $D:Y$ lies in this intersection. This exclusion does
+not use the earlier enumeration of triangles.
+
+## A cubic normal form
+
+Put $K=\mathbb F_2(t)$, $\beta=t+t^2$. Use the binary map $P_*$ taking
+the word coordinates to the twenty output entries. On a basis its
+kernel over $K$ is $D$. On the full list the extra outputs are zero
+and $D$ is still defined by binary linear equations, since it has a
+binary basis. In either case a successful formula would supply 32
+independent products in a list passing the tests below. Write $Y_i=x_i+t y_i$, $C_j=u_j+t v_j$. Directly from the
+four matrix-unit identities and the binary entries we have
+
+$$
+P_*(Y_i C_j)=0,\quad
+P_*(Y_i C_j^2)=P_*(Y_i^2 C_j)=\beta E_{ij},\quad
+P_*(y_i C_j)=E_{ij}.
+$$
+
+Use a $4\times5$ matrix $G$ to write $\lambda Y_i=\sum_j G_{ij}C_j$.
+It has rank four. Indeed if $0\ne w\in Y$ and $\lambda w=0$, then
+$w^2(\lambda Y_i)=0$ for every $i$, contradicting injectivity on
+$Y^{[2]}\otimes C$ and the fact that some $\lambda Y_i\ne0$.
+
+We have $\lambda Y_i^2\in D$. The linear equations for $D:Y^{[2]}$
+are obtained by squaring the entries of those for $D:Y$, using
+any fixed binary system defining $D$. Squaring preserves matrix rank by minors, so the five squared
+basis words of $C$ give a basis of this kernel, even over the imperfect
+field $K$. Consequently
+
+$$
+\lambda=\sum_j l_j(t) C_j^2,\qquad
+F(t)G(t)^\top=\beta (I_4\otimes l(t)),\quad
+F(t)=[P_*C_1,\ldots,P_*C_5].
+$$
+
+Here $F$ denotes a $20\times5$ pencil, local to this note. The columns on
+the right are $\beta e_i\otimes l$. The combined image of the two binary
+coefficient matrices of $F$ has dimension at most ten. It contains all
+$e_i\otimes z$ as $z$ ranges over the binary coefficients of a polynomial
+representative of $l$, by applying the constant quotient map and comparing
+coefficients. Thus these coefficients span at most two dimensions.
+
+No rescaling of $\lambda$ can have derivative zero. Differentiating
+$P_*(\lambda Y_iY_j)=0$ gives
+
+$$
+P_*(\lambda'Y_iY_j)=e_i\otimes G_{j,*}+e_j\otimes G_{i,*},
+$$
+
+nonzero for $i\ne j$, with the corresponding rescaling of $G$. This rules
+out a constant projective $l$. Choose independent binary $c,d$ and
+rescale to $l=c+f(t)d$. We have $f'\ne0$.
+
+In fact $f$ has degree one. Otherwise a generic fiber contains at least
+two distinct points $s,t$ over an algebraic extension. To see this, write
+$f=A/B$ in lowest terms and use $A-zB$ for transcendental $z$. It has
+degree $\deg f$ and no common root with its derivative, since a repeated
+root would annul the nonzero binary polynomial $A'B-AB'$ and hence be
+algebraic over the binary field. The roots avoid every fixed pole or zero
+of the data. At two such points the images of $F(s)$ and $F(t)$ both
+contain the same four-space with second factor $c+zd$. Their sum has
+dimension at most six. But this sum is exactly the joint coefficient
+image of the pencil, of dimension at least eight. This contradiction
+proves the assertion.
+
+Absorb the numerator and denominator of the degree-one function into a
+new binary pair $c,d$ and rescale. We now have
+
+$$
+l=c+td,\qquad
+\lambda=(c+td)\cdot(u+t^2v).
+$$
+
+The ten binary words $u_j,v_j$ are independent, since any formula must
+separate right inputs. Read the coefficients of $\lambda Y_i$ on these
+words with fixed binary dual functionals. Both $G_{ij}$ and $tG_{ij}$
+are polynomials of degree at most four. Thus **$G$ is cubic or lower**.
+
+Project the second output factor onto the two coordinates dual to $c,d$.
+We obtain two binary $4\times5$ pencils with
+
+$$
+(A+tB)G^\top=\beta I,\qquad (J+tL)G^\top=t\beta I.
+$$
+
+Then $J+t(L+A)+t^2 B$ annihilates the four-dimensional image of $G^\top$.
+Its rank is at most one, so all two-rowed minors of $B$ vanish as well.
+For three independent binary $z_i$ in $\ker B^\top$, we have
+$GA^\top z_i=\beta z_i$. Changing binary bases in the two outer factors
+makes the first three columns of $G$ equal to $\beta e_1,\beta e_2,
+\beta e_3$. Also $\beta e_4$ and $t\beta e_4$ are images under $G$ of
+vectors with entries of degree at most one.
+
+## Generating the finite lists
+
+Run [replay.sh](replay.sh) from this directory or the parent. It rebuilds
+all tables, aborts if any candidate survives, and checks [expected.txt](expected.txt).
+C++17 with unsigned 128-bit integers and Python 3 suffice. Keep assertions
+enabled. Setting CXXFLAGS to -DREVERSED reverses product order in both
+final searches and disables the comparison of counters.
+
+[generate.py](generate.py) stores a cubic in four bits in order of increasing
+degree. A row of the last two columns takes one byte. Reduce the bottom
+row by $\mathrm{GL}_2$ acting on those columns. Its entries span a line
+or a plane among cubics. For a plane, take its two smallest nonzero members.
+There are 50 choices before requiring both $\beta,t\beta$ to be in the
+degree-one image of this row.
+
+Each upper row may be reduced modulo $(\beta,0),(0,\beta)$ by column
+shears and modulo the bottom row by a row shear. The top three reduced
+rows can be put into any basis of their span followed by zero rows.
+The corresponding change of the first three columns restores their
+specified form. Enumerate all subspaces of dimension at most three in
+this quotient. Of 7,582 lists, 105 give both required images for the
+fourth coordinate.
+
+For all $31\cdot30$ ordered pairs $c,d$ per list, [solve.cpp](solve.cpp)
+uses [lifts.hpp](lifts.hpp) to generate products satisfying
+
+$$
+G(t)(u+tv)=((c+td)\cdot(u+t^2v))(x+ty).
+$$
+
+Here $u,v$ are binary vectors of length five and $x,y$ of length four.
+For each nonzero $(u,v)$, a nonzero multiplier fixes $(x,y)$ uniquely
+if there is a solution. For zero multiplier and zero left side all 255
+nonzero left forms work, and eight basis vectors suffice for the span.
+We retain only lists whose product span contains $\Delta$, detected by
+20 low pivots after high-first elimination with the three defect blocks
+above $xv$. This leaves 4,962 of 97,650 lists.
+
+[canon.cpp](canon.cpp) first takes the image of the map from five
+coordinates to the four coefficient vectors of $G$ together with the two
+bits for $c,d$. Equal images imply equivalence under binary changes of
+right basis, including when the map has a kernel. There are 3,111 images.
+We also allow all changes of left basis and simultaneous substitutions
+of the two variables in the homogeneous cubic and linear forms $G,l$.
+Indeed a simultaneous substitution on both input pencils also transforms
+the squared pencil by the same substitution, and preserves the target
+space by the determinant identity in characteristic two. This leaves
+**25 representatives**.
+
+## Cutting down the defect span
+
+For 24 representatives there are at most 113 products. [cuts.cpp](cuts.cpp)
+checks whether a 12-space of defects can suffice. Suppose a successful
+space $W$ exists. At any stage keep all products satisfying the equations
+already imposed. If the defect span has dimension $12+t$, the equations
+annihilating $W$ in this span have dimension $t$. At least 32 products are
+in $W$ in the sense that their defects belong to it. For $n$ active products,
+the least weight among the nonzero equations is at most
+
+$$
+\left\lfloor (n-32)2^{t-1}/(2^t-1)\right\rfloor
+$$
+
+by summing weights. Take a least weight equation, breaking ties by the
+numeric mask of the products it removes. After the cut, defect dimension
+drops by exactly one. If it dropped further there would be a different
+nonzero equation killing all survivors, supported on a strict subset of
+the removed positions. It too would kill $W$, since $W$ is spanned by
+surviving defects. The surviving products must still contain $\Delta$
+in their span, hence have rank $31+t$.
+
+All lifts of a later cut by the equations already removed must respect
+the earlier minimum at each ancestor. The code tests these lifts by
+building the coset one equation at a time. In particular twice the new
+weight must be at least the preceding weight, by comparing two lifts.
+For symmetry pruning [action.hpp](action.hpp) constructs permutations
+from the same linear changes as above and checks their action on both inputs.
+Among successful spaces choose one whose sequence of greedy cuts is least
+lexicographically by (weight, mask). A symmetry fixing all earlier cuts
+cannot give a smaller current mask. On the transformed space, the greedy
+sequence would then improve either here or earlier.
+
+To reuse the list of equations, store one lift of each active nonzero
+equation of weight $w$ with $2w\le n-32+E$. At the next level a desired
+equation has two lifts at the current level. The lighter one uses at most
+half of the deleted positions and so still satisfies the preceding bound
+with the same $E$. Restrict that lift, breaking ties by mask. When more
+slack is needed, regenerate the full required list by binary Gray code.
+None of the 24 searches reaches dimension twelve with $\Delta$ intact.
+
+## The exceptional 925 products
+
+The remaining representative has $G=\beta[I_4\mid0]$, $c=e_1,d=e_2$.
+There are 765 pure fifth-column products and 40 distinct nonzero
+projections onto the first four columns, each with four choices of the
+two extra right bits. [fifth.cpp](fifth.cpp) regenerates these 40 and
+checks that their defects span dimension twelve. Of the 4,095 nonzero
+equations on this span, 60 retain the full 16-dimensional target. There
+are 48 viable planes of equations and no independent triple, checked
+by testing each such plane against every other viable equation. Thus the
+projected defect dimension is $12-d$ for $d=0,1,2$. Simultaneous binary
+changes of both outer four-spaces and of both inner inputs preserving
+the 40 products give 576 permutations. These extend over the free fifth
+column. After symmetry there are respectively one, two and one choices
+of projected space, with 40, (34 or 30), and 29 available projections.
+
+Let $K$ be the $d$-dimensional vertical kernel in the twelve extra defect
+bits. Take a basis of the pure fifth-column products allowed by $K$,
+of size $s$. They belong to the full product span $Z\times W$, so we
+can start a basis with them. Any two lifts of the same projection differ
+by such a pure product or zero. Thus the other $32-s$ basis terms have
+distinct projections. At $d=2$ we need $s\ge3$. Each nonzero vertical
+defect has at most two pure products, as checked directly. It suffices to
+consider planes with at least two nonzero defects occurring. All kernels
+are tested for $d=0,1$.
+
+For each projected space, omit the required number of products up to the
+stabilizer. The lexicographically first sorted list of omissions has
+lexicographically first prefixes, since a smaller prefix under any
+symmetry would improve the whole list. Retain only subsets with projected
+defect and product ranks $12-d$ and $28-d$. Give each chosen projection
+two unknown fifth bits. For every dependence of projected defects the
+sum of extra defects must vanish modulo $K$. These are binary linear
+equations in at most 64 unknown bits. For any solution, the relations
+among the projected **products** must generate $4+d$ vertical dimensions
+together with the pure products. First bound this rank using all basis
+solutions combined. When that suffices, enumerate all distinct tuples
+of relation values in the image of the solution space and test the rank
+for each. The figures below count repetitions.
+
+| $d$ | Subsets | Both ranks | Extension systems | Combined rank sufficient | Successful |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 140,102 | 118,070 | 118,070 | 0 | 0 |
+| 1 | 1,403 | 1,232 | 258,300 | 1 | 0 |
+| 2 | 7 | 7 | 27,195 | 0 | 0 |
+
+This finishes the finite part of the exclusion. It is a computational
+proof with replayable source. The classification and the searches have
+not been formalized in Lean.

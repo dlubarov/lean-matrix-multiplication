@@ -16,7 +16,12 @@
     "Audit43.Binary.matrix_multiplication",
     "BinaryMM.coefficient_bound",
     "Binary424.matrix_multiplication",
-    "Binary425.matrix_multiplication"
+    "Binary425.matrix_multiplication",
+    "Ring425.matrix_multiplication",
+    "Upper425.matrix_multiplication",
+    "Binary425Exact.integer_bounds",
+    "Binary425Exact.rank_eq_33_iff",
+    "Binary425Exact.integer_of_binary"
   ],
   "pp_options": {
     "explicit": false,
