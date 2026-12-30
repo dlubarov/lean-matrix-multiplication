@@ -1106,3 +1106,175 @@ import Binary425Exact
 /-- info: 'FinalSearch425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FinalSearch425.exact_ranks
+
+/-- info: 'Forty425.covered' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms Forty425.covered
+
+/-- info: 'Forty425.index_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Forty425.index_of
+
+/-- info: 'FortyCode425.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCode425.row_eq
+
+/-- info: 'FortyCode425.pivot_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCode425.pivot_eq
+
+/-- info: 'FortyCode425.mask_bit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCode425.mask_bit
+
+/-- info: 'FortyCode425.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCode425.injective
+
+/-- info: 'FortyWeight425.capacity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyWeight425.capacity
+
+/-- info: 'FortyWeight425.twice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyWeight425.twice
+
+/-- info: 'FortyShort425.counts' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortyShort425.counts
+
+/-- info: 'FortyShort425.distinct' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortyShort425.distinct
+
+/-- info: 'FortyShort425.checked' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortyShort425.checked
+
+/-- info: 'FortyShort425.short' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyShort425.short
+
+/-- info: 'FortyShort425.gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyShort425.gap
+
+/-- info: 'FortyPlane425.nonzero_masks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyPlane425.nonzero_masks
+
+/-- info: 'FortyPlane425.line_case' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyPlane425.line_case
+
+/-- info: 'FortyPlane425.plane_case' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyPlane425.plane_case
+
+/-- info: 'FortyOutput425.checked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOutput425.checked
+
+/-- info: 'FortyOutput425.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOutput425.obstruction
+
+/-- info: 'FortyOutput425.plane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOutput425.plane
+
+/-- info: 'FortyReduction425.sizes' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortyReduction425.sizes
+
+/-- info: 'FortyReduction425.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.restrictions
+
+/-- info: 'FortyReduction425.reduce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.reduce
+
+/-- info: 'FortyReduction425.Witness.ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.Witness.ranks
+
+/-- info: 'FortyReduction425.Witness.bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.Witness.bounds
+
+/-- info: 'FortyReduction425.Witness.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.Witness.two
+
+/-- info: 'FortyReduction425.exclude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.exclude
+
+/-- info: 'FortyReduction425.necessary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyReduction425.necessary
+
+/-- info: 'FortyTransport425.Change.pure_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTransport425.Change.pure_map
+
+/-- info: 'FortyTransport425.Change.move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTransport425.Change.move
+
+/-- info: 'FortyShears425.pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyShears425.pair
+
+/-- info: 'FortyChanges425.sends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyChanges425.sends
+
+/-- info: 'FortyPerm425.left_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyPerm425.left_inputs
+
+/-- info: 'FortyPerm425.right_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyPerm425.right_inputs
+
+/-- info: 'FortyPerm425.acts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyPerm425.acts
+
+/-- info: 'FortyPerm425.run_injective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FortyPerm425.run_injective
+
+/-- info: 'FortyOrbit425.checked' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortyOrbit425.checked
+
+/-- info: 'FortyOrbit425.covered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOrbit425.covered
+
+/-- info: 'FortyOrbit425.support' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FortyOrbit425.support
+
+/-- info: 'FortyOrbit425.move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOrbit425.move
+
+/-- info: 'FortyOrbit425.transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOrbit425.transport
+
+/-- info: 'FortyOrbit425.iff_catalog' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOrbit425.iff_catalog
+
+/-- info: 'FortyOrbit425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOrbit425.rank_eq_33_iff
+
+/-- info: 'FortyOrbit425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyOrbit425.exact_ranks

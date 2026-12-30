@@ -49,6 +49,12 @@ roots=(
   FifthBasis425.required
   FinalSearch425.rank_eq_33_iff
   FinalSearch425.exact_ranks
+  FortyReduction425.reduce
+  FortyReduction425.Witness.two
+  FortyOrbit425.covered
+  FortyOrbit425.iff_catalog
+  FortyOrbit425.rank_eq_33_iff
+  FortyOrbit425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

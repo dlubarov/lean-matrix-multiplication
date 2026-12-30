@@ -102,10 +102,10 @@ shape and multiplier to 861 systems. The [separating equations](Separators.lean)
 rule out 836 of them. For the remaining 25 systems Lean enumerates
 2,812 products and proves the [defect-space criterion](ProductSpan.lean).
 
-With the three projection exclusions, [FinalSearch425.rank_eq_33_iff](FinalSearch.lean)
-makes binary rank 33 equivalent to `FinalSearch425.Excluded` for any
+With the three projection exclusions, [FortyOrbit425.rank_eq_33_iff](FortyOrbit.lean)
+makes binary rank 33 equivalent to `FortyOrbit425.Remaining` for any
 fixed numerical tie breaker in each case.
-The theorem `FinalSearch425.exact_ranks` gives both ranks equal
+The theorem `FortyOrbit425.exact_ranks` gives both ranks equal
 to 33 under **four finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
@@ -113,16 +113,17 @@ to 33 under **four finite hypotheses**.
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `FinalSearch425.Excluded` | A surviving path in any of the 24 ordinary cases or a viable choice of projections and lifts in the 925-product case |
+| `FortyOrbit425.Remaining` | A surviving path in any of the 24 ordinary cases or an extension for one of the four representatives of the 925-product case |
 
 The first three hypotheses concern the [projection test](#an-exact-test-for-32).
 For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction),
 the [product lists](Products.lean) and the [recursive cut criterion](CutSearch.lean)
 with [symmetry pruning](CanonicalCuts.lean). For the
 [925-product case](scaled/README.md#the-exceptional-925-products), Lean
-also bounds the vertical kernel and proves the two projected rank tests.
-Checking the concrete symmetries, exhausting the branches and ruling out
-the last-column extensions still rely on external computations.
+also bounds the vertical kernel, proves the two projected rank tests and
+checks the reduction to four representatives with 40, 34, 30 and 29 points.
+The concrete symmetries of the 24 ordinary systems, the branch coverage
+and the last-column extension tests still rely on external computations.
 
 ## Verification by step
 
@@ -165,7 +166,10 @@ the last-column extensions still rely on external computations.
 | Pruning by symmetries fixing the current space | [CutSymmetry.lean](CutSymmetry.lean), [CanonicalCuts.lean](CanonicalCuts.lean) | Lean kernel |
 | At most two dimensions lost on projecting from five to four columns | [ColumnProjection.lean](ColumnProjection.lean), using [Binary424.lean](../Binary424.lean) | Lean kernel |
 | Pure product bound, distinct projections and both projected ranks | [FifthColumn.lean](FifthColumn.lean), [FifthBasis.lean](FifthBasis.lean) | Lean kernel |
-| `FinalSearch425.Excluded` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
+| Forty projections, their defect code and the 60 short equations | [Forty.lean](Forty.lean), [FortyCode.lean](FortyCode.lean), [FortyWeight.lean](FortyWeight.lean), [FortyShort.lean](FortyShort.lean) | Lean kernel |
+| Forty-eight possible pairs of equations and the projection criterion | [FortyPlane.lean](FortyPlane.lean), [FortyOutput.lean](FortyOutput.lean), [FortyReduction.lean](FortyReduction.lean) | Lean kernel |
+| Four representatives under simultaneous changes of basis | [FortyTransport.lean](FortyTransport.lean), [FortyShears.lean](FortyShears.lean), [FortyChanges.lean](FortyChanges.lean), [FortyPerm.lean](FortyPerm.lean), [FortyOrbit.lean](FortyOrbit.lean) | Lean kernel |
+| `FortyOrbit425.Remaining` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -175,7 +179,7 @@ the last-column extensions still rely on external computations.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [FinalSearch425.exact_ranks](FinalSearch.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [FortyOrbit425.exact_ranks](FortyOrbit.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 

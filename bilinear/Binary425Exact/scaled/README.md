@@ -434,6 +434,45 @@ enumeration, for all systems.
   pure products. Its $32-s$ projections are distinct and nonzero, and
   the projected defect and product ranks are $12-d$ and $28-d$.
 
+### Four representatives in Lean
+
+[Forty.lean](../Forty.lean) checks that removing the fifth column of
+each listed product gives zero or one of the 40 points.
+[FortyCode.lean](../FortyCode.lean) assigns 12 binary coordinates to
+their defects. Each coordinate vector occurs twice, and the other
+16 points have one coordinate in each of the three blocks. The
+coordinates are linear in the defects. A projected defect space of
+dimension $12-d$ therefore gives at least $d$ independent equations
+on the twelve coordinates.
+
+[FortyShort.lean](../FortyShort.lean) checks all $2^{12}$ choices of
+an equation. The only nonzero ones deleting at most ten points are the
+12 coordinate equations of weight six and their 48 sums across blocks
+of weight ten. At $d=1$ we need at least 30 points, so these suffice.
+
+At $d=2$ we need at least 28 points. Two independent equations and
+their sum count the deleted positions twice, so their weights sum to
+at most 24. Since $6+10+10>24$, at least two must be coordinate
+equations. Of the 66 pairs, 18 fail to span every output. For each
+such pair [FortyOutput.lean](../FortyOutput.lean) checks a nonzero
+linear functional vanishing on every retained output. The other
+48 pairs leave 29 points, and hence require $s\ge3$.
+
+[FortyOrbit.lean](../FortyOrbit.lean) reduces the resulting 109
+possibilities to four. Each reduction uses at most four elementary
+transformations. Lean checks their effects on every index and proves
+they preserve the fifth-column extension problem. This argument
+requires no claim about the order of the full symmetry group.
+
+| $d$ | Deleted positions as a 40-bit mask | Points left | Required number of points to choose |
+| ---: | --- | ---: | ---: |
+| 0 | `0x0` | 40 | 32 |
+| 1 | `0x3f00` | 34 | 30 to 32 |
+| 1 | `0x70921818` | 30 | 30 |
+| 2 | `0x202027f01` | 29 | 28 or 29 |
+
+### External extension search
+
 For each projected space, omit the required number of products up to the
 stabilizer. The lexicographically first sorted list of omissions has
 lexicographically first prefixes, since a smaller prefix under any
@@ -457,5 +496,5 @@ for each. The figures below count repetitions.
 This finishes the finite part of the exclusion. It is a computational
 proof with replayable source. Lean verifies the reduction to 25
 systems, the product lists, the recursive criterion with symmetry
-pruning and the fifth-column basis reduction. The exhaustive searches
-still run outside Lean.
+pruning and the reduction to four projected cases. The extension tests
+and the exhaustive ordinary searches still run outside Lean.
