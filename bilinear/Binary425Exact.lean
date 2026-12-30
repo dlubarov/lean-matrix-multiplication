@@ -17,6 +17,7 @@ import Binary425Exact.Exceptional
 import Binary425Exact.FinalSearch
 import Binary425Exact.FiniteReduction
 import Binary425Exact.FirstProduct
+import Binary425Exact.ForcedSupport
 import Binary425Exact.FortyOrbit
 import Binary425Exact.FortyReduction
 import Binary425Exact.FortyTriples
@@ -55,10 +56,10 @@ import Binary425Exact.Upper425
 `Binary425.matrix_multiplication` gives a lower bound of 32 over the two-element field.
 `Binary425Exact.integer_bounds` puts both ranks between 32 and 33, and
 `Binary425Exact.rank_eq_33_iff` identifies the remaining condition over the binary field.
-`Support425.exact_ranks` gives both ranks equal to 33 under three projection
-exclusions and `Support425.Remaining`. Lean enumerates the products of 25
+`ForcedSupport425.exact_ranks` gives both ranks equal to 33 under three projection
+exclusions and `ForcedSupport425.Remaining`. Lean enumerates the products of 25
 cubic systems and proves the recursive cut criterion with symmetry pruning.
-It excludes 20 systems by independent restrictions and the 925-product
-system under the projection exclusions. Four ordinary systems and the
+It excludes 22 systems by independent restrictions and the 925-product
+system under the projection exclusions. Two ordinary systems and the
 projection exclusions still require external checks.
 -/

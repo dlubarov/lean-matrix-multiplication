@@ -291,9 +291,10 @@ solution preserves completeness and the weight of a cut at a fixed node.
 for 24 systems with the [fifth-column reduction](#the-exceptional-925-products)
 for the first system. [Exceptional425.fifth](../Exceptional.lean)
 eliminates that first system under the three projection exclusions.
-[Support425.ordinary_iff](../Support.lean) reduces the other 24
-systems to four. For these four, verification of the concrete symmetries
-in [action.hpp](action.hpp) and branch coverage remains external.
+[Support425.ordinary_iff](../Support.lean) reduces the other 24 systems
+to four. [ForcedSupport425.ordinary_iff](../ForcedSupport.lean) eliminates
+two more. For the last two, verification of the concrete symmetries in
+[action.hpp](action.hpp) and branch coverage remains external.
 
 ## Thirteen independent restrictions
 
@@ -362,6 +363,34 @@ Number the 25 systems from zero in the order of
 | [22](../SupportCase22.lean) | 113 | 534 |
 | [23](../SupportCase23.lean) | 67 | 164 |
 | [24](../SupportCase24.lean) | 113 | 411 |
+
+## Forced supports
+
+The argument extends to systems in which some nonempty sums pass the
+first test. Call a set of indices **forced** if every complete space of
+dimension at most twelve has an active product in that set. Every output
+obstruction above gives a forced set.
+
+Here is a way to certify a new forced set $X$. Suppose the active products
+miss $X$. Removing $X$ from each previously forced set leaves a set still
+containing an active product. Apply the thirteen-form test to these smaller
+sets. If all sums are covered, the space has dimension at least thirteen,
+a contradiction. Thus $X$ is forced. At the root, proving that the empty
+set is forced rules out the space altogether.
+[SupportTree425.force](../SupportTree.lean) proves this step in Lean.
+
+For [system 2](../SupportCase2.lean) with 77 products the first test
+needs four additional forced sets. Each removes eleven products and
+leaves 66 for the second test. For [system 3](../SupportCase3.lean) with
+76 products, nine sets suffice. Six leave 62 products each and three
+leave 64. In both systems each second test uses only output obstructions.
+The root certificates import the separate proofs of the forced sets.
+Lean checks both levels, including the entry masks and coverage of
+every nonempty sum after each deletion.
+
+[ForcedSupport425.split](../ForcedSupport.lean) leaves only systems 1
+and 4, with 110 and 112 products respectively. The 22 unconditional
+exclusions account for 1,665 of the 1,887 ordinary product entries.
 
 ## Generating the finite lists
 
@@ -708,6 +737,7 @@ proof with replayable source. Lean verifies the reduction to 25
 systems, the product lists, the recursive criterion with symmetry
 pruning and the reduction to four projected cases. Under the three
 projection exclusions, Lean eliminates all four. It also excludes
-20 ordinary systems by [independent restrictions](#thirteen-independent-restrictions).
-Four ordinary searches remain external. The other replays are retained
+20 ordinary systems by [independent restrictions](#thirteen-independent-restrictions)
+and two more by [forced supports](#forced-supports). Two ordinary
+searches remain external. The other replays are retained
 as independent checks.

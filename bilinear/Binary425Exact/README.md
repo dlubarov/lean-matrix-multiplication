@@ -102,10 +102,10 @@ shape and multiplier to 861 systems. The [separating equations](Separators.lean)
 rule out 836 of them. For the remaining 25 systems Lean enumerates
 2,812 products and proves the [defect-space criterion](ProductSpan.lean).
 
-With the three projection exclusions, [Support425.rank_eq_33_iff](Support.lean)
-makes binary rank 33 equivalent to the absence of solutions in just four
-systems. [Support425.cuts_iff](Support.lean) gives the equivalent cut test
-for any choice of tie breakers. The theorem `Support425.exact_ranks` gives
+With the three projection exclusions, [ForcedSupport425.rank_eq_33_iff](ForcedSupport.lean)
+makes binary rank 33 equivalent to the absence of solutions in just two
+systems. [ForcedSupport425.cuts_iff](ForcedSupport.lean) gives the equivalent
+cut test for any choice of tie breakers. The theorem `ForcedSupport425.exact_ranks` gives
 both ranks equal to 33 under **four finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
@@ -113,7 +113,7 @@ both ranks equal to 33 under **four finite hypotheses**.
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `Support425.Remaining` | A solution in any of four ordinary cases with 110, 77, 76 and 112 products |
+| `ForcedSupport425.Remaining` | A solution in either ordinary case with 110 or 112 products |
 
 The first three hypotheses concern the [projection test](#an-exact-test-for-32).
 For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction),
@@ -132,9 +132,11 @@ possible set of products violates output spanning.
 search from the hypotheses.
 
 For 20 of the 24 ordinary systems, [thirteen independent restrictions](scaled/README.md#thirteen-independent-restrictions)
-rule out a twelve-dimensional complete space unconditionally. This leaves
-four ordinary systems for the external search to check, including any
-symmetries it uses to prune branches.
+rule out a twelve-dimensional complete space directly. A [second application](scaled/README.md#forced-supports)
+of the test excludes the 77- and 76-product systems. All 22 exclusions are
+unconditional. The external search checks the remaining two systems
+`(100663296,1,16)` and `(1107296256,1,25)`, including the symmetries used
+to prune branches.
 
 ## Verification by step
 
@@ -188,7 +190,8 @@ symmetries it uses to prune branches.
 | Least pair, 2,223 completions and four output obstructions | [LineEnum.lean](LineEnum.lean), [LineCompletions.lean](LineCompletions.lean), [LineMinimum.lean](LineMinimum.lean), [LineReduction.lean](LineReduction.lean) | Lean kernel, conditional on the projection exclusions |
 | Final vertical line, first-row equation and elimination of the exceptional system | [LineKernel.lean](LineKernel.lean), [LineEquation.lean](LineEquation.lean), [LineLast.lean](LineLast.lean), [Exceptional.lean](Exceptional.lean) | Lean kernel, conditional on the projection exclusions |
 | Thirteen independent restrictions on complete spaces in 20 systems | [SupportRank.lean](SupportRank.lean), [SupportBits.lean](SupportBits.lean), [SupportData.lean](SupportData.lean), [SupportMixed.lean](SupportMixed.lean), [Support.lean](Support.lean) | Lean kernel |
-| `Support425.Remaining` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
+| Forced supports and elimination of two more systems | [SupportTree.lean](SupportTree.lean), [SupportCase2.lean](SupportCase2.lean), [SupportCase3.lean](SupportCase3.lean), [ForcedSupport.lean](ForcedSupport.lean) | Lean kernel |
+| `ForcedSupport425.Remaining` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -198,7 +201,7 @@ symmetries it uses to prune branches.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [Support425.exact_ranks](Support.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [ForcedSupport425.exact_ranks](ForcedSupport.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 
