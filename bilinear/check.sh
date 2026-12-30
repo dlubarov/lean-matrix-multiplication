@@ -59,6 +59,13 @@ roots=(
   FortyTriples425.representative
   FortyTriples425.rank_eq_33_iff
   FortyTriples425.exact_ranks
+  FortySection425.choose_section
+  FortySolo425.count
+  FortyCharge425.rank_le
+  FortyParity425.zero
+  FortyZero425.exclude
+  FortyZero425.rank_eq_33_iff
+  FortyZero425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

@@ -1342,3 +1342,111 @@ import Binary425Exact
 /-- info: 'FortyTriples425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FortyTriples425.exact_ranks
+
+/-- info: 'FortyGrid425.bij' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyGrid425.bij
+
+/-- info: 'FortyGrid425.common' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyGrid425.common
+
+/-- info: 'FortyGrid425.edge_input' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyGrid425.edge_input
+
+/-- info: 'FortyGrid425.edge_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyGrid425.edge_sq
+
+/-- info: 'FortyGrid425.unit_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyGrid425.unit_sq
+
+/-- info: 'FortySection425.all_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortySection425.all_vertices
+
+/-- info: 'FortySection425.choose_section' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortySection425.choose_section
+
+/-- info: 'FortySection425.fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortySection425.fits
+
+/-- info: 'FortySolo425.checked' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortySolo425.checked
+
+/-- info: 'FortySolo425.count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortySolo425.count
+
+/-- info: 'FortyRegular425.one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyRegular425.one
+
+/-- info: 'FortyCount425.cases_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCount425.cases_left
+
+/-- info: 'FortyCount425.single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCount425.single
+
+/-- info: 'FortyCount425.shared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCount425.shared
+
+/-- info: 'FortyCharge425.pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCharge425.pair
+
+/-- info: 'FortyCharge425.total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCharge425.total
+
+/-- info: 'FortyCharge425.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyCharge425.rank_le
+
+/-- info: 'FortyParity425.sparse' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms FortyParity425.sparse
+
+/-- info: 'FortyParity425.verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyParity425.verified
+
+/-- info: 'FortyParity425.zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyParity425.zero
+
+/-- info: 'FortyMissing425.many' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyMissing425.many
+
+/-- info: 'FortyMissing425.few' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyMissing425.few
+
+/-- info: 'FortyZero425.transverse_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyZero425.transverse_zero
+
+/-- info: 'FortyZero425.exclude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyZero425.exclude
+
+/-- info: 'FortyZero425.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyZero425.sufficient
+
+/-- info: 'FortyZero425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyZero425.rank_eq_33_iff
+
+/-- info: 'FortyZero425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyZero425.exact_ranks

@@ -56,8 +56,9 @@ the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lea
 the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean)
 and the [reduction of the exceptional system to four cases](bilinear/Binary425Exact/FortyOrbit.lean).
 With the three projection exclusions, [a dimension count](bilinear/Binary425Exact/FortyTriples.lean)
-eliminates two of those cases.
-Lean proves [both exact ranks](bilinear/Binary425Exact/FortyTriples.lean)
+eliminates two cases, and the [zero-kernel argument](bilinear/Binary425Exact/FortyZero.lean)
+eliminates the 40-point case. This leaves the 34-point case.
+Lean proves [both exact ranks](bilinear/Binary425Exact/FortyZero.lean)
 under [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
 The three projection exclusions and the final defect-space searches
 still need Lean certificates.

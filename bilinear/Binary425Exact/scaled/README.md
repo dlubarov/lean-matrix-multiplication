@@ -502,6 +502,55 @@ The pure terms and the selected non-triples therefore use at most
 $3\cdot12-15=21$ places in the basis. The external replay below still
 tests the original larger set of cases independently.
 
+### Excluding the 40-point case
+
+[FortyZero425.exclude](../FortyZero.lean) gives a separate proof under
+the same three projection exclusions. It disposes of the entire first
+row of the extension search below.
+
+Think of the 12 coordinate labels as vertices in three colours.
+Each vertex $j$ has two points and a vector $v_j$ in $\mathbb F_2^4$.
+The 16 triples are edges, each joining one vertex of each colour.
+[FortyGrid.lean](../FortyGrid.lean) checks the incidence data and the
+actual input vectors and defect matrices.
+
+Since $K=0$, the [section](../FortySection.lean) over the twelve
+vertex defects is unique. Write $z_{ja}$ for the last column in block
+$a$ of the lift of vertex $j$. A vertex is **regular** if all its
+off-colour columns vanish and its own column is zero or $v_j$.
+Write $B$ for the other vertices.
+
+1. A selected point touching just one member of $B$ forces that
+   vertex's columns to follow the three left input directions of the
+   point. Indeed the regular vertices can only contribute along these
+   directions. [Two different such points](../FortyRegular.lean)
+   at the same vertex would make it regular.
+2. Consequently at most $|B|$ of the points touching exactly one
+   member of $B$ are selected. At most eight more can be omitted.
+   [FortySolo.lean](../FortySolo.lean) checks the 4,096 subsets of
+   vertices and [FortyCount.lean](../FortyCount.lean) concludes
+   $|B|\le2$ or $|B|\ge6$.
+3. A regular vertex can contribute at most one to the sum of the
+   three block ranks. One exceptional vertex adds at most two extra
+   contributions. With two exceptions the count forces a selected
+   point private to each and one touching both. The shared point
+   forces each to vanish in the other's block, so together they add
+   at most two extra contributions. [The rank sum](../FortyCharge.lean)
+   is at most 14, contradicting the required 15.
+4. If $|B|\ge6$, each exception costs at least one missing vertex
+   point, leaving [at least 14 selected edges](../FortyMissing.lean).
+   In each block take the linear functional that vanishes on the
+   four vectors of its colour and takes value one on the other eight.
+   Applied to $z_{ja}$ this gives an equation vanishing on every
+   selected edge. [FortyParity.lean](../FortyParity.lean) checks that
+   a nonzero equation vanishing on 14 edges must vanish on all 16.
+   For each of the 15 possibilities and each block it exhibits a
+   nonzero output functional, corrected by defect coordinates,
+   vanishing on all allowed points. This contradicts output spanning.
+   Hence all three equations are zero. A single selected vertex point
+   now forces regularity, so six exceptions would cost at least twelve
+   omissions.
+
 ### External extension search
 
 For each projected space, omit the required number of products up to the
@@ -527,5 +576,7 @@ for each. The figures below count repetitions.
 This finishes the finite part of the exclusion. It is a computational
 proof with replayable source. Lean verifies the reduction to 25
 systems, the product lists, the recursive criterion with symmetry
-pruning and the reduction to four projected cases. The extension tests
-and the exhaustive ordinary searches still run outside Lean.
+pruning and the reduction to four projected cases. Under the three
+projection exclusions, Lean eliminates three of those cases. The
+34-point extension test and the exhaustive ordinary searches still
+run outside Lean.
