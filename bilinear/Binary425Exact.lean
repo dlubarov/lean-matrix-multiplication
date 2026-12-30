@@ -1,12 +1,15 @@
 import Binary425Exact.Adapted
 import Binary425Exact.BinaryGrowth
 import Binary425Exact.Bounds
+import Binary425Exact.CanonicalCuts
 import Binary425Exact.CommonPlane
 import Binary425Exact.Coverage
 import Binary425Exact.CrossRank
 import Binary425Exact.CrossRows
 import Binary425Exact.Cubic
 import Binary425Exact.CubicWords
+import Binary425Exact.CutReuse
+import Binary425Exact.CutSearch
 import Binary425Exact.Elimination
 import Binary425Exact.Endpoint
 import Binary425Exact.EqualRows
@@ -23,6 +26,8 @@ import Binary425Exact.NextProduct
 import Binary425Exact.OrbitReduction
 import Binary425Exact.Packing
 import Binary425Exact.PolynomialLine
+import Binary425Exact.ProductCounts
+import Binary425Exact.ProductSpan
 import Binary425Exact.Projection
 import Binary425Exact.Reduction
 import Binary425Exact.ResidualLine
@@ -42,8 +47,8 @@ import Binary425Exact.Upper425
 `Binary425.matrix_multiplication` gives a lower bound of 32 over the two-element field.
 `Binary425Exact.integer_bounds` puts both ranks between 32 and 33, and
 `Binary425Exact.rank_eq_33_iff` identifies the remaining condition over the binary field.
-`SeparatorReduction425.exact_ranks` gives both ranks equal to 33 under the
-three projection exclusions and `SeparatorReduction425.Excluded`. Lean
-reduces the fourth exclusion to 25 cubic systems. Checking the remaining
-finite hypotheses still requires external searches.
+`ProductSpan425.exact_ranks` gives both ranks equal to 33 under three projection
+exclusions and `ProductSpan425.Excluded`. For the latter, Lean enumerates the
+products of 25 cubic systems. `CanonicalCuts425.reachable_iff` proves the recursive
+cut criterion with symmetry pruning. The finite exclusions still require external searches.
 -/

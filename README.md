@@ -53,10 +53,12 @@ prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
 the remaining 12-dimensional space to exclude. Lean proves the
 [dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof),
 the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lean-reduction)
-and [both exact ranks](bilinear/Binary425Exact/SeparatorReduction.lean) under
-[four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
-The remaining work is to certify the finite searches, including their
-coverage of the cases.
+and the [recursive defect-space test](bilinear/Binary425Exact/CutSearch.lean)
+with [symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean).
+It proves [both exact ranks](bilinear/Binary425Exact/ProductSpan.lean)
+under [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
+The three projection exclusions and the final defect-space searches
+still need Lean certificates.
 
 ## Why 42 products cannot suffice
 

@@ -238,6 +238,60 @@ successful formula. The kernel checks all 836 certificates and the
 retains the case. The remaining pairs use the same ordering as the
 external search.
 
+### Exact product lists and the cut criterion
+
+For each of the 25 systems, [Products.lean](../Products.lean) fixes a
+nonzero left input and intersects the four truth tables for its rows.
+It reads the set bits recursively, skipping empty halves, and discards
+the zero right input. [ProductTest425.exact_list](../ProductTest.lean)
+proves the membership equivalence. The lists have no repetitions within
+a system. [ProductCounts.lean](../ProductCounts.lean) checks the lengths,
+which sum to 2,812. The first list has 925 entries and the others have
+48 to 113 each.
+
+[ProductSpan425.solves_iff](../ProductSpan.lean) proves that the system
+has a solution precisely when some twelve-dimensional defect space $W$
+is complete. Here completeness means that the listed products with
+defect in $W$ span the entire product of the output space with $W$.
+
+[CutSearch425.reachable_iff](../CutSearch.lean) gives a second equivalent
+test. Start with the span of all available defects and require all
+twenty outputs. At each step use a nonzero equation on the current
+space, test the least weight bound, check its lifts against the earlier
+minima and require the surviving products to lose exactly one rank.
+A solution exists precisely when a path reaches dimension twelve.
+The forward proof uses the hidden solution to select a path. The
+tests defining a path use only the current list and recorded history.
+
+* [CutWeight.lean](../CutWeight.lean) double counts the weights on the
+  current list. Equations on the ambient space give each restriction
+  to the current space the same multiplicity.
+* [CutRank.lean](../CutRank.lean) proves the one-rank drop. A second
+  equation on the survivors would induce a strictly lighter cut.
+* [CutHistory.lean](../CutHistory.lean) permits any fixed numerical
+  tie breaker and proves the comparisons for all preceding cuts.
+* [CutReuse.lean](../CutReuse.lean) proves the factor-two bound and
+  that the preferred lift satisfies the same allowance for caching
+  candidate equations.
+
+[CanonicalCuts425.reachable_iff](../CanonicalCuts.lean) further permits
+discarding a cut when a symmetry preserving the current space lowers
+its mask. At each node, minimize (weight, mask) over all cuts retaining
+**some** solution. For every solution in the selected child this cut is
+still minimal. We can therefore change which solution we follow at the
+next step without invalidating any earlier comparison.
+
+[CutSymmetry.lean](../CutSymmetry.lean) requires invertible binary
+linear maps on the full product space and on the defect space. They
+must commute with projection to the defects, and the full map must
+permute the listed products. Under these conditions, transporting a
+solution preserves completeness and the weight of a cut at a fixed node.
+
+Checking the concrete permutations in [action.hpp](action.hpp) against
+these hypotheses, establishing that the implementation visits every
+required branch and excluding the separate fifth-column case below
+all remain external.
+
 ## Generating the finite lists
 
 Run [replay.sh](replay.sh) from this directory or the parent. It rebuilds
@@ -245,6 +299,13 @@ all tables, aborts if any candidate survives, and checks [expected.txt](expected
 C++17 with unsigned 128-bit integers and Python 3 suffice. Keep assertions
 enabled. Setting CXXFLAGS to -DREVERSED reverses product order in both
 final searches and disables the comparison of counters.
+
+Every replay also checks the exceptional input list against an independent
+expansion from the 40 projected products and the pure fifth column.
+After `lake build Binary425Exact`, use `./replay.sh --with-lean` to compare
+every product with [Lean's list](../../Print425Products.lean). The comparison
+sorts the shape key, ordered multiplier pair and both input masks without
+removing duplicates.
 
 [generate.py](generate.py) stores a cubic in four bits in order of increasing
 degree. A row of the last two columns takes one byte. Reduce the bottom
@@ -375,6 +436,6 @@ for each. The figures below count repetitions.
 | 2 | 7 | 7 | 27,195 | 0 | 0 |
 
 This finishes the finite part of the exclusion. It is a computational
-proof with replayable source. The Lean reduction stops at the finite
-shape conditions. Further symmetry reductions, pruning and the exhaustive
-computations are external to Lean.
+proof with replayable source. Lean verifies the reduction to 25
+systems, the product lists and the recursive criterion with symmetry
+pruning. The exhaustive searches still run outside Lean.

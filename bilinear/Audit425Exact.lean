@@ -850,3 +850,171 @@ import Binary425Exact
 /-- info: 'SeparatorReduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SeparatorReduction425.exact_ranks
+
+/-- info: 'Products425.mem_indices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Products425.mem_indices
+
+/-- info: 'Products425.mem_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Products425.mem_products
+
+/-- info: 'Products425.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Products425.distinct
+
+/-- info: 'ProductTest425.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductTest425.allowed_iff
+
+/-- info: 'ProductTest425.exact_list' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductTest425.exact_list
+
+/-- info: 'ProductSpan425.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.mem_available
+
+/-- info: 'ProductSpan425.full_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.full_span
+
+/-- info: 'ProductSpan425.dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.dim
+
+/-- info: 'ProductSpan425.solves_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.solves_iff
+
+/-- info: 'ProductSpan425.exclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.exclusion_iff
+
+/-- info: 'ProductSpan425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.rank_eq_33_iff
+
+/-- info: 'ProductSpan425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ProductSpan425.exact_ranks
+
+/-- info: 'ProductCounts425.counts' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms ProductCounts425.counts
+
+/-- info: 'ProductCounts425.total' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms ProductCounts425.total
+
+/-- info: 'CutWeight425.half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutWeight425.half
+
+/-- info: 'CutWeight425.average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutWeight425.average
+
+/-- info: 'CutWeight425.light' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutWeight425.light
+
+/-- info: 'CutRank425.drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutRank425.drop
+
+/-- info: 'CutRank425.no_further' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutRank425.no_further
+
+/-- info: 'CutRank425.child_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutRank425.child_complete
+
+/-- info: 'CutRank425.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutRank425.full_rank
+
+/-- info: 'CutRank425.survivors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutRank425.survivors
+
+/-- info: 'CutHistory425.compare_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutHistory425.compare_all
+
+/-- info: 'CutHistory425.initial_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutHistory425.initial_complete
+
+/-- info: 'CutSearch425.Reached.complete_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSearch425.Reached.complete_at
+
+/-- info: 'CutSearch425.descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSearch425.descend
+
+/-- info: 'CutSearch425.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSearch425.reachable_iff
+
+/-- info: 'CutSearch425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSearch425.rank_eq_33_iff
+
+/-- info: 'CutSearch425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSearch425.exact_ranks
+
+/-- info: 'CutReuse425.two_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutReuse425.two_lifts
+
+/-- info: 'CutReuse425.partition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutReuse425.partition
+
+/-- info: 'CutReuse425.doubling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutReuse425.doubling
+
+/-- info: 'CutReuse425.count_survivors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutReuse425.count_survivors
+
+/-- info: 'CutReuse425.loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutReuse425.loss
+
+/-- info: 'CutReuse425.lighter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutReuse425.lighter
+
+/-- info: 'CutSymmetry425.Symmetry.transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSymmetry425.Symmetry.transport
+
+/-- info: 'CutSymmetry425.Symmetry.preserves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSymmetry425.Symmetry.preserves
+
+/-- info: 'CutSymmetry425.Symmetry.same_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CutSymmetry425.Symmetry.same_weight
+
+/-- info: 'CanonicalCuts425.choose_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CanonicalCuts425.choose_min
+
+/-- info: 'CanonicalCuts425.minimum.keep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CanonicalCuts425.minimum.keep
+
+/-- info: 'CanonicalCuts425.descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CanonicalCuts425.descend
+
+/-- info: 'CanonicalCuts425.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CanonicalCuts425.reachable_iff

@@ -204,13 +204,20 @@ struct Search : Aut {
         print();
     }
 };
-int main() {
+int main(int argc, char **argv) {
+    const bool emit = argc == 2 && string(argv[1]) == "--emit-products";
+    if (argc != 1 && !emit) return 2;
     gl(0);
     startup();
     while (true) {
         Search S;
         if (!S.init())
             break;
+        if (emit) {
+            const U k = g[0] | (g[1] << 8) | (g[2] << 16) | (g[3] << 24);
+            for (U i = 0; i < S.count; ++i)
+                cout << k << " " << S.c << " " << S.d << " " << S.a[i] << " " << S.b[i] << "\n";
+        }
         S.run();
     }
 }

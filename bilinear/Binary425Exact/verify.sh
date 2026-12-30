@@ -20,7 +20,7 @@ if [ "${1-}" = --quick ]; then
   echo "Lean and both witnesses passed. Lower-bound searches skipped."
   exit 0
 fi
-./scaled/replay.sh
+./scaled/replay.sh --with-lean
 ./proof/replay.sh
 ./direct/replay.sh
 echo "All required replays passed. The paper arguments still require mathematical review."

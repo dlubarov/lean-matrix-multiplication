@@ -33,6 +33,16 @@ roots=(
   Separators425.distinct
   SeparatorReduction425.rank_eq_33_iff
   SeparatorReduction425.exact_ranks
+  ProductCounts425.counts
+  ProductCounts425.total
+  ProductTest425.exact_list
+  ProductSpan425.rank_eq_33_iff
+  ProductSpan425.exact_ranks
+  CutSearch425.rank_eq_33_iff
+  CutSearch425.exact_ranks
+  CutReuse425.doubling
+  CutReuse425.lighter
+  CanonicalCuts425.reachable_iff
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

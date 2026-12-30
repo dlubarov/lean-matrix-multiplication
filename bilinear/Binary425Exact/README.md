@@ -99,10 +99,12 @@ with a finite search over eight binary cubics. [Coverage425](Coverage.lean)
 then proves it suffices to use a [list of 105 shapes](Catalog.lean).
 [OrbitReduction425](OrbitReduction.lean) reduces the 97,650 choices of
 shape and multiplier to 861 systems. The [separating equations](Separators.lean)
-rule out 836 of them. With the three projection exclusions,
-[SeparatorReduction425.rank_eq_33_iff](SeparatorReduction.lean) makes binary
-rank 33 equivalent to `SeparatorReduction425.Excluded`.
-The theorem `SeparatorReduction425.exact_ranks` gives both ranks equal
+rule out 836 of them. For the remaining 25 systems Lean enumerates
+2,812 products and proves the [defect-space criterion](ProductSpan.lean).
+
+With the three projection exclusions, `ProductSpan425.rank_eq_33_iff`
+makes binary rank 33 equivalent to `ProductSpan425.Excluded`.
+The theorem `ProductSpan425.exact_ranks` gives both ranks equal
 to 33 under **four finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
@@ -110,13 +112,15 @@ to 33 under **four finite hypotheses**.
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `SeparatorReduction425.Excluded` | A successful list of 32 lifts for one of the 25 remaining cubic systems |
+| `ProductSpan425.Excluded` | A 12-dimensional defect space whose permitted products span all 20 outputs and all 12 defects, for any of the 25 systems |
 
 The first three hypotheses concern the [projection test](#an-exact-test-for-32).
 For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction),
-the symmetry reductions and the first product test. The last 25 systems
-and the three projection exclusions still rely on external computations
-and their mathematical coverage arguments.
+the [product lists](Products.lean) and the [recursive cut criterion](CutSearch.lean)
+with [symmetry pruning](CanonicalCuts.lean). The exclusions still rely
+on external computations. These include checking the concrete symmetries,
+exhausting the search branches and handling the
+[925-product case](scaled/README.md#the-exceptional-925-products).
 
 ## Verification by step
 
@@ -153,7 +157,11 @@ and their mathematical coverage arguments.
 | Coverage by 861 cubic systems | [MoveBits.lean](MoveBits.lean), [PairBits.lean](PairBits.lean), [OrbitData.lean](OrbitData.lean), [OrbitReduction.lean](OrbitReduction.lean) | Lean kernel |
 | Bit-parallel evaluation of the cubic equations | [Truth.lean](Truth.lean), [TruthBits.lean](TruthBits.lean), [TruthPoly.lean](TruthPoly.lean), [TruthRows.lean](TruthRows.lean) | Lean kernel |
 | 836 separating equations, leaving 25 systems | [Functional.lean](Functional.lean), [Separators.lean](Separators.lean), [SeparatorReduction.lean](SeparatorReduction.lean) | Lean kernel |
-| `SeparatorReduction425.Excluded` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
+| Exact product lists, sizes and the 12-dimensional criterion | [Products.lean](Products.lean), [ProductTest.lean](ProductTest.lean), [ProductCounts.lean](ProductCounts.lean), [ProductSpan.lean](ProductSpan.lean) | Lean kernel |
+| Least weight bound, rank drop and comparisons with earlier equations | [CutWeight.lean](CutWeight.lean), [CutRank.lean](CutRank.lean), [CutHistory.lean](CutHistory.lean) | Lean kernel |
+| Recursive search criterion and reuse of equations | [CutSearch.lean](CutSearch.lean), [CutReuse.lean](CutReuse.lean) | Lean kernel |
+| Pruning by symmetries fixing the current space | [CutSymmetry.lean](CutSymmetry.lean), [CanonicalCuts.lean](CanonicalCuts.lean) | Lean kernel |
+| `ProductSpan425.Excluded` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -163,7 +171,7 @@ and their mathematical coverage arguments.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [SeparatorReduction425.exact_ranks](SeparatorReduction.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [ProductSpan425.exact_ranks](ProductSpan.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 
@@ -180,10 +188,13 @@ bilinear/Binary425Exact/verify.sh
 The [quick check](verify.sh) builds Lean, runs the [axiom audit](../Audit425Exact.lean)
 and checks both formulas against the Lean data. CI reports this step
 separately before the longer Nanoda replay.
-The full command repeats it and runs all three required searches.
+The full command repeats it, runs all three required searches and compares
+the 2,812 product pairs in the scaled search with Lean. To do just the
+last comparison after a build, run `bilinear/Binary425Exact/scaled/replay.sh --with-lean`.
 To run the searches on GitHub, open the [Lean workflow](https://github.com/dlubarov/lean-matrix-multiplication/actions/workflows/lean.yml),
 select **Run workflow** and enable **Replay the three external searches for the rank 33 draft**.
-The search job is separate from Lean and Nanoda.
+The search job is separate from Lean and Nanoda and runs the stand-alone
+C++ and Python replays. The comparison with Lean runs in the local full command.
 
 The searches use Python 3 and a C++17 compiler with unsigned 128-bit
 integer support, such as Clang or GCC on a 64-bit platform.

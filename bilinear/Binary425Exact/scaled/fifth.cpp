@@ -2,6 +2,7 @@
 #include <array>
 #include <cassert>
 #include <iostream>
+#include <string>
 #include <map>
 #include <vector>
 using namespace std;
@@ -348,8 +349,25 @@ void process(L inc, int d) {
                 omit(wt(inc) - n, inc, 0, inc, stab);
         }
 }
-int main() {
+// Expand the projected products and the pure fifth-column products
+// to the same pair of masks as the general search.
+void emitProducts() {
+    for (auto p : pts)
+        for (U extra = 0; extra < 4; ++extra) {
+            U u = (p.b & 15) | ((extra & 1) << 4);
+            U v = (p.b >> 4) | ((extra >> 1) << 4);
+            cout << p.a << " " << (u | (v << 5)) << "\n";
+        }
+    for (U a = 1; a < 256; ++a)
+        for (U b : {16u, 512u, 528u})
+            cout << a << " " << b << "\n";
+}
+
+int main(int argc, char **argv) {
+    const bool emit = argc == 2 && string(argv[1]) == "--emit-products";
+    if (argc != 1 && !emit) return 2;
     init();
+    if (emit) emitProducts();
     // All possible projected spaces of dimension >=10 respecting Delta.
     Basis<L, 64> A;
     L f[12]{};
