@@ -2022,3 +2022,399 @@ import Binary425Exact
 /-- info: 'Restricted425.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Restricted425.remaining_iff
+
+/-- info: 'SupportDecode425.step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportDecode425.step
+
+/-- info: 'Support425.Case4.Extended.moves_forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Extended.moves_forced
+
+/-- info: 'Ordinary425.first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.first
+
+/-- info: 'Ordinary425.fourth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.fourth
+
+/-- info: 'Ordinary425.excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.excluded
+
+/-- info: 'Ordinary425.restricted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.restricted
+
+/-- info: 'Ordinary425.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.ordinary
+
+/-- info: 'Ordinary425.systems' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.systems
+
+/-- info: 'Ordinary425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Ordinary425.exact_ranks
+
+/-- info: 'SupportShear425.inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportShear425.inv
+
+/-- info: 'SupportShear425.sends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportShear425.sends
+
+/-- info: 'Support425.Case4.Extended.left_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Extended.left_inputs
+
+/-- info: 'Support425.Case4.Extended.right_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Extended.right_inputs
+
+/-- info: 'Support425.Case4.Extended.move_extra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Extended.move_extra
+
+/-- info: 'Support425.Case1.Node01.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node01.forced
+
+/-- info: 'Support425.Case1.Node02.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node02.forced
+
+/-- info: 'Support425.Case1.Node03.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node03.forced
+
+/-- info: 'Support425.Case1.Node04.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node04.forced
+
+/-- info: 'Support425.Case1.Node05.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node05.forced
+
+/-- info: 'Support425.Case1.Node06.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node06.forced
+
+/-- info: 'Support425.Case1.Node07.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node07.forced
+
+/-- info: 'Support425.Case1.Node08.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node08.forced
+
+/-- info: 'Support425.Case1.Node09.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node09.forced
+
+/-- info: 'Support425.Case1.Node10.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node10.forced
+
+/-- info: 'Support425.Case1.Node11.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node11.forced
+
+/-- info: 'Support425.Case1.Node12.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node12.forced
+
+/-- info: 'Support425.Case1.Node13.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node13.forced
+
+/-- info: 'Support425.Case1.Node14.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node14.forced
+
+/-- info: 'Support425.Case1.Node15.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node15.forced
+
+/-- info: 'Support425.Case1.Node16.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node16.forced
+
+/-- info: 'Support425.Case1.Node17.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node17.forced
+
+/-- info: 'Support425.Case1.Node18.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node18.forced
+
+/-- info: 'Support425.Case1.Node19.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node19.forced
+
+/-- info: 'Support425.Case1.Node20.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node20.forced
+
+/-- info: 'Support425.Case1.Node21.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node21.forced
+
+/-- info: 'Support425.Case1.Node22.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node22.forced
+
+/-- info: 'Support425.Case1.Node23.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node23.forced
+
+/-- info: 'Support425.Case1.Node24.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node24.forced
+
+/-- info: 'Support425.Case1.Node25.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node25.forced
+
+/-- info: 'Support425.Case1.Node26.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node26.forced
+
+/-- info: 'Support425.Case1.Node27.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node27.forced
+
+/-- info: 'Support425.Case1.Node28.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node28.forced
+
+/-- info: 'Support425.Case1.Node29.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node29.forced
+
+/-- info: 'Support425.Case1.Node30.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node30.forced
+
+/-- info: 'Support425.Case1.Node31.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node31.forced
+
+/-- info: 'Support425.Case1.Node32.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node32.forced
+
+/-- info: 'Support425.Case1.Node33.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node33.forced
+
+/-- info: 'Support425.Case1.Node34.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node34.forced
+
+/-- info: 'Support425.Case1.Node35.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node35.forced
+
+/-- info: 'Support425.Case1.Node36.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node36.forced
+
+/-- info: 'Support425.Case1.Node37.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node37.forced
+
+/-- info: 'Support425.Case1.Node38.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node38.forced
+
+/-- info: 'Support425.Case1.Node39.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node39.forced
+
+/-- info: 'Support425.Case1.Node40.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node40.forced
+
+/-- info: 'Support425.Case1.Node41.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node41.forced
+
+/-- info: 'Support425.Case1.Node42.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node42.forced
+
+/-- info: 'Support425.Case1.Node43.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node43.forced
+
+/-- info: 'Support425.Case1.Node44.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node44.forced
+
+/-- info: 'Support425.Case1.Node45.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node45.forced
+
+/-- info: 'Support425.Case1.Node46.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node46.forced
+
+/-- info: 'Support425.Case1.Node47.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node47.forced
+
+/-- info: 'Support425.Case1.Node48.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node48.forced
+
+/-- info: 'Support425.Case1.Node49.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node49.forced
+
+/-- info: 'Support425.Case1.Node50.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node50.forced
+
+/-- info: 'Support425.Case1.Node51.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node51.forced
+
+/-- info: 'Support425.Case1.Node52.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node52.forced
+
+/-- info: 'Support425.Case1.Node53.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node53.forced
+
+/-- info: 'Support425.Case1.Node54.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node54.forced
+
+/-- info: 'Support425.Case1.Node55.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node55.forced
+
+/-- info: 'Support425.Case1.Node56.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node56.forced
+
+/-- info: 'Support425.Case1.Node57.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node57.forced
+
+/-- info: 'Support425.Case1.Node58.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node58.forced
+
+/-- info: 'Support425.Case1.Node59.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node59.forced
+
+/-- info: 'Support425.Case1.Node60.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case1.Node60.forced
+
+/-- info: 'Support425.Case4.Node01.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node01.forced
+
+/-- info: 'Support425.Case4.Node02.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node02.forced
+
+/-- info: 'Support425.Case4.Node03.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node03.forced
+
+/-- info: 'Support425.Case4.Node04.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node04.forced
+
+/-- info: 'Support425.Case4.Node05.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node05.forced
+
+/-- info: 'Support425.Case4.Node06.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node06.forced
+
+/-- info: 'Support425.Case4.Node07.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node07.forced
+
+/-- info: 'Support425.Case4.Node08.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node08.forced
+
+/-- info: 'Support425.Case4.Node09.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node09.forced
+
+/-- info: 'Support425.Case4.Node10.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node10.forced
+
+/-- info: 'Support425.Case4.Node11.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node11.forced
+
+/-- info: 'Support425.Case4.Node12.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node12.forced
+
+/-- info: 'Support425.Case4.Node13.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node13.forced
+
+/-- info: 'Support425.Case4.Node14.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node14.forced
+
+/-- info: 'Support425.Case4.Node15.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node15.forced
+
+/-- info: 'Support425.Case4.Node16.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node16.forced
+
+/-- info: 'Support425.Case4.Node17.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node17.forced
+
+/-- info: 'Support425.Case4.Node18.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node18.forced
+
+/-- info: 'Support425.Case4.Node19.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node19.forced
+
+/-- info: 'Support425.Case4.Node20.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node20.forced
+
+/-- info: 'Support425.Case4.Node21.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node21.forced
+
+/-- info: 'Support425.Case4.Node22.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node22.forced
+
+/-- info: 'Support425.Case4.Node23.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node23.forced
+
+/-- info: 'Support425.Case4.Node24.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node24.forced
+
+/-- info: 'Support425.Case4.Node25.forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case4.Node25.forced

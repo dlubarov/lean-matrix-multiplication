@@ -56,16 +56,14 @@ the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lea
 and the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean).
 With the three projection exclusions, Lean now rules out the entire
 [925-product system](bilinear/Binary425Exact/scaled/README.md#the-exceptional-925-products),
-including the last-column extensions. Lean excludes **22 of the 24 other
-systems** unconditionally, 20 by [independent restrictions](bilinear/Binary425Exact/scaled/README.md#thirteen-independent-restrictions)
-and two by [applying the test twice](bilinear/Binary425Exact/scaled/README.md#forced-supports).
-For the last two systems Lean reduces the search to [90 and 92 available products](bilinear/Binary425Exact/scaled/README.md#one-support-per-system).
-The [theorem giving both exact ranks](bilinear/Binary425Exact/TwentySupport.lean)
-still depends on [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves)
-covering the three projection exclusions and those two reduced searches.
-A [focused replay](bilinear/Binary425Exact/scaled/README.md#replaying-the-two-short-lists)
-reads the 90- and 92-product lists from Lean and checks both without
-symmetry pruning.
+including the last-column extensions. Lean excludes **all 24 ordinary
+systems unconditionally**. The last two use [recursive support certificates](bilinear/Binary425Exact/scaled/README.md#closing-the-two-supports)
+on lists of 90 and 92 products. An [independent replay](bilinear/Binary425Exact/scaled/README.md#replaying-the-two-short-lists)
+checks both lists without symmetry pruning.
+
+[Ordinary425.exact_ranks](bilinear/Binary425Exact/Ordinary.lean) proves
+both ranks equal to 33 assuming only the [three projection exclusions](bilinear/Binary425Exact/#what-lean-proves).
+These exclusions still rely on mathematical arguments and external computations.
 
 ## Why 42 products cannot suffice
 
@@ -109,8 +107,8 @@ to limit concurrency. Each directory describes its checks in detail.
 
 | Proof | Additional checks | Dependencies beyond the Lean kernel |
 | --- | --- | --- |
-| [Bilinear Lean proofs](bilinear/) | `bash bilinear/check.sh` audits the theorems, checks both witnesses and replays eleven statements in Nanoda. | Only `propext`, `Classical.choice` and `Quot.sound`. |
-| [Rank 33 draft](bilinear/Binary425Exact/) | `bilinear/Binary425Exact/verify.sh` includes the three required search replays. | Four finite exclusions rely on external computations and coverage arguments. |
+| [Bilinear Lean proofs](bilinear/) | `bash bilinear/check.sh` audits the theorems, checks both witnesses and replays the main statements in Nanoda. | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Rank 33 draft](bilinear/Binary425Exact/) | `bilinear/Binary425Exact/verify.sh` runs the projection searches and cross-checks the cubic systems. | Three projection exclusions rely on external computations and coverage arguments. |
 | [Commutative](commutative/) | `lake env lean commutative/Audit.lean` | The same three standard axioms. |
 | [Unrestricted](unrestricted/) | `lake env lean unrestricted/Audit.lean` | Also trusts the Lean native compiler for 14 finite checks with `native_decide`. |
 

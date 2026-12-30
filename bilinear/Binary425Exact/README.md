@@ -102,27 +102,23 @@ shape and multiplier to 861 systems. The [separating equations](Separators.lean)
 rule out 836 of them. For the remaining 25 systems Lean enumerates
 2,812 products and proves the [defect-space criterion](ProductSpan.lean).
 
-With the three projection exclusions, [TwentySupport425.rank_eq_33_iff](TwentySupport.lean)
-makes binary rank 33 equivalent to two support tests. In each, one needs
-to exclude only complete twelve-spaces missing a specified twenty products.
-The theorem `TwentySupport425.exact_ranks` gives both ranks equal to 33
-under **four finite hypotheses**.
+[Ordinary425.exact_ranks](Ordinary.lean) proves both ranks equal to 33
+under **three projection hypotheses**. All three concern the
+[projection test](#an-exact-test-for-32).
 
 | Hypothesis | What remains to exclude |
 | --- | --- |
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `TwentySupport425.Remaining` | A complete twelve-space missing the designated twenty products in either remaining system |
 
-The first three hypotheses concern the [projection test](#an-exact-test-for-32).
-For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction),
-the [product lists](Products.lean) and the [recursive cut criterion](CutSearch.lean)
-with [symmetry pruning](CanonicalCuts.lean). For the
+Lean verifies the [product lists](Products.lean) and the
+[recursive cut criterion](CutSearch.lean) with [symmetry pruning](CanonicalCuts.lean).
+For the
 [925-product case](scaled/README.md#the-exceptional-925-products), Lean
 also bounds the vertical kernel, proves the two projected rank tests and
 checks the reduction to four representatives with 40, 34, 30 and 29 points.
-Under the first three hypotheses, [at least 11 triples](scaled/README.md#at-least-eleven-triples)
+Under the three projection hypotheses, [at least 11 triples](scaled/README.md#at-least-eleven-triples)
 are necessary. This rules out the last two representatives.
 The [zero-kernel proof](scaled/README.md#excluding-the-40-point-case)
 eliminates the 40-point case. In the [34-point case](scaled/README.md#excluding-the-34-point-case),
@@ -133,15 +129,15 @@ search from the hypotheses.
 
 For 20 of the 24 ordinary systems, [thirteen independent restrictions](scaled/README.md#thirteen-independent-restrictions)
 rule out a twelve-dimensional complete space directly. A [second application](scaled/README.md#forced-supports)
-of the test excludes the 77- and 76-product systems. All 22 exclusions are
-unconditional. For systems `(100663296,1,16)` and `(1107296256,1,25)`
-Lean checks [four changes of basis in each](scaled/README.md#one-support-per-system)
-and reduces the possible counterexamples to spaces missing a fixed
-twenty products. [Restricted425.remaining_iff](Restricted.lean) makes
-the fourth hypothesis equivalent to excluding complete twelve-spaces
-on two concrete lists of lengths 90 and 92. The [focused replay](scaled/README.md#replaying-the-two-short-lists)
-checks these lists without symmetry pruning. The original replay still
-checks the entire systems.
+of the test excludes the 77- and 76-product systems. For systems
+`(100663296,1,16)` and `(1107296256,1,25)` the [twenty-product reductions](TwentySupport.lean)
+give shorter lists of 90 and 92 products. [Two recursive proofs](scaled/README.md#closing-the-two-supports)
+show that neither list can span the required space.
+[Ordinary425.restricted](Ordinary.lean) states these two exclusions, and
+`Ordinary425.ordinary` proves the cut criterion for all 24 ordinary
+systems with any tie breaker. Neither result has projection hypotheses.
+The [focused replay](scaled/README.md#replaying-the-two-short-lists)
+checks the shorter lists independently.
 
 ## Verification by step
 
@@ -198,7 +194,8 @@ checks the entire systems.
 | Forced supports and elimination of two more systems | [SupportTree.lean](SupportTree.lean), [SupportCase2.lean](SupportCase2.lean), [SupportCase3.lean](SupportCase3.lean), [ForcedSupport.lean](ForcedSupport.lean) | Lean kernel |
 | Transport of forced supports and reduction to one support per system | [SupportAction.lean](SupportAction.lean), [SupportDimension.lean](SupportDimension.lean), [System 1](SupportCase1.lean), [System 4](SupportCase4.lean), [TwentySupport.lean](TwentySupport.lean) | Lean kernel |
 | Exact reduction to two shorter product lists | [Restricted.lean](Restricted.lean) | Lean kernel |
-| `TwentySupport425.Remaining` | [Focused replay](scaled/README.md#replaying-the-two-short-lists) or [full defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
+| Compact support certificates and an extra change of basis | [SupportDecode.lean](SupportDecode.lean), [SupportShear.lean](SupportShear.lean), [SupportMoves.lean](SupportMoves.lean) | Lean kernel |
+| The two reduced lists and all 24 ordinary exclusions | [90 products](SupportOne/Layer14.lean), [92 products](SupportFour/Layer14.lean), [Ordinary.lean](Ordinary.lean) | Lean kernel |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -208,7 +205,7 @@ checks the entire systems.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [TwentySupport425.exact_ranks](TwentySupport.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the three projection hypotheses | [Ordinary425.exact_ranks](Ordinary.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 
@@ -225,10 +222,10 @@ bilinear/Binary425Exact/verify.sh
 The [quick check](verify.sh) builds Lean, runs the [axiom audit](../Audit425Exact.lean)
 and checks both formulas against the Lean data. CI reports this step
 separately before the longer Nanoda replay.
-The full command repeats it, runs all three required searches and compares
+The full command repeats it, runs the three search replays and compares
 the 2,812 product pairs in the scaled search with Lean. To do just the
 last comparison after a build, run `bilinear/Binary425Exact/scaled/replay.sh --with-lean`.
-To replay just the two remaining support tests, run
+To cross-check just the two shorter lists, run
 `bilinear/Binary425Exact/scaled/restricted.sh`.
 To run the searches on GitHub, open the [Lean workflow](https://github.com/dlubarov/lean-matrix-multiplication/actions/workflows/lean.yml),
 select **Run workflow** and enable **Replay the three external searches for the rank 33 draft**.
@@ -237,8 +234,8 @@ C++ and Python replays. The comparison with Lean runs in the local full command.
 
 The searches use Python 3 and a C++17 compiler with unsigned 128-bit
 integer support, such as Clang or GCC on a 64-bit platform.
-The results still depend on the mathematical arguments and the correctness
-of the search implementations.
+The three projection exclusions still depend on the mathematical arguments
+and the correctness of the projection searches.
 
 To run individual steps, first change into `bilinear/Binary425Exact`.
 

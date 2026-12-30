@@ -421,7 +421,7 @@ and [system 4](../SupportCase4Families.lean). In each system the rank test
 succeeds once the first representative is assumed forced. All the other
 representatives have their own unconditional deletion certificates.
 
-The only outstanding support in each system is `first` in the corresponding
+The support used in each reduction is `first` in the corresponding
 group file. Bit $j$ refers to the product at zero-based index $j$ in
 [the first list](../SupportCase1Data.lean) or [the fourth list](../SupportCase4Data.lean).
 [TwentySupport425.counts](../TwentySupport.lean) checks the sizes after
@@ -430,10 +430,41 @@ that a complete space always has dimension at least twelve, so the
 “at most twelve” bound in `Forced` loses nothing. The two support tests
 together are equivalent to excluding both original systems.
 
+## Closing the two supports
+
+[Ordinary425.excluded](../Ordinary.lean) proves the two missing supports
+are forced. The [first proof](../SupportOne/Layer14.lean) and
+[fourth proof](../SupportFour/Layer14.lean) use the same recursive rule.
+At a node, assume that all products in its mask are absent. Delete them
+from each known forced support. Prove that every nonempty sum of the
+thirteen chosen defect forms contains one of the resulting supports.
+The thirteen restrictions would then be independent on a space of
+dimension at most twelve.
+
+| System | Products after the first deletion | Nodes | Output obstructions | Uses of smaller subproblems before transport |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 90 | 60 | 5,937 | 222 |
+| 4 | 92 | 25 | 8,818 | 124 |
+
+The leaves use only full forms with a nonzero output entry. Other nodes
+can also use supports proved earlier, transported by checked changes of
+basis. [SupportMoves.lean](../SupportMoves.lean) supplies an additional
+change for system 4. On the left it adds coordinate 2 to coordinate 3.
+On the right it adds coordinate 2 to both coordinates 3 and 4, counting
+from zero. This permits sharing proofs across more supports.
+
+[SupportDecode.lean](../SupportDecode.lean) reads a list of indices
+from an integer, low byte first, with each index increased by one.
+For each output obstruction it reconstructs the full linear form
+and checks its output entry and the support after the deletion.
+[SupportBits.lean](../SupportBits.lean) checks all 8,191 nonempty
+sums per node in parallel. The data and proofs are in the Lean files.
+Checking the result requires no generator or external search.
+
 ## Replaying the two short lists
 
-[Restricted425.remaining_iff](../Restricted.lean) expresses the two
-remaining support conditions entirely in terms of the reduced lists.
+[Restricted425.remaining_iff](../Restricted.lean) expresses both
+support conditions entirely in terms of the reduced lists.
 If a complete space misses the indicated support, deleting those
 products leaves its active span unchanged. Conversely, a complete
 space on the shorter list stays complete on the full list, since the
@@ -454,10 +485,9 @@ sizes, the twenty output pivots and the two initial defect dimensions
 with empty stabilizers, so it never prunes a branch by symmetry.
 The last line on success is `Both reduced lists excluded.`
 
-The equivalence and the list sizes are Lean theorems. This replay is
-an external computation and addresses only the fourth hypothesis.
-The original [full replay](replay.sh) remains available as a cross-check
-using independently generated product lists.
+[Ordinary425.restricted](../Ordinary.lean) proves both exclusions in Lean.
+The focused replay cross-checks them without using the support certificates.
+The [full replay](replay.sh) also generates the product lists independently.
 
 ## Generating the finite lists
 
@@ -805,7 +835,7 @@ systems, the product lists, the recursive criterion with symmetry
 pruning and the reduction to four projected cases. Under the three
 projection exclusions, Lean eliminates all four. It also excludes
 20 ordinary systems by [independent restrictions](#thirteen-independent-restrictions)
-and two more by [forced supports](#forced-supports). Each remaining
-system reduces to [one twenty-product support](#one-support-per-system).
-The two reduced searches remain external. The other replays are retained
-as independent checks.
+and two more by [forced supports](#forced-supports). It closes the final
+two by [recursive support proofs](#closing-the-two-supports).
+All 24 ordinary exclusions are unconditional. The external replays
+remain available as independent checks.

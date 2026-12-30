@@ -90,6 +90,15 @@ roots=(
   TwentySupport425.exact_ranks
   Restricted425.sizes
   Restricted425.remaining_iff
+  SupportDecode425.step
+  Support425.Case4.Extended.moves_forced
+  Ordinary425.first
+  Ordinary425.fourth
+  Ordinary425.excluded
+  Ordinary425.restricted
+  Ordinary425.ordinary
+  Ordinary425.systems
+  Ordinary425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean
