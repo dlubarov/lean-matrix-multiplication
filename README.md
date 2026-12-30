@@ -53,15 +53,12 @@ prove $32 \le R_{\mathbb F_2} \le R_{\mathbb Z} \le 33$ and identify
 the remaining 12-dimensional space to exclude. Lean proves the
 [dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof),
 the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lean-reduction),
-the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean)
-and the [reduction of the exceptional system to four cases](bilinear/Binary425Exact/FortyOrbit.lean).
-With the three projection exclusions, [a dimension count](bilinear/Binary425Exact/FortyTriples.lean)
-eliminates two cases, and the [zero-kernel argument](bilinear/Binary425Exact/FortyZero.lean)
-eliminates the 40-point case. This leaves the 34-point case.
-Lean proves [both exact ranks](bilinear/Binary425Exact/FortyZero.lean)
-under [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves).
-The three projection exclusions and the final defect-space searches
-still need Lean certificates.
+and the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean).
+With the three projection exclusions, Lean now rules out the entire
+[925-product system](bilinear/Binary425Exact/scaled/README.md#the-exceptional-925-products),
+including the last-column extensions. The [theorem giving both exact ranks](bilinear/Binary425Exact/Exceptional.lean)
+still depends on [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves)
+covering the three projection exclusions and the 24 other systems.
 
 ## Why 42 products cannot suffice
 

@@ -102,10 +102,10 @@ shape and multiplier to 861 systems. The [separating equations](Separators.lean)
 rule out 836 of them. For the remaining 25 systems Lean enumerates
 2,812 products and proves the [defect-space criterion](ProductSpan.lean).
 
-With the three projection exclusions, [FortyZero425.rank_eq_33_iff](FortyZero.lean)
-makes binary rank 33 equivalent to `FortyZero425.Remaining` for any
+With the three projection exclusions, [Exceptional425.rank_eq_33_iff](Exceptional.lean)
+makes binary rank 33 equivalent to `FinalSearch425.Ordinary` for any
 fixed numerical tie breaker in each case.
-The theorem `FortyZero425.exact_ranks` gives both ranks equal
+The theorem `Exceptional425.exact_ranks` gives both ranks equal
 to 33 under **four finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
@@ -113,7 +113,7 @@ to 33 under **four finite hypotheses**.
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `FortyZero425.Remaining` | A surviving path in any of the 24 ordinary cases or an extension using at least 11 triples in the 34-point case |
+| `FinalSearch425.Ordinary` | A surviving path in any of the 24 ordinary cases |
 
 The first three hypotheses concern the [projection test](#an-exact-test-for-32).
 For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction),
@@ -125,10 +125,12 @@ checks the reduction to four representatives with 40, 34, 30 and 29 points.
 Under the first three hypotheses, [at least 11 triples](scaled/README.md#at-least-eleven-triples)
 are necessary. This rules out the last two representatives.
 The [zero-kernel proof](scaled/README.md#excluding-the-40-point-case)
-then eliminates the entire 40-point case. Only the 34-point case
-with at least 11 of its 12 triples needs an extension test.
-The concrete symmetries of the 24 ordinary systems, the branch coverage
-and the last-column extension tests still rely on external computations.
+eliminates the 40-point case. In the [34-point case](scaled/README.md#excluding-the-34-point-case),
+Lean checks the remaining patterns of omissions and proves that the last
+possible set of products violates output spanning.
+[Exceptional425.fifth](Exceptional.lean) therefore removes the fifth-column
+search from the hypotheses. The concrete symmetries and branch coverage
+of the 24 ordinary searches still rely on external computations.
 
 ## Verification by step
 
@@ -178,7 +180,10 @@ and the last-column extension tests still rely on external computations.
 | Vertex and edge coordinates, unique lifts for zero vertical kernel | [FortyGrid.lean](FortyGrid.lean), [FortySection.lean](FortySection.lean) | Lean kernel |
 | Counting exceptional vertices and bounding block ranks | [FortySolo.lean](FortySolo.lean), [FortyRegular.lean](FortyRegular.lean), [FortyCount.lean](FortyCount.lean), [FortyCharge.lean](FortyCharge.lean) | Lean kernel |
 | Transverse equations and exclusion of the 40-point case | [FortyParity.lean](FortyParity.lean), [FortyMissing.lean](FortyMissing.lean), [FortyZero.lean](FortyZero.lean) | Lean kernel, conditional on the projection exclusions |
-| `FortyZero425.Remaining` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
+| Recovery plans for missing vertex points | [LinePlans.lean](LinePlans.lean), [LineRecover.lean](LineRecover.lean), [LineBudget.lean](LineBudget.lean) | Lean kernel, rank budget conditional on the projection exclusions |
+| Least pair, 2,223 completions and four output obstructions | [LineEnum.lean](LineEnum.lean), [LineCompletions.lean](LineCompletions.lean), [LineMinimum.lean](LineMinimum.lean), [LineReduction.lean](LineReduction.lean) | Lean kernel, conditional on the projection exclusions |
+| Final vertical line, first-row equation and elimination of the exceptional system | [LineKernel.lean](LineKernel.lean), [LineEquation.lean](LineEquation.lean), [LineLast.lean](LineLast.lean), [Exceptional.lean](Exceptional.lean) | Lean kernel, conditional on the projection exclusions |
+| `FinalSearch425.Ordinary` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -188,7 +193,7 @@ and the last-column extension tests still rely on external computations.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [FortyZero425.exact_ranks](FortyZero.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [Exceptional425.exact_ranks](Exceptional.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 

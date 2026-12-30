@@ -31,28 +31,36 @@ theorem total {n : ℕ} (f : Fin n → Index) :
 
 variable {k x n : ℕ} {W : Space} {b : Fin n → Z × D} {f : Fin n → Index}
 
-theorem count_le (w : Witness k x n W b f) (c : Fin 4) (ne : c ≠ 3) :
+theorem independent_count (inj : Function.Injective f)
+    (mem : ∀ i, kind (f i) ≠ 3 →
+      (point (f i)).2 ∈ projected W (block (kind (f i)))) (c : Fin 4) (ne : c ≠ 3) :
     count f c ≤ finrank F (projected W (block c)) := by
   let J := {j // kind (f j) = c}
   let g : J → Slot := fun j => slot (f j.val)
   have other (j : J) : kind (f j.val) ≠ 3 := fun h => ne (j.property.symm.trans h)
   have inj : Function.Injective g := by
     intro i j e
-    exact Subtype.ext (w.distinct (FortyTypes425.unique _ _ (other i)
+    exact Subtype.ext (inj (FortyTypes425.unique _ _ (other i)
       (i.property.trans j.property.symm) e))
   let M := (projected W (block c)).map label
-  have mem (j : J) : Pi.basisFun F Slot (g j) ∈ M := by
+  have image (j : J) : Pi.basisFun F Slot (g j) ∈ M := by
     change Pi.basisFun F Slot (slot (f j.val)) ∈ M
     rw [← coordinate _ (other j)]
-    refine ⟨_,⟨(b j.val).2,⟨(w.terms j.val).1,LinearMap.mem_ker.mpr ?_⟩,
-        congrArg Prod.snd (w.projected j.val).symm⟩,rfl⟩
-    have hv := vanishes (w.terms j.val) (w.projected j.val)
-    rw [j.property] at hv
-    exact hv
-  let t : J → M := fun j => ⟨_,mem j⟩
+    refine ⟨_,?_,rfl⟩
+    have r := mem j.val (other j)
+    rw [j.property] at r
+    exact r
+  let t : J → M := fun j => ⟨_,image j⟩
   have lin : LinearIndependent F t := LinearIndependent.of_comp M.subtype
     ((Pi.basisFun F Slot).linearIndependent.comp g inj)
   exact lin.fintype_card_le_finrank.trans (Submodule.finrank_map_le _ _)
+
+theorem count_le (w : Witness k x n W b f) (c : Fin 4) (ne : c ≠ 3) :
+    count f c ≤ finrank F (projected W (block c)) := by
+  refine independent_count w.distinct ?_ c ne
+  intro j _
+  exact ⟨(b j).2,⟨(w.terms j).1,LinearMap.mem_ker.mpr
+    (vanishes (w.terms j) (w.projected j))⟩,congrArg Prod.snd (w.projected j).symm⟩
 
 theorem eleven (eight : NoEight) (seven : NoSmallThirteen) (six : NoDirectFourteen)
     (w : Witness k x n W b f) : 11 ≤ count f 3 := by

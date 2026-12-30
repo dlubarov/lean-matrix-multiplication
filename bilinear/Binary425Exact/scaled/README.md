@@ -289,10 +289,11 @@ solution preserves completeness and the weight of a cut at a fixed node.
 
 [FinalSearch.lean](../FinalSearch.lean) combines the recursive criterion
 for 24 systems with the [fifth-column reduction](#the-exceptional-925-products)
-for the first system. Checking the concrete permutations in [action.hpp](action.hpp)
-against the symmetry hypotheses, establishing that the implementation
-visits every required branch and ruling out the last-column extensions
-remain external.
+for the first system. [Exceptional425.fifth](../Exceptional.lean)
+eliminates that first system under the three projection exclusions.
+Checking the concrete permutations in [action.hpp](action.hpp) against
+the symmetry hypotheses and verifying branch coverage for the 24
+ordinary systems remain external.
 
 ## Generating the finite lists
 
@@ -551,6 +552,67 @@ Write $B$ for the other vertices.
    now forces regularity, so six exceptions would cost at least twelve
    omissions.
 
+### Excluding the 34-point case
+
+Here $K$ is a line. One vertex and its four incident edges have been
+removed. There are 22 vertex points and 12 edges left. From these
+34 points we omit $2+s$ to select a basis modulo the $s$ pure terms.
+
+**Recovering a position.** Suppose a vertex point is missing, and
+$a$ is the block in which that point vanishes. Its partner at the
+same vertex has the same projected defect. There are other ways of
+recovering this defect. Start with an edge through the vertex and
+add a vertex point at each of the other two vertices. At the vertex
+of colour $a$ either point suffices. At the third vertex use the
+point whose block $a$ vanishes. In that block the resulting last
+column is zero or the input direction of the edge at colour $a$.
+[LinePlans.lean](../LinePlans.lean) checks each identity.
+
+For a fixed projected defect there are just two lifts in $W$.
+If three of these recovery plans are available, two must give the
+same lift. Their allowed directions differ, forcing block $a$ to be
+zero. Thus the [projected kernel](../LineRecover.lean) still contains
+this coordinate vector. Including these extra vectors in the
+[dimension count](../LineBudget.lean), there are at most $21-s$
+vertex positions that can be accounted for. Adding the 12 edges
+gives $33-s$, just one more than the number selected. **At most one
+omission can be an edge or a recoverable vertex position.**
+
+**Exhausting the omissions.** Order edges before vertex points and
+minimize the first pair of omissions across all putative solutions.
+[Seven changes of coordinates](../LineEnum.lean) preserving the
+34 positions restrict that pair to 25 possibilities.
+[LineMinimum.lean](../LineMinimum.lean) proves the minimization argument
+and [LineCompletions.lean](../LineCompletions.lean) checks 2,223 ways
+of completing the pair with up to two more positions. The test leaves
+five masks to examine. [Four output equations](../LineReduction.lean)
+exclude `0x69`, `0x99`, `0xa5` and `0x804009`. The last mask `0x24001`
+omits the two points 0 and 14 and the edge 17. Indices start at zero.
+
+**The last 31 points.** Edge 17 uses up the one extra position.
+At each missing vertex point, the two recovery plans through edges
+25 and 33 must give distinct lifts with nonzero last columns in the
+relevant block. Their difference generates $K$. Consequently both
+$Q$ and $R$ are nonzero on the line but their first rows vanish.
+There must be a pure product since $s=1$. It follows that $P$ vanishes
+on $K$, as [LineKernel.lean](../LineKernel.lean) proves.
+
+Write $t_i$ for $P_{1,4}+Q_{0,4}+R_{0,4}$ on a lift of point $i$.
+It is now independent of the lift. It vanishes on every edge and
+equals the last entry of the first output row whenever $x_0\ne0$.
+[LineEquation.lean](../LineEquation.lean) derives five equations from
+edges 19, 26, 34, 28 and 35. Put $u=t_{18}, v=t_{27}, w=t_{36}, s'=t_1$.
+On every selected output matrix $M$ those equations imply
+
+$$
+M_{0,4}=(u+v+w)M_{0,0}+(u+v+w+s')M_{0,1}
+       +(v+w)M_{0,2}+(u+w)M_{0,3}.
+$$
+
+[LineLast.lean](../LineLast.lean) proves the same relation on pure
+products. A matrix with its last column all ones and all other
+entries zero violates it. This contradicts output spanning.
+
 ### External extension search
 
 For each projected space, omit the required number of products up to the
@@ -577,6 +639,6 @@ This finishes the finite part of the exclusion. It is a computational
 proof with replayable source. Lean verifies the reduction to 25
 systems, the product lists, the recursive criterion with symmetry
 pruning and the reduction to four projected cases. Under the three
-projection exclusions, Lean eliminates three of those cases. The
-34-point extension test and the exhaustive ordinary searches still
-run outside Lean.
+projection exclusions, Lean eliminates all four. The ordinary
+searches still run outside Lean. The extension replay is retained
+as an independent check.

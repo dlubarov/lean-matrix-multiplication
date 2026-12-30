@@ -1450,3 +1450,119 @@ import Binary425Exact
 /-- info: 'FortyZero425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FortyZero425.exact_ranks
+
+/-- info: 'FortyTriples425.independent_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FortyTriples425.independent_count
+
+/-- info: 'LinePlans425.verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LinePlans425.verified
+
+/-- info: 'LineRecover425.add_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineRecover425.add_three
+
+/-- info: 'LineRecover425.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineRecover425.two
+
+/-- info: 'LineRecover425.recover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineRecover425.recover
+
+/-- info: 'LineBudget425.extra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineBudget425.extra
+
+/-- info: 'LineBudget425.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineBudget425.at_most_one
+
+/-- info: 'LineEnum425.preserves' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms LineEnum425.preserves
+
+/-- info: 'LineEnum425.normalize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineEnum425.normalize
+
+/-- info: 'LineEnum425.count' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms LineEnum425.count
+
+/-- info: 'LineEnum425.checked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineEnum425.checked
+
+/-- info: 'LineReduction425.follow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineReduction425.follow
+
+/-- info: 'LineReduction425.checked_tests' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineReduction425.checked_tests
+
+/-- info: 'LineReduction425.retained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineReduction425.retained
+
+/-- info: 'LineReduction425.reduce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineReduction425.reduce
+
+/-- info: 'LineMinimum425.seed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineMinimum425.seed
+
+/-- info: 'LineMinimum425.complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineMinimum425.complete
+
+/-- info: 'LineMinimum425.reduce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineMinimum425.reduce
+
+/-- info: 'LineKernel425.pattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineKernel425.pattern
+
+/-- info: 'LineKernel425.shape' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineKernel425.shape
+
+/-- info: 'LineEquation425.descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineEquation425.descend
+
+/-- info: 'LineEquation425.equations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineEquation425.equations
+
+/-- info: 'LineLast425.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineLast425.interpolate
+
+/-- info: 'LineLast425.exclude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LineLast425.exclude
+
+/-- info: 'Exceptional425.line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exceptional425.line
+
+/-- info: 'Exceptional425.excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exceptional425.excluded
+
+/-- info: 'Exceptional425.fifth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exceptional425.fifth
+
+/-- info: 'Exceptional425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exceptional425.rank_eq_33_iff
+
+/-- info: 'Exceptional425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exceptional425.exact_ranks

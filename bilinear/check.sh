@@ -66,6 +66,14 @@ roots=(
   FortyZero425.exclude
   FortyZero425.rank_eq_33_iff
   FortyZero425.exact_ranks
+  LineRecover425.recover
+  LineBudget425.at_most_one
+  LineEnum425.checked
+  LineMinimum425.reduce
+  LineLast425.exclude
+  Exceptional425.fifth
+  Exceptional425.rank_eq_33_iff
+  Exceptional425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

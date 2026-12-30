@@ -23,17 +23,17 @@ pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z
 and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
 particular 12-dimensional subspace. The [second product bounds](Binary425Exact/growth.md)
 and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
-[FortyZero425.exact_ranks](Binary425Exact/FortyZero.lean)
+[Exceptional425.exact_ranks](Binary425Exact/Exceptional.lean)
 under [four finite hypotheses](Binary425Exact/#what-lean-proves).
 Lean verifies the [scaled-copy reduction](Binary425Exact/scaled/README.md#lean-reduction)
 to 25 systems, enumerates the 2,812 products across those systems and
 proves the [recursive cut criterion with symmetry pruning](Binary425Exact/CanonicalCuts.lean).
 For the 925-product case it proves the [fifth-column basis reduction](Binary425Exact/FifthBasis.lean)
 and checks that [four representatives suffice](Binary425Exact/FortyOrbit.lean).
-With the projection exclusions, only [two representatives](Binary425Exact/FortyTriples.lean)
-can have enough triples. The [zero-kernel argument](Binary425Exact/FortyZero.lean)
-eliminates the larger one, leaving the 34-point case.
-The final defect-space searches and three projection exclusions remain external.
+With the projection exclusions, [two cases have too few triples](Binary425Exact/FortyTriples.lean).
+The [zero-kernel proof](Binary425Exact/FortyZero.lean) and
+[one-dimensional kernel proof](Binary425Exact/LineMinimum.lean) eliminate
+the other two. The 24 ordinary searches and three projection exclusions remain external.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product
