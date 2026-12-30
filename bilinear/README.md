@@ -23,7 +23,7 @@ pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z
 and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
 particular 12-dimensional subspace. The [second product bounds](Binary425Exact/growth.md)
 and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
-[ForcedSupport425.exact_ranks](Binary425Exact/ForcedSupport.lean)
+[TwentySupport425.exact_ranks](Binary425Exact/TwentySupport.lean)
 under [four finite hypotheses](Binary425Exact/#what-lean-proves).
 Lean verifies the [scaled-copy reduction](Binary425Exact/scaled/README.md#lean-reduction)
 to 25 systems, enumerates the 2,812 products across those systems and
@@ -35,9 +35,11 @@ The [zero-kernel proof](Binary425Exact/FortyZero.lean) and
 [one-dimensional kernel proof](Binary425Exact/LineMinimum.lean) eliminate
 the other two. [Independent restrictions](Binary425Exact/scaled/README.md#thirteen-independent-restrictions)
 exclude 20 ordinary systems. [Forced supports](Binary425Exact/scaled/README.md#forced-supports)
-exclude two more. All 22 proofs are unconditional. The three projection
-exclusions and the two systems with 110 and 112 products still rely on
-external searches.
+exclude two more. All 22 proofs are unconditional. For each of the last
+two systems, Lean proves that any solution would give one [missing a fixed
+set of 20 products](Binary425Exact/scaled/README.md#one-support-per-system).
+The remaining tests with 90 and 92 products and the three projection
+exclusions still rely on external searches.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product

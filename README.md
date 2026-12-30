@@ -59,9 +59,10 @@ With the three projection exclusions, Lean now rules out the entire
 including the last-column extensions. Lean excludes **22 of the 24 other
 systems** unconditionally, 20 by [independent restrictions](bilinear/Binary425Exact/scaled/README.md#thirteen-independent-restrictions)
 and two by [applying the test twice](bilinear/Binary425Exact/scaled/README.md#forced-supports).
-The [theorem giving both exact ranks](bilinear/Binary425Exact/ForcedSupport.lean)
+For the last two systems Lean reduces the search to [90 and 92 available products](bilinear/Binary425Exact/scaled/README.md#one-support-per-system).
+The [theorem giving both exact ranks](bilinear/Binary425Exact/TwentySupport.lean)
 still depends on [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves)
-covering the three projection exclusions and the two remaining systems.
+covering the three projection exclusions and those two reduced searches.
 
 ## Why 42 products cannot suffice
 

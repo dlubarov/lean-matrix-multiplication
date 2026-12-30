@@ -392,6 +392,43 @@ every nonempty sum after each deletion.
 and 4, with 110 and 112 products respectively. The 22 unconditional
 exclusions account for 1,665 of the 1,887 ordinary product entries.
 
+## One support per system
+
+In the two remaining systems we can specify twenty products that
+a counterexample may be assumed to miss. Here “miss” means that none
+of their defects belongs to the complete space. The theorem says that
+if a solution exists then **some** solution misses the designated set.
+
+| System | Products | Groups of supports | Groups excluded | Products left |
+| --- | ---: | ---: | ---: | ---: |
+| [1](../SupportCase1.lean) | 110 | 5 | 4 | 90 |
+| [4](../SupportCase4.lean) | 112 | 19 | 18 | 92 |
+
+Each system uses four elementary changes of basis. Each adds one
+coordinate to another simultaneously in both left vectors and in both
+right vectors. The fifth right coordinate stays fixed. Lean [checks
+the first four permutations](../SupportCase1Action.lean) and [the
+second four](../SupportCase4Action.lean) on the input vectors of every
+listed product. [SupportAction425.transport](../SupportAction.lean)
+proves that they preserve forced supports by transporting the whole
+complete space, including the dimension bound.
+
+To certify a group it suffices to prove one representative is forced
+and exhibit paths of elementary changes to the other supports used
+in the rank test. Lean checks those paths for [system 1](../SupportCase1Families.lean)
+and [system 4](../SupportCase4Families.lean). In each system the rank test
+succeeds once the first representative is assumed forced. All the other
+representatives have their own unconditional deletion certificates.
+
+The only outstanding support in each system is `first` in the corresponding
+group file. Bit $j$ refers to the product at zero-based index $j$ in
+[the first list](../SupportCase1Data.lean) or [the fourth list](../SupportCase4Data.lean).
+[TwentySupport425.counts](../TwentySupport.lean) checks the sizes after
+deletion. [SupportAction425.dimension](../SupportDimension.lean) proves
+that a complete space always has dimension at least twelve, so the
+“at most twelve” bound in `Forced` loses nothing. The two support tests
+together are equivalent to excluding both original systems.
+
 ## Generating the finite lists
 
 Run [replay.sh](replay.sh) from this directory or the parent. It rebuilds
@@ -738,6 +775,7 @@ systems, the product lists, the recursive criterion with symmetry
 pruning and the reduction to four projected cases. Under the three
 projection exclusions, Lean eliminates all four. It also excludes
 20 ordinary systems by [independent restrictions](#thirteen-independent-restrictions)
-and two more by [forced supports](#forced-supports). Two ordinary
-searches remain external. The other replays are retained
+and two more by [forced supports](#forced-supports). Each remaining
+system reduces to [one twenty-product support](#one-support-per-system).
+The two reduced searches remain external. The other replays are retained
 as independent checks.

@@ -82,6 +82,12 @@ roots=(
   ForcedSupport425.excluded
   ForcedSupport425.rank_eq_33_iff
   ForcedSupport425.exact_ranks
+  SupportAction425.transport
+  Support425.Case1.lower
+  Support425.Case4.lower
+  TwentySupport425.remaining_iff
+  TwentySupport425.rank_eq_33_iff
+  TwentySupport425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean
