@@ -90,18 +90,23 @@ theorem same_left (j k : J) (eq : reduced C j = reduced C k) (same : a j = a k) 
     have nz : a j + a s ≠ 0 := by
       intro z
       exact bad (add_left_cancel (z.trans (ZModModule.add_self _).symm))
-    have zero : (C.coeff r j - C.coeff r k) • (a j + a s) = 0 := by
-      rw [sub_smul,e,sub_self]
-    exact sub_eq_zero.mp ((smul_eq_zero.mp zero).resolve_right nz)
+    rcases ResidualLine425.binary (C.coeff r j) with l|l <;>
+      rcases ResidualLine425.binary (C.coeff r k) with r'|r'
+    · exact l.trans r'.symm
+    · rw [l,r',zero_smul,one_smul] at e
+      exact False.elim (nz e.symm)
+    · rw [l,r',one_smul,zero_smul] at e
+      exact False.elim (nz e)
+    · exact l.trans r'.symm
   apply h
-  rw [Pi.add_apply,weights,weights,if_neg nj,if_neg nk,zero_add,zero_add]
+  rw [Pi.add_apply,weights,weights,ite_eq_right nj,ite_eq_right nk,zero_add,zero_add]
   have e : (∑ r, if s = C.f r then C.coeff r j else 0) =
       ∑ r, if s = C.f r then C.coeff r k else 0 := by
     apply Finset.sum_congr rfl
     intro r _
     by_cases m : s = C.f r
     · rw [co r m]
-    · rw [if_neg m,if_neg m]
+    · rw [ite_eq_right m,ite_eq_right m]
   rw [e,ZModModule.add_self]
 
 def combineRight (b : J → Other) (w : J → F) := ∑ s, w s • b s
@@ -140,7 +145,7 @@ theorem different (form : Formula a b p) (len : Fintype.card J = 32)
   have zero := independent form len _ (a j) hj.1 (same_left C j k eq same) (by
     simp only [Pi.add_apply,add_smul,Finset.sum_add_distrib,weighted,eq,ZModModule.add_self])
   have h := congrFun zero j
-  rw [Pi.add_apply,away C j j hj,away C k j hj,if_pos rfl,if_neg ne,add_zero] at h
+  rw [Pi.add_apply,away C j j hj,away C k j hj,ite_eq_left rfl,ite_eq_right ne,add_zero] at h
   exact one_ne_zero h
 
 theorem label (j : J) (h : ∀ r, C.coeff r j • (a j + a (C.f r)) = 0) :
@@ -169,7 +174,7 @@ theorem nonzero (form : Formula a b p) (len : Fintype.card J = 32)
     exact (m j).symm.trans (by rw [eq,map_zero])
   have e := independent form len _ _ hj.1 (label C j h) ((weighted C j).trans eq)
   have v := congrFun e j
-  rw [away C j j hj,if_pos rfl] at v
+  rw [away C j j hj,ite_eq_left rfl] at v
   exact one_ne_zero v
 
 theorem simple (form : Formula a b p) (len : Fintype.card J = 32)

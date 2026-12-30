@@ -70,7 +70,7 @@ theorem collision (form : Formula a b p) (len : Fintype.card J = 32) (clean : Cl
   apply clean (weights C j + weights C k) _ (combineRight b (weights C j))
   · intro zero
     have g := congrFun zero j
-    rw [Pi.add_apply,away C j j hj,away C k j hj,if_pos rfl,if_neg ne,add_zero] at g
+    rw [Pi.add_apply,away C j j hj,away C k j hj,ite_eq_left rfl,ite_eq_right ne,add_zero] at g
     exact one_ne_zero g
   · intro s h
     by_cases z : weights C j s = 0

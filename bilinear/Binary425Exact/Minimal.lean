@@ -60,7 +60,7 @@ theorem exchange (form : Formula a b p) (w : J → F) (u : Input) (v : Other)
     · subst j
       simp [a',b',p',qi]
     · simp [a',b',p',h]
-  simp only [each,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  simp only [each,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   rw [form A B]
   simp only [q,smul_add,smul_smul,mul_comm _ (w _),Finset.sum_add_distrib,
     ← Finset.sum_smul,← rep A B,add_assoc,ZModModule.add_self,add_zero]
