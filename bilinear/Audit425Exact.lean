@@ -2002,3 +2002,23 @@ import Binary425Exact
 /-- info: 'TwentySupport425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TwentySupport425.exact_ranks
+
+/-- info: 'Restricted425.subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Restricted425.subset
+
+/-- info: 'Restricted425.same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Restricted425.same
+
+/-- info: 'Restricted425.iff_forced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Restricted425.iff_forced
+
+/-- info: 'Restricted425.sizes' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms Restricted425.sizes
+
+/-- info: 'Restricted425.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Restricted425.remaining_iff

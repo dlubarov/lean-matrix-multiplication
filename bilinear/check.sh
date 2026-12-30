@@ -88,6 +88,8 @@ roots=(
   TwentySupport425.remaining_iff
   TwentySupport425.rank_eq_33_iff
   TwentySupport425.exact_ranks
+  Restricted425.sizes
+  Restricted425.remaining_iff
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

@@ -204,7 +204,38 @@ struct Search : Aut {
         print();
     }
 };
+// The Lean reduction supplies complete product lists after deleting
+// one fixed set of twenty products from each system. Leave the
+// stabilizers empty so no symmetry assumption enters this replay.
+static int restricted() {
+    startup();
+    for (int expected : {90, 92}) {
+        Search s;
+        int n;
+        if (!(cin >> n) || n != expected) return 2;
+        Space span;
+        for (int j = 0; j < n; ++j) {
+            U a, b;
+            if (!(cin >> a >> b) || !a || a >= 256 || !b || b >= 1024) return 2;
+            s.add(a, b);
+            ++s.count;
+            span.add(s.v.back());
+        }
+        X inc = (X(1) << n) - 1;
+        s.top = s.setup(inc) - 12;
+        if (span.out != 20 || s.top != (n == 90 ? 7 : 8)) return 2;
+        cerr << "n=" << n << " t=" << s.top << " without symmetry pruning\n";
+        s.check(inc, s.top, -2);
+        s.print();
+    }
+    cin >> ws;
+    if (!cin.eof()) return 2;
+    cerr << "Both reduced lists excluded.\n";
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    if (argc == 2 && string(argv[1]) == "--restricted") return restricted();
     const bool emit = argc == 2 && string(argv[1]) == "--emit-products";
     if (argc != 1 && !emit) return 2;
     gl(0);

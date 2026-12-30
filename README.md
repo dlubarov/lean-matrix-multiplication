@@ -63,6 +63,9 @@ For the last two systems Lean reduces the search to [90 and 92 available product
 The [theorem giving both exact ranks](bilinear/Binary425Exact/TwentySupport.lean)
 still depends on [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves)
 covering the three projection exclusions and those two reduced searches.
+A [focused replay](bilinear/Binary425Exact/scaled/README.md#replaying-the-two-short-lists)
+reads the 90- and 92-product lists from Lean and checks both without
+symmetry pruning.
 
 ## Why 42 products cannot suffice
 

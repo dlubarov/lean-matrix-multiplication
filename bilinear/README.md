@@ -39,7 +39,8 @@ exclude two more. All 22 proofs are unconditional. For each of the last
 two systems, Lean proves that any solution would give one [missing a fixed
 set of 20 products](Binary425Exact/scaled/README.md#one-support-per-system).
 The remaining tests with 90 and 92 products and the three projection
-exclusions still rely on external searches.
+exclusions still rely on external searches. A [focused replay](Binary425Exact/scaled/README.md#replaying-the-two-short-lists)
+checks the two lists printed by Lean without symmetry pruning.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product

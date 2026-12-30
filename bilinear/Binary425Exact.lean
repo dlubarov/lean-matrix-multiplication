@@ -39,6 +39,7 @@ import Binary425Exact.Projection
 import Binary425Exact.Reduction
 import Binary425Exact.ResidualLine
 import Binary425Exact.ResidualRank
+import Binary425Exact.Restricted
 import Binary425Exact.Ring425
 import Binary425Exact.SeparatorReduction
 import Binary425Exact.Small

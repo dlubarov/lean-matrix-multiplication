@@ -293,8 +293,9 @@ for the first system. [Exceptional425.fifth](../Exceptional.lean)
 eliminates that first system under the three projection exclusions.
 [Support425.ordinary_iff](../Support.lean) reduces the other 24 systems
 to four. [ForcedSupport425.ordinary_iff](../ForcedSupport.lean) eliminates
-two more. For the last two, verification of the concrete symmetries in
-[action.hpp](action.hpp) and branch coverage remains external.
+two more. For the last two, the full search uses the symmetries in
+[action.hpp](action.hpp). The [shorter replay](#replaying-the-two-short-lists)
+uses only the checked changes of basis in the preceding reduction.
 
 ## Thirteen independent restrictions
 
@@ -428,6 +429,35 @@ deletion. [SupportAction425.dimension](../SupportDimension.lean) proves
 that a complete space always has dimension at least twelve, so the
 “at most twelve” bound in `Forced` loses nothing. The two support tests
 together are equivalent to excluding both original systems.
+
+## Replaying the two short lists
+
+[Restricted425.remaining_iff](../Restricted.lean) expresses the two
+remaining support conditions entirely in terms of the reduced lists.
+If a complete space misses the indicated support, deleting those
+products leaves its active span unchanged. Conversely, a complete
+space on the shorter list stays complete on the full list, since the
+active span can only grow and is always contained in the target space.
+
+From the repository root run
+
+```sh
+bilinear/Binary425Exact/scaled/restricted.sh
+```
+
+This [script](restricted.sh) builds the Lean module and uses
+[Print425Restricted.lean](../../Print425Restricted.lean) to emit the
+two lists that occur in the theorem. The `--restricted` mode of
+[cuts.cpp](cuts.cpp) reads the lists directly. It checks the input
+sizes, the twenty output pivots and the two initial defect dimensions
+(19 and 20). It runs the [recursive test](#cutting-down-the-defect-span)
+with empty stabilizers, so it never prunes a branch by symmetry.
+The last line on success is `Both reduced lists excluded.`
+
+The equivalence and the list sizes are Lean theorems. This replay is
+an external computation and addresses only the fourth hypothesis.
+The original [full replay](replay.sh) remains available as a cross-check
+using independently generated product lists.
 
 ## Generating the finite lists
 

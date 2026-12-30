@@ -137,9 +137,11 @@ of the test excludes the 77- and 76-product systems. All 22 exclusions are
 unconditional. For systems `(100663296,1,16)` and `(1107296256,1,25)`
 Lean checks [four changes of basis in each](scaled/README.md#one-support-per-system)
 and reduces the possible counterexamples to spaces missing a fixed
-twenty products. This leaves 90 and 92 available products. The external
-replay continues to check the entire systems, including branches that
-are no longer necessary for the Lean reduction.
+twenty products. [Restricted425.remaining_iff](Restricted.lean) makes
+the fourth hypothesis equivalent to excluding complete twelve-spaces
+on two concrete lists of lengths 90 and 92. The [focused replay](scaled/README.md#replaying-the-two-short-lists)
+checks these lists without symmetry pruning. The original replay still
+checks the entire systems.
 
 ## Verification by step
 
@@ -195,7 +197,8 @@ are no longer necessary for the Lean reduction.
 | Thirteen independent restrictions on complete spaces in 20 systems | [SupportRank.lean](SupportRank.lean), [SupportBits.lean](SupportBits.lean), [SupportData.lean](SupportData.lean), [SupportMixed.lean](SupportMixed.lean), [Support.lean](Support.lean) | Lean kernel |
 | Forced supports and elimination of two more systems | [SupportTree.lean](SupportTree.lean), [SupportCase2.lean](SupportCase2.lean), [SupportCase3.lean](SupportCase3.lean), [ForcedSupport.lean](ForcedSupport.lean) | Lean kernel |
 | Transport of forced supports and reduction to one support per system | [SupportAction.lean](SupportAction.lean), [SupportDimension.lean](SupportDimension.lean), [System 1](SupportCase1.lean), [System 4](SupportCase4.lean), [TwentySupport.lean](TwentySupport.lean) | Lean kernel |
-| `TwentySupport425.Remaining` | [Defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
+| Exact reduction to two shorter product lists | [Restricted.lean](Restricted.lean) | Lean kernel |
+| `TwentySupport425.Remaining` | [Focused replay](scaled/README.md#replaying-the-two-short-lists) or [full defect-space tests](scaled/README.md#cutting-down-the-defect-span) | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -225,6 +228,8 @@ separately before the longer Nanoda replay.
 The full command repeats it, runs all three required searches and compares
 the 2,812 product pairs in the scaled search with Lean. To do just the
 last comparison after a build, run `bilinear/Binary425Exact/scaled/replay.sh --with-lean`.
+To replay just the two remaining support tests, run
+`bilinear/Binary425Exact/scaled/restricted.sh`.
 To run the searches on GitHub, open the [Lean workflow](https://github.com/dlubarov/lean-matrix-multiplication/actions/workflows/lean.yml),
 select **Run workflow** and enable **Replay the three external searches for the rank 33 draft**.
 The search job is separate from Lean and Nanoda and runs the stand-alone
