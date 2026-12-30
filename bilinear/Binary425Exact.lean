@@ -13,6 +13,7 @@ import Binary425Exact.CutSearch
 import Binary425Exact.Elimination
 import Binary425Exact.Endpoint
 import Binary425Exact.EqualRows
+import Binary425Exact.FinalSearch
 import Binary425Exact.FiniteReduction
 import Binary425Exact.FirstProduct
 import Binary425Exact.Generator
@@ -47,8 +48,9 @@ import Binary425Exact.Upper425
 `Binary425.matrix_multiplication` gives a lower bound of 32 over the two-element field.
 `Binary425Exact.integer_bounds` puts both ranks between 32 and 33, and
 `Binary425Exact.rank_eq_33_iff` identifies the remaining condition over the binary field.
-`ProductSpan425.exact_ranks` gives both ranks equal to 33 under three projection
-exclusions and `ProductSpan425.Excluded`. For the latter, Lean enumerates the
-products of 25 cubic systems. `CanonicalCuts425.reachable_iff` proves the recursive
-cut criterion with symmetry pruning. The finite exclusions still require external searches.
+`FinalSearch425.exact_ranks` gives both ranks equal to 33 under three projection
+exclusions and `FinalSearch425.Excluded`. For the latter, Lean enumerates the
+products of 25 cubic systems and proves the recursive cut criterion with symmetry
+pruning and the fifth-column basis reduction. The finite exclusions still require
+external searches.
 -/

@@ -43,6 +43,12 @@ roots=(
   CutReuse425.doubling
   CutReuse425.lighter
   CanonicalCuts425.reachable_iff
+  ColumnProjection425.kernel_bound
+  ColumnProjection425.fifth_bound
+  FifthColumn425.pure_bound
+  FifthBasis425.required
+  FinalSearch425.rank_eq_33_iff
+  FinalSearch425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

@@ -287,10 +287,12 @@ must commute with projection to the defects, and the full map must
 permute the listed products. Under these conditions, transporting a
 solution preserves completeness and the weight of a cut at a fixed node.
 
-Checking the concrete permutations in [action.hpp](action.hpp) against
-these hypotheses, establishing that the implementation visits every
-required branch and excluding the separate fifth-column case below
-all remain external.
+[FinalSearch.lean](../FinalSearch.lean) combines the recursive criterion
+for 24 systems with the [fifth-column reduction](#the-exceptional-925-products)
+for the first system. Checking the concrete permutations in [action.hpp](action.hpp)
+against the symmetry hypotheses, establishing that the implementation
+visits every required branch and ruling out the last-column extensions
+remain external.
 
 ## Generating the finite lists
 
@@ -415,6 +417,23 @@ defect has at most two pure products, as checked directly. It suffices to
 consider planes with at least two nonzero defects occurring. All kernels
 are tested for $d=0,1$.
 
+Lean proves the dimension and subset restrictions independently of the
+enumeration, for all systems.
+
+* [ColumnProjection.lean](../ColumnProjection.lean) projects the four
+  blocks using any $5\times4$ matrix with a left inverse. A basis of
+  projected products gives a four-column algorithm, which needs
+  [at least 26 products](../../Binary424.lean). Its span has dimension
+  $16+(12-d)$, so $d\le2$.
+* [FifthColumn.lean](../FifthColumn.lean) proves $s\le2d$. Each of the
+  three nonzero right bit pairs forces one defect block to vanish and
+  makes the output a linear function of the others. The three block
+  projections together determine the defect, so their kernel dimensions
+  on $K$ sum to at most $2d$.
+* [FifthBasis425.required](../FifthBasis.lean) takes a basis modulo the
+  pure products. Its $32-s$ projections are distinct and nonzero, and
+  the projected defect and product ranks are $12-d$ and $28-d$.
+
 For each projected space, omit the required number of products up to the
 stabilizer. The lexicographically first sorted list of omissions has
 lexicographically first prefixes, since a smaller prefix under any
@@ -437,5 +456,6 @@ for each. The figures below count repetitions.
 
 This finishes the finite part of the exclusion. It is a computational
 proof with replayable source. Lean verifies the reduction to 25
-systems, the product lists and the recursive criterion with symmetry
-pruning. The exhaustive searches still run outside Lean.
+systems, the product lists, the recursive criterion with symmetry
+pruning and the fifth-column basis reduction. The exhaustive searches
+still run outside Lean.

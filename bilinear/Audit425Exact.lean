@@ -1018,3 +1018,91 @@ import Binary425Exact
 /-- info: 'CanonicalCuts425.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms CanonicalCuts425.reachable_iff
+
+/-- info: 'ColumnProjection425.project_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColumnProjection425.project_blocks
+
+/-- info: 'ColumnProjection425.card_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColumnProjection425.card_bound
+
+/-- info: 'ColumnProjection425.projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColumnProjection425.projected_bound
+
+/-- info: 'ColumnProjection425.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColumnProjection425.kernel_bound
+
+/-- info: 'ColumnProjection425.complete_of_active' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColumnProjection425.complete_of_active
+
+/-- info: 'ColumnProjection425.fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColumnProjection425.fifth_bound
+
+/-- info: 'FifthColumn425.graphs_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthColumn425.graphs_dim
+
+/-- info: 'FifthColumn425.classified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthColumn425.classified
+
+/-- info: 'FifthColumn425.pure_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthColumn425.pure_bound
+
+/-- info: 'FifthColumn425.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthColumn425.kernel_iff
+
+/-- info: 'FifthColumn425.difference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthColumn425.difference
+
+/-- info: 'FifthBasis425.size' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBasis425.size
+
+/-- info: 'FifthBasis425.select' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBasis425.select
+
+/-- info: 'FifthBasis425.projected_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBasis425.projected_span
+
+/-- info: 'FifthBasis425.projected_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBasis425.projected_ranks
+
+/-- info: 'FifthBasis425.required' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FifthBasis425.required
+
+/-- info: 'FinalSearch425.split' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FinalSearch425.split
+
+/-- info: 'FinalSearch425.complete_of_viable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FinalSearch425.complete_of_viable
+
+/-- info: 'FinalSearch425.necessary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FinalSearch425.necessary
+
+/-- info: 'FinalSearch425.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FinalSearch425.sufficient
+
+/-- info: 'FinalSearch425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FinalSearch425.rank_eq_33_iff
+
+/-- info: 'FinalSearch425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FinalSearch425.exact_ranks
