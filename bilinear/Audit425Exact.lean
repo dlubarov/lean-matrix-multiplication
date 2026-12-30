@@ -698,3 +698,75 @@ import Binary425Exact
 /-- info: 'Coverage425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Coverage425.exact_ranks
+
+/-- info: 'Grid425.works_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Grid425.works_iff
+
+/-- info: 'Grid425.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Grid425.product_iff
+
+/-- info: 'Grid425.Works.change' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Grid425.Works.change
+
+/-- info: 'Substitution425.transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Substitution425.transport
+
+/-- info: 'Substitution425.works_rev' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Substitution425.works_rev
+
+/-- info: 'Substitution425.works_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Substitution425.works_shift
+
+/-- info: 'Moves425.run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Moves425.run
+
+/-- info: 'MoveBits425.sends_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MoveBits425.sends_eq
+
+/-- info: 'PairBits425.masks_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PairBits425.masks_run
+
+/-- info: 'PairBits425.transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PairBits425.transport
+
+/-- info: 'OrbitData425.shape_count' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OrbitData425.shape_count
+
+/-- info: 'OrbitData425.cover' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms OrbitData425.cover
+
+/-- info: 'OrbitData425.stab' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms OrbitData425.stab
+
+/-- info: 'OrbitData425.count' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms OrbitData425.count
+
+/-- info: 'OrbitReduction425.survivor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrbitReduction425.survivor
+
+/-- info: 'OrbitReduction425.exclude_catalog' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrbitReduction425.exclude_catalog
+
+/-- info: 'OrbitReduction425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrbitReduction425.rank_eq_33_iff
+
+/-- info: 'OrbitReduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OrbitReduction425.exact_ranks

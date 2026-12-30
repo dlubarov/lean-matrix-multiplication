@@ -27,7 +27,10 @@
     "Catalog425.count",
     "Catalog425.distinct",
     "Coverage425.rank_eq_33_iff",
-    "Coverage425.exact_ranks"
+    "Coverage425.exact_ranks",
+    "OrbitData425.count",
+    "OrbitReduction425.rank_eq_33_iff",
+    "OrbitReduction425.exact_ranks"
   ],
   "pp_options": {
     "explicit": false,

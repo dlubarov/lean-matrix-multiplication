@@ -26,6 +26,9 @@ roots=(
   Catalog425.distinct
   Coverage425.rank_eq_33_iff
   Coverage425.exact_ranks
+  OrbitData425.count
+  OrbitReduction425.rank_eq_33_iff
+  OrbitReduction425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

@@ -20,6 +20,7 @@ import Binary425Exact.MinimumShape
 import Binary425Exact.Moments
 import Binary425Exact.Multiplier
 import Binary425Exact.NextProduct
+import Binary425Exact.OrbitReduction
 import Binary425Exact.Packing
 import Binary425Exact.PolynomialLine
 import Binary425Exact.Projection
@@ -40,8 +41,8 @@ import Binary425Exact.Upper425
 `Binary425.matrix_multiplication` gives a lower bound of 32 over the two-element field.
 `Binary425Exact.integer_bounds` puts both ranks between 32 and 33, and
 `Binary425Exact.rank_eq_33_iff` identifies the remaining condition over the binary field.
-`Coverage425.exact_ranks` gives both ranks equal to 33 under the three
-projection exclusions and `Coverage425.Excluded`. Lean computes a list of
-105 shapes and proves it suffices for the fourth exclusion. Checking
-the remaining finite hypotheses still requires external searches.
+`OrbitReduction425.exact_ranks` gives both ranks equal to 33 under the three
+projection exclusions and `OrbitReduction425.Excluded`. Lean reduces the
+fourth exclusion to 861 systems on 16 cubic shapes. Checking the remaining
+finite hypotheses still requires external searches.
 -/

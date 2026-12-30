@@ -19,7 +19,7 @@ def five (a b c d e : F) := four a b c d + 16 * e.val
 def bits (p : F[X]) := five (p.coeff 0) (p.coeff 1) (p.coeff 2) (p.coeff 3) (p.coeff 4)
 
 set_option maxHeartbeats 4000000 in
-private theorem add_five : ∀ a b c d e f g h i j : F,
+theorem add_five : ∀ a b c d e f g h i j : F,
     five (a+f) (b+g) (c+h) (d+i) (e+j) = five a b c d e ^^^ five f g h i j := by
   decide +kernel
 

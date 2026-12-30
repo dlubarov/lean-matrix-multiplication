@@ -182,6 +182,30 @@ proves that decoding recovers the original shape.
 test only for this list. The external computation continues with the
 930 ordered pairs of independent five-vectors for each shape.
 
+### Reducing the pairs before testing products
+
+The Lean proof handles symmetries **before** enumerating products.
+[Grid.lean](../Grid.lean) allows all twenty cubics to vary in intermediate
+steps. [Substitution.lean](../Substitution.lean) proves the two changes
+of variable $t\mapsto t+1$ and $t\mapsto 1/t$. Reversal multiplies an
+entry of $G$ by $t^3$ after substitution, and a linear form by $t$.
+Both sides of each equation acquire the factor $t^4$.
+
+[Moves.lean](../Moves.lean) combines these changes with row and column
+additions. [MoveBits.lean](../MoveBits.lean) and [PairBits.lean](../PairBits.lean)
+prove that the integer operations implement those changes. The kernel
+checks two tables in [OrbitData.lean](../OrbitData.lean).
+
+* Every one of the 105 shapes has a path to one of 16 chosen shapes.
+* Each listed operation sequence at a chosen shape returns to the same
+  shape, acting on the two five-bit multiplier masks.
+
+For each chosen shape, minimize $c+32d$ over successful pairs of masks.
+No listed sequence fixing that shape can lower this value.
+[OrbitReduction425.survivor](../OrbitReduction.lean) proves that one of
+the 861 surviving cases suffices if a solution exists. Coverage does not
+require a proof that all pairs of surviving cases are inequivalent.
+
 ## Generating the finite lists
 
 Run [replay.sh](replay.sh) from this directory or the parent. It rebuilds

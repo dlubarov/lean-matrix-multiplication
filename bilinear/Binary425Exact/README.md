@@ -97,24 +97,24 @@ The proof covers the full [dimension-21 argument](circuits.md#lean-proof).
 [FiniteReduction425](FiniteReduction.lean) replaces the scaled case
 with a finite search over eight binary cubics. [Coverage425](Coverage.lean)
 then proves it suffices to use a [list of 105 shapes](Catalog.lean).
-With the three projection exclusions, `Coverage425.rank_eq_33_iff` makes
-binary rank 33 equivalent to `Coverage425.Excluded`.
-`Coverage425.exact_ranks` gives both ranks equal to 33 under **four
-finite hypotheses**.
+[OrbitReduction425](OrbitReduction.lean) reduces the 97,650 choices of
+shape and multiplier to 861 systems. With the three projection exclusions,
+`OrbitReduction425.rank_eq_33_iff` makes binary rank 33 equivalent to
+`OrbitReduction425.Excluded`. The theorem `OrbitReduction425.exact_ranks`
+gives both ranks equal to 33 under **four finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
 | --- | --- |
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `Coverage425.Excluded` | A successful list of 32 lifts for one of the 105 shapes and two independent binary five-vectors |
+| `OrbitReduction425.Excluded` | A successful list of 32 lifts for one of the 861 systems on 16 cubic shapes |
 
 The first three hypotheses concern the [projection test](#an-exact-test-for-32).
-For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction)
-and computes the catalog with kernel reduction. Each shape has 930
-ordered pairs of independent five-vectors. The product tests for those
-97,650 cases and the three projection exclusions still rely on external
-computations and their mathematical coverage arguments.
+For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction),
+computes the catalog and checks the symmetry reductions. The product
+tests on these systems and the three projection exclusions still rely
+on external computations and their mathematical coverage arguments.
 
 ## Verification by step
 
@@ -147,7 +147,9 @@ computations and their mathematical coverage arguments.
 | Passage to the finite cubic problem | [Shapes.lean](Shapes.lean), [FiniteReduction425.exclude_scaled](FiniteReduction.lean) | Lean kernel |
 | Basis changes, minimization and row inequalities | [ShapeOrbit.lean](ShapeOrbit.lean), [Shears.lean](Shears.lean), [MinimumShape.lean](MinimumShape.lean), [RowReduction.lean](RowReduction.lean) | Lean kernel |
 | Bit encoding, tests for both required images and coverage by 105 shapes | [Packing.lean](Packing.lean), [TargetBits.lean](TargetBits.lean), [Catalog.lean](Catalog.lean), [Coverage.lean](Coverage.lean) | Lean kernel |
-| `Coverage425.Excluded` | [Scaled search](scaled/README.md) starting at the product tests | Exhaustive enumeration |
+| Two polynomial substitutions and changes of outer bases | [Grid.lean](Grid.lean), [Substitution.lean](Substitution.lean), [Moves.lean](Moves.lean) | Lean kernel |
+| Coverage by 861 cubic systems | [MoveBits.lean](MoveBits.lean), [PairBits.lean](PairBits.lean), [OrbitData.lean](OrbitData.lean), [OrbitReduction.lean](OrbitReduction.lean) | Lean kernel |
+| `OrbitReduction425.Excluded` | [Scaled search](scaled/README.md) starting at the product tests | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -157,7 +159,7 @@ computations and their mathematical coverage arguments.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [Coverage425.exact_ranks](Coverage.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [OrbitReduction425.exact_ranks](OrbitReduction.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 

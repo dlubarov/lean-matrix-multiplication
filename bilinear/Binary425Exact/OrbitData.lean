@@ -1,0 +1,257 @@
+import Binary425Exact.MoveBits
+
+/-!
+# Explicit paths between shapes and within stabilizers
+
+Each entry of `roots` pairs a shape with a list of operations returning
+to it. Each entry of `paths` gives a source, a target and a script taking
+the former to the latter. Instructions act from left to right. The first
+index of a row or column operation is the source, the second the destination.
+
+The tables are certificates. Soundness requires neither that the roots
+lie in different orbits nor that the listed stabilizers generate the
+full groups. Lean checks every operation and coverage below.
+-/
+
+set_option autoImplicit false
+namespace OrbitData425
+open Catalog425 Moves425 MoveBits425
+
+def roots : List (ℕ × List Script) := [
+  (100663296, [[.row 2 1, .row 2 0, .row 1 0, .col 4 0, .col 1 2, .col 0 2, .col 0 1],
+     [.shift, .row 2 3, .row 3 2, .col 3 2, .col 2 3],
+     [.row 0 1, .row 1 0, .col 1 0, .col 0 1],
+     [.row 1 2, .row 2 1, .row 0 3, .col 3 0, .col 2 1, .col 1 2],
+     [.rev],
+     [.col 4 1]]),
+  (1090519040, [[.row 1 2, .row 1 0, .row 2 1, .row 0 2, .row 0 1, .col 2 0, .col 1 2, .col 0 2, .col 0 1],
+     [.shift, .row 0 1, .row 1 0, .col 3 4, .col 1 0, .col 0 1],
+     [.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.row 0 1, .row 1 0, .col 1 0, .col 0 1],
+     [.shift, .col 3 4],
+     [.row 0 1, .col 1 0]]),
+  (1107296256, [[.row 1 2, .row 1 0, .row 2 1, .row 0 2, .row 0 1, .col 2 0, .col 1 2, .col 0 2, .col 0 1],
+     [.row 1 3, .row 1 0, .row 0 3, .col 4 0, .col 3 0, .col 0 1],
+     [.rev, .row 1 2, .row 2 1, .row 0 2, .row 2 0, .col 4 3, .col 3 4, .col 4 3, .col 2 1, .col 2 0, .col 1 2, .col 1 0, .col 0 2],
+     [.row 0 1, .row 1 0, .col 1 0, .col 0 1],
+     [.row 1 2, .row 2 1, .row 0 3, .col 4 0, .col 3 0, .col 2 1, .col 1 2],
+     [.row 1 3, .row 0 1, .col 4 1, .col 3 1, .col 1 0]]),
+  (1124073472, [[.row 1 2, .row 1 0, .row 2 1, .row 0 2, .row 0 1, .col 2 0, .col 1 2, .col 0 2, .col 0 1],
+     [.row 0 1, .row 1 0, .col 1 0, .col 0 1],
+     [.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.row 0 1, .col 1 0]]),
+  (1627389952, [[.row 1 2, .row 1 0, .row 2 1, .row 0 2, .row 0 1, .col 2 0, .col 1 2, .col 0 2, .col 0 1],
+     [.row 1 3, .row 1 0, .row 0 3, .col 4 0, .col 0 1],
+     [.shift],
+     [.row 0 1, .row 1 0, .col 1 0, .col 0 1],
+     [.row 1 2, .row 2 1, .row 0 3, .col 4 0, .col 2 1, .col 1 2],
+     [.row 1 3, .row 0 1, .col 4 1, .col 1 0]]),
+  (3053453312, [[.row 1 2, .row 1 0, .row 2 1, .row 0 2, .row 0 1, .col 2 0, .col 1 2, .col 0 2, .col 0 1],
+     [.row 1 3, .row 1 0, .row 0 3, .col 3 0, .col 0 1],
+     [.shift, .row 2 3, .col 3 4, .col 3 2],
+     [.rev, .shift, .row 1 2, .row 2 1, .row 0 3, .row 0 2, .row 0 1, .row 1 0, .col 3 0, .col 2 1, .col 2 0, .col 1 2, .col 0 1],
+     [.row 0 1, .row 1 0, .col 1 0, .col 0 1],
+     [.row 2 3, .row 2 1, .row 1 3, .col 3 1, .col 1 2],
+     [.rev, .col 3 4],
+     [.row 1 2, .row 2 1, .row 0 3, .col 3 0, .col 2 1, .col 1 2]]),
+  (1107296260, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.row 1 0, .col 0 1],
+     [.rev, .row 3 0, .row 2 1, .row 1 2, .col 4 3, .col 3 4, .col 4 3, .col 1 2, .col 2 1, .col 0 4, .col 0 3],
+     [.row 2 0, .row 1 2, .row 1 0, .col 2 1, .col 0 2]]),
+  (1375731716, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.row 1 0, .col 0 1],
+     [.row 2 0, .row 1 2, .row 1 0, .col 2 1, .col 0 2]]),
+  (1627389956, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.shift, .row 3 0, .row 1 3, .row 1 0, .col 4 1, .col 0 4],
+     [.row 1 0, .col 0 1],
+     [.row 1 3, .col 4 1],
+     [.shift, .row 3 0, .col 0 4],
+     [.row 2 3, .row 2 0, .row 1 2, .row 1 0, .col 4 2, .col 2 1, .col 0 2]]),
+  (1627392004, [[.shift, .rev, .row 3 0, .row 2 3, .row 1 3, .row 3 1, .col 4 3, .col 4 2, .col 4 1, .col 1 4, .col 1 3, .col 0 3, .col 0 2, .col 0 1],
+     [.row 2 1, .col 1 2],
+     [.rev, .shift, .rev, .row 2 3, .row 2 1, .row 1 3, .row 1 0, .col 4 3, .col 4 1, .col 1 2, .col 0 1],
+     [.row 2 3, .col 4 2],
+     [.rev, .shift, .row 3 1, .row 3 0, .row 1 3, .row 1 0, .col 4 3, .col 1 4, .col 4 1, .col 0 4, .col 0 3],
+     [.rev, .row 3 1, .row 1 3, .row 3 1, .col 4 1, .col 1 4, .col 4 1, .col 0 3],
+     [.row 2 0, .col 0 2],
+     [.shift, .row 3 1, .row 3 0, .col 1 4, .col 1 3, .col 0 4],
+     [.row 2 1, .row 2 0, .col 1 2, .col 0 2],
+     [.rev, .shift, .rev, .row 1 3, .row 1 0, .col 4 3, .col 4 1, .col 0 1],
+     [.rev, .shift, .rev, .row 2 0, .row 1 3, .row 1 0, .col 4 3, .col 4 1, .col 0 2, .col 0 1],
+     [.shift, .rev, .row 3 0, .row 1 3, .row 3 1, .col 4 3, .col 4 1, .col 1 4, .col 1 3, .col 0 3, .col 0 1],
+     [.rev, .shift, .row 3 1, .row 3 0, .row 2 0, .row 1 3, .row 1 0, .col 4 3, .col 1 4, .col 4 1, .col 0 4, .col 0 3, .col 0 2]]),
+  (1090519045, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.shift, .row 3 0, .row 1 0, .col 3 4, .col 0 1],
+     [.row 1 0, .col 0 1],
+     [.row 2 0, .row 1 2, .row 1 0, .col 2 1, .col 0 2],
+     [.shift, .row 3 0, .col 3 4]]),
+  (2785017861, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.row 1 0, .col 0 1],
+     [.row 2 0, .row 1 2, .row 1 0, .col 2 1, .col 0 2]]),
+  (1627389960, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.shift, .row 3 0, .row 1 3, .row 1 0, .col 4 1, .col 0 4, .col 0 3],
+     [.row 1 0, .col 0 1],
+     [.rev, .row 3 0, .row 1 3, .row 1 0, .row 0 3, .row 3 0, .col 4 1, .col 4 0, .col 0 4, .col 4 0],
+     [.rev, .shift, .rev, .row 1 0, .row 0 3, .col 4 3, .col 4 1, .col 4 0, .col 0 1],
+     [.row 1 3, .col 4 1],
+     [.row 2 3, .row 2 0, .col 4 2, .col 0 2],
+     [.shift, .rev, .row 1 3, .row 1 0, .row 0 3, .row 3 0, .col 4 3, .col 4 0, .col 0 4, .col 0 3, .col 0 1],
+     [.rev, .shift, .row 3 0, .row 0 3, .col 4 3, .col 0 4, .col 4 0]]),
+  (1627389964, [[.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.shift, .row 2 0, .row 1 3, .col 4 1, .col 0 3, .col 0 2],
+     [.row 1 2, .row 1 0, .col 2 1, .col 0 1],
+     [.shift, .col 0 3],
+     [.row 1 3, .col 4 1],
+     [.row 1 3, .row 1 0, .col 4 1, .col 0 1],
+     [.row 2 3, .col 4 2],
+     [.row 2 0, .col 0 2]]),
+  (100663316, [[.row 3 1, .row 3 0, .row 1 2, .row 1 0, .row 2 1, .col 2 3, .col 2 1, .col 1 3, .col 1 2, .col 0 3, .col 0 2, .col 0 1],
+     [.row 1 2, .row 2 1, .col 2 1, .col 1 2],
+     [.row 3 2, .row 3 0, .row 2 0, .col 2 3, .col 0 3, .col 0 2],
+     [.shift, .row 3 1, .col 4 3, .col 1 3],
+     [.shift, .row 3 0, .col 4 3, .col 0 3],
+     [.shift, .row 3 2, .col 4 3, .col 2 3],
+     [.row 3 1, .col 1 3],
+     [.row 1 2, .row 1 0, .col 2 1, .col 0 1]]),
+  (100680724, [[.row 3 2, .row 3 0, .row 2 0, .col 2 3, .col 0 3, .col 0 2],
+     [.row 3 2, .row 3 1, .row 2 1, .col 2 3, .col 1 3, .col 1 2],
+     [.shift, .row 3 0, .row 0 1, .col 4 3, .col 1 3, .col 1 0, .col 0 3],
+     [.shift, .row 3 2, .row 0 1, .col 4 3, .col 2 3, .col 1 0],
+     [.row 3 0, .row 2 1, .col 1 2, .col 0 3],
+     [.row 2 0, .col 0 2],
+     [.shift, .row 3 1, .row 2 1, .row 0 1, .col 4 3, .col 1 3, .col 1 2, .col 1 0],
+     [.row 3 1, .col 1 3],
+     [.shift, .row 2 1, .row 0 1, .col 4 3, .col 1 2, .col 1 0]])]
+
+def paths : List (ℕ × ℕ × Script) := [
+  (100663296, 100663296, []),
+  (1090519040, 1090519040, []),
+  (1107296256, 1107296256, []),
+  (1124073472, 1124073472, []),
+  (1375731712, 1124073472, [.shift]),
+  (1392508928, 1107296256, [.shift]),
+  (1627389952, 1627389952, []),
+  (2181038080, 1090519040, [.col 3 4, .col 4 3, .rev, .shift]),
+  (2248146944, 1627389952, [.col 4 3, .col 3 4, .col 4 3, .rev]),
+  (2466250752, 1124073472, [.col 4 3, .col 3 4, .shift, .rev]),
+  (2499805184, 1124073472, [.col 3 4, .rev, .shift, .rev]),
+  (2516582400, 1627389952, [.col 4 3, .col 3 4, .shift, .rev]),
+  (2751463424, 1124073472, [.rev, .shift]),
+  (2785017856, 1107296256, [.col 4 3, .rev, .shift]),
+  (3053453312, 3053453312, []),
+  (3254779904, 1124073472, [.col 4 3, .col 3 4, .col 4 3, .rev]),
+  (3271557120, 1090519040, [.col 4 3, .rev, .shift, .rev]),
+  (1107296260, 1107296260, []),
+  (1375731716, 1375731716, []),
+  (1627389956, 1627389956, []),
+  (2751463428, 1375731716, [.col 0 3, .rev]),
+  (3254779908, 1375731716, [.col 0 3, .col 0 4, .col 4 3, .col 3 4, .col 4 3, .row 3 0, .rev, .shift]),
+  (1627392004, 1627392004, []),
+  (1090519045, 1090519045, []),
+  (1124073477, 1375731716, [.shift]),
+  (1392508933, 1107296260, [.shift]),
+  (2785017861, 2785017861, []),
+  (3271557125, 1090519045, [.col 0 3, .col 4 3, .rev, .shift, .rev]),
+  (1627389960, 1627389960, []),
+  (1107296268, 2785017861, [.col 4 3, .shift, .rev]),
+  (1392508940, 2785017861, [.col 0 3, .col 4 3, .rev]),
+  (1627389964, 1627389964, []),
+  (2785017868, 1107296260, [.col 0 3, .col 4 3, .rev, .shift]),
+  (100663312, 1627389952, [.col 3 0, .col 0 3, .col 4 3, .col 3 4, .col 4 3, .row 0 3, .row 3 0]),
+  (2248146960, 1627389960, [.col 4 3, .col 3 4, .col 4 3, .rev]),
+  (2516582416, 1627389960, [.col 4 3, .col 3 4, .shift, .rev]),
+  (2785017872, 1627389964, [.col 3 0, .col 0 3, .col 0 4, .col 4 3, .col 3 4, .col 4 0, .row 3 0, .row 0 3, .row 3 0]),
+  (3053453328, 1627389964, [.col 0 3, .col 0 4, .col 4 3, .col 3 4, .col 4 0, .row 3 0, .row 0 3]),
+  (100679696, 1627389956, [.col 0 1, .col 3 1, .col 1 3, .col 4 3, .col 3 4, .col 4 0, .col 4 3, .row 1 0, .row 0 1, .row 1 3, .row 3 1, .shift]),
+  (2248163344, 1627392004, [.col 0 1, .col 0 4, .col 1 0, .col 1 4, .col 4 3, .col 3 4, .col 4 1, .row 1 0, .row 0 1, .row 1 3, .shift, .rev]),
+  (2516598800, 1627392004, [.col 0 1, .col 0 4, .col 1 0, .col 1 4, .col 4 3, .col 3 4, .row 1 0, .row 0 1, .shift, .rev]),
+  (2785034256, 1627392004, [.col 0 1, .col 0 4, .col 1 0, .col 1 4, .col 4 3, .col 3 4, .col 4 0, .row 1 0, .row 0 1, .row 0 3, .shift, .rev]),
+  (3053469712, 1627392004, [.col 0 1, .col 1 3, .col 4 3, .col 3 4, .col 4 0, .col 4 1, .col 4 3, .row 1 0, .row 0 1, .row 0 3, .row 3 1, .row 1 3, .shift]),
+  (109068304, 1627392004, [.col 0 1, .col 0 4, .col 1 0, .col 1 4, .col 3 2, .col 2 3, .col 4 3, .col 3 4, .col 4 1, .row 1 0, .row 0 1, .row 1 2, .row 2 3, .row 3 2, .shift, .rev]),
+  (100696080, 1627389960, [.col 3 1, .col 1 3, .col 4 3, .col 3 4, .col 4 3, .row 1 3, .row 3 1, .rev]),
+  (100712464, 1627389964, [.col 1 0, .col 0 1, .col 3 1, .col 1 3, .col 4 3, .col 3 4, .col 4 0, .col 4 3, .row 1 0, .row 0 1, .row 1 0, .row 1 3, .row 3 1]),
+  (100663313, 1627389952, [.col 3 0, .col 0 3, .col 4 3, .col 3 0, .col 3 4, .col 4 0, .col 4 3, .row 0 3, .row 3 0]),
+  (1107296273, 1627389956, [.col 0 3, .col 3 4, .col 4 0, .col 4 3, .row 3 0, .row 0 3, .shift]),
+  (1392508945, 1627389956, [.col 0 3, .col 3 4, .col 4 0, .col 4 3, .row 3 0, .row 0 3]),
+  (100680721, 1627389956, [.col 0 1, .col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .col 4 0, .col 4 1, .col 4 3, .row 1 0, .row 0 1, .row 1 3, .row 3 1, .shift]),
+  (109593617, 1627392004, [.col 0 1, .col 1 0, .col 1 2, .col 1 3, .col 1 4, .col 3 2, .col 2 3, .col 4 3, .col 3 2, .col 3 4, .col 4 1, .row 1 0, .row 0 1, .row 2 1, .row 1 2, .row 3 2, .row 2 3, .row 3 2, .shift]),
+  (100698129, 1627389960, [.col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .col 4 1, .col 4 3, .row 1 3, .row 3 1, .rev]),
+  (1107331089, 1627392004, [.col 3 0, .col 0 3, .col 4 3, .col 3 0, .col 3 4, .col 4 3, .row 3 0, .row 0 3, .row 3 0]),
+  (1392543761, 1627392004, [.col 0 3, .col 3 4, .col 4 0, .col 4 3, .row 3 0, .row 0 3]),
+  (100715537, 1627389964, [.col 1 0, .col 0 1, .col 0 3, .col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .col 4 0, .col 4 3, .row 1 0, .row 0 1, .row 1 3, .row 3 0, .row 3 1]),
+  (100663316, 100663316, []),
+  (1107296276, 2785017861, [.col 0 3, .col 0 4, .col 4 3, .col 3 4, .row 3 0, .rev, .shift, .rev]),
+  (100680724, 100680724, []),
+  (100663317, 100663316, [.shift]),
+  (1392508949, 2785017861, [.col 0 3, .col 0 4, .col 4 3, .col 3 4, .row 3 0, .rev, .shift]),
+  (100679701, 100680724, [.col 4 3]),
+  (100663360, 1107296256, [.col 3 0, .col 0 3, .col 4 3, .row 0 3, .row 3 0]),
+  (2248147008, 1627389956, [.col 0 4, .col 4 3, .col 3 4, .col 4 3, .rev]),
+  (2516582464, 1627389964, [.col 0 4, .col 4 3, .col 3 4, .shift, .rev]),
+  (2785017920, 1627389956, [.col 0 4, .col 4 3, .col 3 4, .col 4 0, .col 4 3, .row 0 3, .rev]),
+  (3053453376, 1627389964, [.col 0 4, .col 4 3, .col 3 4, .col 4 0, .row 0 3, .shift, .rev]),
+  (100696128, 1627389956, [.col 0 4, .col 3 1, .col 1 3, .col 4 3, .col 3 4, .col 4 3, .row 1 3, .row 3 1, .rev]),
+  (100699200, 100680724, [.col 1 0, .col 0 1, .col 0 3, .col 1 3, .col 1 4, .row 0 1, .row 1 0, .rev, .shift]),
+  (100700224, 1627389964, [.col 0 4, .col 3 1, .col 1 3, .col 4 3, .col 3 4, .row 1 3, .row 3 1, .shift, .rev]),
+  (100663364, 1107296256, [.col 3 0, .col 0 3, .col 4 0, .col 4 3, .row 0 3, .row 3 0]),
+  (2181038148, 1090519045, [.col 0 3, .col 0 4, .col 3 4, .col 4 3, .rev, .shift]),
+  (2785017924, 2785017861, [.col 3 4, .shift]),
+  (100697156, 100680724, [.col 1 0, .col 0 1, .col 0 3, .col 1 0, .col 1 4, .row 1 0, .row 0 1, .row 1 0, .rev]),
+  (100698180, 1627389956, [.col 0 3, .col 0 4, .col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .col 4 1, .col 4 3, .row 1 3, .row 3 1, .rev]),
+  (100702532, 1627389964, [.col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .row 3 1, .row 1 3, .row 3 1, .rev, .shift, .rev]),
+  (100663376, 1107296256, [.col 3 0, .col 0 3, .col 4 3, .row 0 3, .row 3 0, .shift]),
+  (2248147024, 1627389964, [.col 0 4, .col 4 3, .col 3 4, .col 4 3, .rev]),
+  (2516582480, 1627389956, [.col 0 4, .col 4 3, .col 3 4, .shift, .rev]),
+  (2785017936, 1627389956, [.col 0 4, .col 4 3, .col 3 4, .col 4 0, .row 0 3, .shift, .rev]),
+  (3053453392, 1627389964, [.col 4 3, .col 3 4, .col 4 0, .row 0 3, .rev, .shift]),
+  (100696144, 1627389964, [.col 0 4, .col 3 1, .col 1 3, .col 4 3, .col 3 4, .col 4 3, .row 1 3, .row 3 1, .rev]),
+  (100700240, 1627389956, [.col 0 4, .col 3 1, .col 1 3, .col 4 3, .col 3 4, .row 1 3, .row 3 1, .shift, .rev]),
+  (100703312, 100680724, [.col 1 0, .col 0 1, .col 0 4, .row 0 1, .row 1 0, .rev, .shift, .rev]),
+  (100663381, 1107296256, [.col 3 0, .col 0 3, .col 4 0, .col 4 3, .row 0 3, .row 3 0, .shift]),
+  (2466250837, 1375731716, [.col 0 3, .col 4 3, .col 3 4, .row 3 0, .rev, .shift, .rev]),
+  (2499805269, 1375731716, [.col 0 3, .col 0 4, .col 3 4, .shift, .rev]),
+  (100698197, 1627389964, [.col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .col 4 1, .col 4 3, .row 1 3, .row 3 1, .rev, .shift]),
+  (100701525, 100680724, [.col 1 0, .col 0 1, .col 0 3, .col 0 4, .col 1 0, .row 1 0, .row 0 1, .row 1 0, .shift, .rev]),
+  (100702549, 1627389956, [.col 0 3, .col 0 4, .col 3 1, .col 1 3, .col 4 3, .col 3 1, .col 3 4, .row 3 1, .row 1 3, .row 3 1, .shift, .rev]),
+  (100663424, 1627389952, [.col 3 0, .col 0 3, .col 4 3, .col 3 4, .col 4 3, .row 0 3, .row 3 0, .rev]),
+  (100663428, 100663316, [.row 3 0, .rev]),
+  (100663432, 1627389952, [.col 3 0, .col 0 3, .col 4 3, .col 3 0, .col 3 4, .col 4 0, .col 4 3, .row 0 3, .row 3 0, .rev]),
+  (1107296392, 1627389956, [.col 0 4, .col 3 4, .col 4 0, .row 3 0, .row 0 3, .rev, .shift]),
+  (1392509064, 1627389964, [.col 4 0, .col 0 4, .col 3 0, .col 4 0, .row 3 0, .row 0 3, .row 3 0, .rev]),
+  (100663436, 100663316, [.row 3 0, .rev, .shift]),
+  (100663440, 1627389952, [.col 3 0, .col 0 3, .col 4 3, .col 3 4, .row 0 3, .row 3 0, .shift, .rev]),
+  (100663445, 100663316, [.col 0 3, .col 0 4, .shift, .rev]),
+  (100663449, 1627389952, [.col 3 0, .col 0 3, .col 4 3, .col 3 0, .col 3 4, .row 3 0, .row 0 3, .row 3 0, .shift, .rev]),
+  (1107296409, 1627389964, [.col 4 0, .col 0 4, .col 3 0, .col 4 0, .col 4 3, .row 3 0, .row 0 3, .row 3 0, .shift, .rev]),
+  (1392509081, 1627389956, [.col 0 3, .col 3 4, .col 4 0, .row 3 0, .row 0 3, .rev, .shift, .rev]),
+  (100663452, 100663316, [.col 0 4, .rev, .shift, .rev]),
+  (100663488, 1107296256, [.col 3 0, .col 0 3, .col 3 4, .col 4 3, .row 0 3, .row 3 0, .rev, .shift]),
+  (100663500, 1107296256, [.col 3 0, .col 0 3, .col 4 0, .col 4 3, .row 0 3, .row 3 0, .rev, .shift, .rev]),
+  (100663504, 3053453312, [.col 3 0, .col 0 3, .row 0 3, .row 3 0, .rev]),
+  (100663517, 3053453312, [.col 3 0, .col 0 3, .col 4 0, .row 0 3, .row 3 0, .rev])]
+
+def valid (p : Pair) : Bool := p.1 != 0 && p.2 != 0 && p.1 != p.2
+def index (p : Pair) := p.1 + 32*p.2
+
+def minimal (ops : List Script) (p : Pair) : Bool :=
+  ops.all fun s => decide (index p ≤ index (actPair s p))
+
+def candidates : List (ℕ × Pair) :=
+  roots.flatMap fun r =>
+    (((pairs 32).filter valid).filter (minimal r.2)).map fun p => (r.1,p)
+
+def covers (k : ℕ) : Bool :=
+  paths.any fun e => k == e.1 && (roots.any fun r => r.1 == e.2.1) && sends k e.2.1 e.2.2
+
+def fixed (r : ℕ × List Script) : Bool := r.2.all fun s => sends r.1 r.1 s
+
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 8192
+
+
+theorem shape_count : roots.length = 16 := by decide +kernel
+theorem cover : catalog.all covers := by decide +kernel
+theorem stab : roots.all fixed := by decide +kernel
+theorem count : candidates.length = 861 := by decide +kernel
+
+end OrbitData425
