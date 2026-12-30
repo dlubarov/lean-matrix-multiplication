@@ -150,3 +150,27 @@ import Binary425Exact
 /-- info: 'CrossRows425.detect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms CrossRows425.detect
+
+/-- info: 'Elimination425.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Elimination425.nonzero
+
+/-- info: 'Elimination425.different' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Elimination425.different
+
+/-- info: 'Elimination425.simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Elimination425.simple
+
+/-- info: 'EqualRows425.collision' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms EqualRows425.collision
+
+/-- info: 'EqualRows425.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms EqualRows425.distinct
+
+/-- info: 'EqualRows425.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms EqualRows425.two

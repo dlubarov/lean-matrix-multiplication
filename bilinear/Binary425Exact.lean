@@ -1,6 +1,8 @@
 import Binary425Exact.Bounds
 import Binary425Exact.CommonPlane
 import Binary425Exact.CrossRows
+import Binary425Exact.Elimination
+import Binary425Exact.EqualRows
 import Binary425Exact.FirstProduct
 import Binary425Exact.LastDimension
 import Binary425Exact.Minimal
