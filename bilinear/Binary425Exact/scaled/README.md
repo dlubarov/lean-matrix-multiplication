@@ -152,6 +152,36 @@ and [MovePencils.lean](../MovePencils.lean) extend these to bases
 and transport the multiplication slices, multiplier and targets.
 This yields the prescribed first three columns used in [generate.py](generate.py).
 
+### Coverage by 105 shapes
+
+[Coverage425.covered](../Coverage.lean) proves that a minimal solution
+occurs in [Catalog425.catalog](../Catalog.lean). The kernel verifies
+that the list has length 105 and has no duplicates. Its elements fit
+in four bytes, with the bottom row most significant. [Packing.lean](../Packing.lean)
+proves that decoding recovers the original shape.
+
+* [ShapeOrbit.lean](../ShapeOrbit.lean) keeps the two required images
+  and the 32 products together while changing bases. [Shears.lean](../Shears.lean)
+  changes one row or column at a time. A shear between upper rows
+  also changes an anchored column to restore the first three columns.
+* [MinimumShape.lean](../MinimumShape.lean) chooses the smallest bottom
+  pair, comparing the first digit with zero last. It then minimizes
+  total upper row weight, penalizing a nonzero linear coefficient, and
+  sorts the upper rows with zeros last. [RowReduction.lean](../RowReduction.lean)
+  proves that any single row can be compared with its sum with another
+  row, clearing the linear coefficients again when necessary.
+* [TargetBits.lean](../TargetBits.lean) reads each image equation in
+  five bits. For each bottom pair the Lean enumeration first chooses
+  the last two entries of each degree-one preimage of $\beta,t\beta$.
+  The same choices must work for all three upper rows modulo
+  $\langle\beta,t\beta\rangle$. Only then does it form ordered triples
+  and apply the row comparisons. This order avoids enumerating all the
+  subspaces in [generate.py](generate.py).
+
+[Coverage425.exclude_scaled](../Coverage.lean) now requires the product
+test only for this list. The external computation continues with the
+930 ordered pairs of independent five-vectors for each shape.
+
 ## Generating the finite lists
 
 Run [replay.sh](replay.sh) from this directory or the parent. It rebuilds

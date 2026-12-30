@@ -22,6 +22,10 @@ roots=(
   Binary425Exact.integer_of_binary
   FiniteReduction425.rank_eq_33_iff
   FiniteReduction425.exact_ranks
+  Catalog425.count
+  Catalog425.distinct
+  Coverage425.rank_eq_33_iff
+  Coverage425.exact_ranks
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

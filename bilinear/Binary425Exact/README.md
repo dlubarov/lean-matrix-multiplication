@@ -94,26 +94,27 @@ their count.
 `NoSmallThirteen` and `NoDirectFourteen`, every such clean formula
 forces a scaled copy on the list enlarged by all nonzero lifts.
 The proof covers the full [dimension-21 argument](circuits.md#lean-proof).
-[FiniteReduction425.rank_eq_33_iff](FiniteReduction.lean) now replaces
-that scaled case with a finite search. Given the three projection
-exclusions, binary rank 33 is equivalent to `Shapes425.Excluded`.
-[FiniteReduction425.exact_ranks](FiniteReduction.lean) gives both
-ranks equal to 33 under **four finite hypotheses**.
+[FiniteReduction425](FiniteReduction.lean) replaces the scaled case
+with a finite search over eight binary cubics. [Coverage425](Coverage.lean)
+then proves it suffices to use a [list of 105 shapes](Catalog.lean).
+With the three projection exclusions, `Coverage425.rank_eq_33_iff` makes
+binary rank 33 equivalent to `Coverage425.Excluded`.
+`Coverage425.exact_ranks` gives both ranks equal to 33 under **four
+finite hypotheses**.
 
 | Hypothesis | What remains to exclude |
 | --- | --- |
 | `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
-| `Shapes425.Excluded` | A successful list of 32 lifts for an admissible [cubic shape](Shapes.lean) and two independent binary five-vectors |
+| `Coverage425.Excluded` | A successful list of 32 lifts for one of the 105 shapes and two independent binary five-vectors |
 
 The first three hypotheses concern the [projection test](#an-exact-test-for-32).
-The fourth uses the [scaled-copy reduction](scaled/README.md#lean-reduction).
-Lean proves the reduction all the way to eight unknown cubic entries
-and two binary vectors. The external search reduces these possibilities
-further by symmetry. Checking the four hypotheses still requires the
-finite computations and the arguments that their reductions cover every
-case. The external replays do not supply Lean proofs.
+For the fourth, Lean verifies the [scaled-copy reduction](scaled/README.md#lean-reduction)
+and computes the catalog with kernel reduction. Each shape has 930
+ordered pairs of independent five-vectors. The product tests for those
+97,650 cases and the three projection exclusions still rely on external
+computations and their mathematical coverage arguments.
 
 ## Verification by step
 
@@ -144,7 +145,9 @@ case. The external replays do not supply Lean proofs.
 | Squaring the colon condition and obtaining a linear coefficient vector | [Squares.lean](Squares.lean), [Ratios.lean](Ratios.lean), [Normalize.lean](Normalize.lean), [Multiplier.lean](Multiplier.lean) | Lean kernel |
 | Cubic matrix and three prescribed columns after a binary change of basis | [Cubics.lean](Cubics.lean), [ThreeTargets.lean](ThreeTargets.lean), [OuterBases.lean](OuterBases.lean), [MovePencils.lean](MovePencils.lean) | Lean kernel |
 | Passage to the finite cubic problem | [Shapes.lean](Shapes.lean), [FiniteReduction425.exclude_scaled](FiniteReduction.lean) | Lean kernel |
-| `Shapes425.Excluded` | [Scaled search](scaled/README.md) | Exhaustive enumeration |
+| Basis changes, minimization and row inequalities | [ShapeOrbit.lean](ShapeOrbit.lean), [Shears.lean](Shears.lean), [MinimumShape.lean](MinimumShape.lean), [RowReduction.lean](RowReduction.lean) | Lean kernel |
+| Bit encoding, tests for both required images and coverage by 105 shapes | [Packing.lean](Packing.lean), [TargetBits.lean](TargetBits.lean), [Catalog.lean](Catalog.lean), [Coverage.lean](Coverage.lean) | Lean kernel |
+| `Coverage425.Excluded` | [Scaled search](scaled/README.md) starting at the product tests | Exhaustive enumeration |
 | Transfer of relations on the residual line and the common right factor contradiction | [ResidualLine.lean](ResidualLine.lean) | Lean kernel |
 | Without a scaled copy on the lifts, the second product has dimension 21 and the residual has binary rank at least three | [Encoding.lean](Encoding.lean), [Small425.reduction](Small.lean) | Lean kernel, conditional |
 | A linear generator with both coefficient words in the first product and supported on the rank-two positions | [PolynomialLine.lean](PolynomialLine.lean), [CubicWords425.generator](CubicWords.lean) | Lean kernel, conditional |
@@ -154,7 +157,7 @@ case. The external replays do not supply Lean proofs.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the four hypotheses above | [FiniteReduction425.exact_ranks](FiniteReduction.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the four hypotheses above | [Coverage425.exact_ranks](Coverage.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 

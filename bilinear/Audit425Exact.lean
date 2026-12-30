@@ -594,3 +594,107 @@ import Binary425Exact
 /-- info: 'FiniteReduction425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FiniteReduction425.exact_ranks
+
+/-- info: 'ShapeOrbit425.start' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ShapeOrbit425.start
+
+/-- info: 'ShapeOrbit425.Possible.data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ShapeOrbit425.Possible.data
+
+/-- info: 'Shears425.column' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shears425.column
+
+/-- info: 'Shears425.beta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shears425.beta
+
+/-- info: 'Shears425.bottom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shears425.bottom
+
+/-- info: 'Shears425.top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shears425.top
+
+/-- info: 'MinimumShape425.bottom_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimumShape425.bottom_order
+
+/-- info: 'MinimumShape425.optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimumShape425.optimal
+
+/-- info: 'MinimumShape425.sorted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimumShape425.sorted
+
+/-- info: 'RowReduction425.clean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms RowReduction425.clean
+
+/-- info: 'RowReduction425.against_bottom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms RowReduction425.against_bottom
+
+/-- info: 'RowReduction425.against_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms RowReduction425.against_top
+
+/-- info: 'Catalog425.count' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms Catalog425.count
+
+/-- info: 'Catalog425.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Catalog425.distinct
+
+/-- info: 'Catalog425.mem_catalog' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Catalog425.mem_catalog
+
+/-- info: 'Packing425.digit_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Packing425.digit_add
+
+/-- info: 'Packing425.decode_key' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Packing425.decode_key
+
+/-- info: 'FiniteReduction425.no_success' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FiniteReduction425.no_success
+
+/-- info: 'TargetBits425.bits_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TargetBits425.bits_add
+
+/-- info: 'TargetBits425.bits_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TargetBits425.bits_mul
+
+/-- info: 'TargetBits425.witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TargetBits425.witness
+
+/-- info: 'Coverage425.covered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Coverage425.covered
+
+/-- info: 'Coverage425.exclude_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Coverage425.exclude_scaled
+
+/-- info: 'Coverage425.necessary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Coverage425.necessary
+
+/-- info: 'Coverage425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Coverage425.rank_eq_33_iff
+
+/-- info: 'Coverage425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Coverage425.exact_ranks

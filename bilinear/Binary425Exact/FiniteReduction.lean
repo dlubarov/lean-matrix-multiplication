@@ -46,8 +46,8 @@ theorem exclude_scaled (exclude : Excluded) : Reduction425.NoScaled := by
   rw [← e]
   exact fit P Q (basis_fits m j)
 
-theorem necessary (eq : Binary425Exact.rank F = 33) : Excluded := by
-  intro S c d _ _ _ _
+theorem no_success (eq : Binary425Exact.rank F = 33) (S : Shape) (c d : X5) :
+    ¬ success S c d := by
   rintro ⟨x,y,u,v,span,_⟩
   obtain ⟨p,basis⟩ := Projection425.basis_of_spans x y u v span
   have valid : Binary425Exact.HasFormula F 32 :=
@@ -55,6 +55,9 @@ theorem necessary (eq : Binary425Exact.rank F = 33) : Excluded := by
       Projection425.extend_basis _ _ _ basis⟩
   have le := Binary425Exact.rank_le valid
   omega
+
+theorem necessary (eq : Binary425Exact.rank F = 33) : Excluded :=
+  fun S c d _ _ _ _ => no_success eq S c d
 
 theorem rank_eq_33_iff (eight : Projection425.NoEight)
     (seven : Projection425.NoSmallThirteen) (six : Projection425.NoDirectFourteen) :
