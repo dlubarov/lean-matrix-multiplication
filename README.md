@@ -56,9 +56,11 @@ the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lea
 and the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean).
 With the three projection exclusions, Lean now rules out the entire
 [925-product system](bilinear/Binary425Exact/scaled/README.md#the-exceptional-925-products),
-including the last-column extensions. The [theorem giving both exact ranks](bilinear/Binary425Exact/Exceptional.lean)
+including the last-column extensions. Lean also excludes 20 of the 24 other
+systems by [thirteen independent restrictions](bilinear/Binary425Exact/scaled/README.md#thirteen-independent-restrictions).
+The [theorem giving both exact ranks](bilinear/Binary425Exact/Support.lean)
 still depends on [four finite hypotheses](bilinear/Binary425Exact/#what-lean-proves)
-covering the three projection exclusions and the 24 other systems.
+covering the three projection exclusions and four remaining systems.
 
 ## Why 42 products cannot suffice
 

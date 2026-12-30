@@ -75,7 +75,11 @@
     "LineLast425.exclude",
     "Exceptional425.fifth",
     "Exceptional425.rank_eq_33_iff",
-    "Exceptional425.exact_ranks"
+    "Exceptional425.exact_ranks",
+    "SupportRank425.rank",
+    "Support425.excluded",
+    "Support425.rank_eq_33_iff",
+    "Support425.exact_ranks"
   ],
   "pp_options": {
     "explicit": false,

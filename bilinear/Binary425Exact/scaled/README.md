@@ -291,9 +291,77 @@ solution preserves completeness and the weight of a cut at a fixed node.
 for 24 systems with the [fifth-column reduction](#the-exceptional-925-products)
 for the first system. [Exceptional425.fifth](../Exceptional.lean)
 eliminates that first system under the three projection exclusions.
-Checking the concrete permutations in [action.hpp](action.hpp) against
-the symmetry hypotheses and verifying branch coverage for the 24
-ordinary systems remain external.
+[Support425.ordinary_iff](../Support.lean) reduces the other 24
+systems to four. For these four, verification of the concrete symmetries
+in [action.hpp](action.hpp) and branch coverage remains external.
+
+## Thirteen independent restrictions
+
+For 20 of the 24 ordinary systems there is a short alternative to following
+the recursive search. Let $W$ be a complete space. A product is active
+if its defect belongs to $W$. Completeness implies that the span of
+the active products contains every output with zero defect.
+
+For a linear form $L$ on the full product space let its support be the
+indices in the product list where $L$ takes value one. If $L$ is nonzero
+on some output with zero defect, its support must contain an active
+index. Otherwise $L$ vanishes on the entire active span.
+
+Choose thirteen linear forms on defects. For **each of the 8,191 nonempty
+sums**, check that its support contains the support of some such $L$.
+The sum must take value one on an active defect, so it cannot vanish on
+$W$. Thus the thirteen restrictions to $W$ are linearly independent.
+This contradicts $\dim W=12$. [SupportRank425.rank](../SupportRank.lean)
+proves the general criterion. It applies before any of the three
+projection exclusions are assumed.
+
+[SupportData.lean](../SupportData.lean) numbers the entries of $P,Q,R$
+and the output from 0 through 79 in row order. A mask has one bit per
+product. Lean checks all 80 entry masks against the enumerated products.
+Each obstruction records a list of entries, its XOR mask and a matrix unit
+on which the output part is one. In systems 5 and 7 the chosen defect forms
+include sums of entries, checked by [SupportMixed.lean](../SupportMixed.lean).
+The other eighteen use individual entries.
+
+[SupportBits425.sound](../SupportBits.lean) checks all sums in parallel.
+Each product supplies an 8,192-bit column marking the subsets of the
+thirteen forms that sum to one at that product. Intersecting the columns
+of a support gives exactly the sums that contain it. The union over all
+obstructions must cover every position except possibly the empty subset.
+Lean checks that the column indices recover the support masks and proves
+that this calculation implies the original recursive test.
+
+The case files contain the full certificates. The choice of forms and the process of finding obstructions
+play no part in the proof.
+
+Number the 25 systems from zero in the order of
+[Separators425.residual](../Separators.lean). System 0 is exceptional.
+[Support425.split](../Support.lean) checks the partition of the other
+24 into systems 1–4 with 375 products in total and the following 20 with
+1,512 products. The external replay still tests all 25.
+
+| System and certificate | Products | Output obstructions |
+| --- | ---: | ---: |
+| [5](../SupportCase5.lean) | 97 | 470 |
+| [6](../SupportCase6.lean) | 66 | 274 |
+| [7](../SupportCase7.lean) | 98 | 593 |
+| [8](../SupportCase8.lean) | 78 | 552 |
+| [9](../SupportCase9.lean) | 71 | 362 |
+| [10](../SupportCase10.lean) | 54 | 60 |
+| [11](../SupportCase11.lean) | 62 | 200 |
+| [12](../SupportCase12.lean) | 78 | 132 |
+| [13](../SupportCase13.lean) | 77 | 347 |
+| [14](../SupportCase14.lean) | 67 | 398 |
+| [15](../SupportCase15.lean) | 48 | 39 |
+| [16](../SupportCase16.lean) | 78 | 242 |
+| [17](../SupportCase17.lean) | 51 | 21 |
+| [18](../SupportCase18.lean) | 49 | 67 |
+| [19](../SupportCase19.lean) | 78 | 632 |
+| [20](../SupportCase20.lean) | 99 | 55 |
+| [21](../SupportCase21.lean) | 68 | 291 |
+| [22](../SupportCase22.lean) | 113 | 534 |
+| [23](../SupportCase23.lean) | 67 | 164 |
+| [24](../SupportCase24.lean) | 113 | 411 |
 
 ## Generating the finite lists
 
@@ -639,6 +707,7 @@ This finishes the finite part of the exclusion. It is a computational
 proof with replayable source. Lean verifies the reduction to 25
 systems, the product lists, the recursive criterion with symmetry
 pruning and the reduction to four projected cases. Under the three
-projection exclusions, Lean eliminates all four. The ordinary
-searches still run outside Lean. The extension replay is retained
-as an independent check.
+projection exclusions, Lean eliminates all four. It also excludes
+20 ordinary systems by [independent restrictions](#thirteen-independent-restrictions).
+Four ordinary searches remain external. The other replays are retained
+as independent checks.

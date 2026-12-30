@@ -23,7 +23,7 @@ pairs of scalar linear forms. It proves $32 \le R_{\mathbb F_2} \le R_{\mathbb Z
 and reduces equality at 33 over $\mathbb F_2$ to the nonexistence of a
 particular 12-dimensional subspace. The [second product bounds](Binary425Exact/growth.md)
 and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
-[Exceptional425.exact_ranks](Binary425Exact/Exceptional.lean)
+[Support425.exact_ranks](Binary425Exact/Support.lean)
 under [four finite hypotheses](Binary425Exact/#what-lean-proves).
 Lean verifies the [scaled-copy reduction](Binary425Exact/scaled/README.md#lean-reduction)
 to 25 systems, enumerates the 2,812 products across those systems and
@@ -33,7 +33,9 @@ and checks that [four representatives suffice](Binary425Exact/FortyOrbit.lean).
 With the projection exclusions, [two cases have too few triples](Binary425Exact/FortyTriples.lean).
 The [zero-kernel proof](Binary425Exact/FortyZero.lean) and
 [one-dimensional kernel proof](Binary425Exact/LineMinimum.lean) eliminate
-the other two. The 24 ordinary searches and three projection exclusions remain external.
+the other two. [Independent restrictions](Binary425Exact/scaled/README.md#thirteen-independent-restrictions)
+exclude another 20 systems unconditionally. The three projection exclusions
+and four ordinary systems still rely on external searches.
 
 ```sh
 lake build Binary425Exact                 # Lean proofs for this product

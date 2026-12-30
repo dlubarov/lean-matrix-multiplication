@@ -1566,3 +1566,159 @@ import Binary425Exact
 /-- info: 'Exceptional425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Exceptional425.exact_ranks
+
+/-- info: 'SupportRank425.independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportRank425.independent
+
+/-- info: 'SupportRank425.rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportRank425.rank
+
+/-- info: 'SupportData425.extract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportData425.extract
+
+/-- info: 'SupportData425.meaning' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportData425.meaning
+
+/-- info: 'SupportData425.bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportData425.bound
+
+/-- info: 'SupportMixed425.factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportMixed425.factor
+
+/-- info: 'SupportMixed425.bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportMixed425.bound
+
+/-- info: 'Support425.Case5.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case5.lower
+
+/-- info: 'Support425.Case6.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case6.lower
+
+/-- info: 'Support425.Case7.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case7.lower
+
+/-- info: 'Support425.Case8.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case8.lower
+
+/-- info: 'Support425.Case9.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case9.lower
+
+/-- info: 'Support425.Case10.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case10.lower
+
+/-- info: 'Support425.Case11.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case11.lower
+
+/-- info: 'Support425.Case12.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case12.lower
+
+/-- info: 'Support425.Case13.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case13.lower
+
+/-- info: 'Support425.Case14.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case14.lower
+
+/-- info: 'Support425.Case15.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case15.lower
+
+/-- info: 'Support425.Case16.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case16.lower
+
+/-- info: 'Support425.Case17.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case17.lower
+
+/-- info: 'Support425.Case18.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case18.lower
+
+/-- info: 'Support425.Case19.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case19.lower
+
+/-- info: 'Support425.Case20.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case20.lower
+
+/-- info: 'Support425.Case21.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case21.lower
+
+/-- info: 'Support425.Case22.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case22.lower
+
+/-- info: 'Support425.Case23.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case23.lower
+
+/-- info: 'Support425.Case24.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.Case24.lower
+
+/-- info: 'Support425.split' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Support425.split
+
+/-- info: 'Support425.count' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Support425.count
+
+/-- info: 'Support425.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.lower
+
+/-- info: 'Support425.excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.excluded
+
+/-- info: 'Support425.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.ordinary_iff
+
+/-- info: 'Support425.cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.cuts_iff
+
+/-- info: 'Support425.rank_eq_33_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.rank_eq_33_iff
+
+/-- info: 'Support425.exact_ranks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Support425.exact_ranks
+
+/-- info: 'SupportBits425.full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportBits425.full
+
+/-- info: 'SupportBits425.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportBits425.nonempty
+
+/-- info: 'SupportBits425.hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportBits425.hit
+
+/-- info: 'SupportBits425.sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SupportBits425.sound
