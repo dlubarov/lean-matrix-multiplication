@@ -134,3 +134,19 @@ import Binary425Exact
 /-- info: 'Minimal425.rank_eq_33_iff_no_clean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Minimal425.rank_eq_33_iff_no_clean
+
+/-- info: 'CrossRows425.chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.chart
+
+/-- info: 'CrossRows425.four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.four
+
+/-- info: 'CrossRows425.read' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.read
+
+/-- info: 'CrossRows425.detect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CrossRows425.detect
