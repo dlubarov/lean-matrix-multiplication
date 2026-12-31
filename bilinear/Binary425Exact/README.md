@@ -149,7 +149,8 @@ checks the shorter lists independently.
 | Each rank-two count is at least $d-4$ at length 32 | `Projection425.matrix_multiplication` | Lean kernel |
 | Small joint dimension forces independent triangles | `Projection425.extract` | Lean kernel |
 | At least $20-h$ terms have rank two simultaneously on both inputs | `Projection425.simultaneous` | Lean kernel |
-| `NoEight` | [triangles.cpp](proof/triangles.cpp) | Exhaustive enumeration |
+| Eight crosses reduced to 1,109 four-rectangle cases | [Rectangles.lean](Rectangles.lean), [RectangleSpan.lean](RectangleSpan.lean), [PlaneSeeds.lean](PlaneSeeds.lean) | Lean kernel |
+| `NoEight` | [triangles.cpp](proof/triangles.cpp) | Independent exhaustive enumeration |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
 | `NoDirectFourteen` | [Direct sum search](direct/README.md) | Exhaustive enumeration |
 | `NoOverlapFifteen` (optional) | [Overlap search](overlap/README.md) | Exhaustive enumeration |
@@ -368,6 +369,50 @@ the span of their own matches, since that span is contained in $E$.
 In particular $h\le12$ would yield eight triangles satisfying exactly
 `IndependentCrosses` in Lean. The first search rules this out. The argument
 up to $h\ge13$ works at any formula length.
+
+### A smaller Lean reduction for eight crosses
+
+[Rectangles425.noEight_iff](Rectangles.lean) removes the matching choices.
+Remember just the two planes spanned by each triangle. Their tensor product
+is a four-dimensional rectangle. A functional is *private* to one rectangle
+if it vanishes on every other rectangle and its two-by-two matrix on
+that rectangle is invertible.
+
+Independent crosses give private functionals by extending dual coordinates
+from the quotient. Conversely each private functional lets us change the
+basis of its own right plane so its matrix has zeros on the diagonal
+and ones off the diagonal. These choices restore the matchings and give
+independent crosses.
+
+[RectangleSpan.lean](RectangleSpan.lean) checks existence of a private
+functional by a span test. The other rectangles must contain no whole
+row or column of this one in their combined span. There are three rows
+and three columns. To certify failure it suffices to write the two
+generators of one of the six lines as sums of other corners.
+
+[PlanePairs.lean](PlanePairs.lean) encodes the 35 left and 155 right planes.
+[PlaneActions.lean](PlaneActions.lean) checks the coordinate changes by
+testing their linearity on basis expansions and their kernels.
+[PlaneCover.lean](PlaneCover.lean) first reduces each side under maps fixing
+the chosen prefix. After pairing the representatives it checks a second
+change of coordinates, allowing the rectangles to be reordered.
+[PlaneBlock.lean](PlaneBlock.lean) checks the sums for rejected cases.
+[The certificates](Planes/) give the following coverage counts.
+
+| Rectangles chosen | Representatives checked | Rejected by the span test | Retained |
+| ---: | ---: | ---: | ---: |
+| 1 | 1 | 0 | 1 |
+| 2 | 8 | 2 | 6 |
+| 3 | 104 | 58 | 46 |
+| 4 | 3,654 | 2,545 | 1,109 |
+
+[PlanePairs425.cover](PlaneSeeds.lean) applies to any four marked indices
+of an eight-rectangle family. The marking allows invariant conditions on
+the whole family to be carried through the reduction. The theorem
+`PlanePairs425.seeds_iff` makes `NoEight` equivalent to the impossibility
+of extending the retained representatives to eight rectangles. The original
+external enumeration below works directly with triangles and also supplies
+the seven-triangle inputs.
 
 ### How the enumeration covers the cases
 

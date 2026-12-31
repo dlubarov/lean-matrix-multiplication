@@ -99,6 +99,12 @@ roots=(
   Ordinary425.ordinary
   Ordinary425.systems
   Ordinary425.exact_ranks
+  Rectangles425.noEight_iff
+  Rectangles425.good_iff
+  PlanePairs425.noEight_iff
+  PlanePairs425.transport
+  PlanePairs425.cover
+  PlanePairs425.seeds_iff
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean
