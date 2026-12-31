@@ -33,6 +33,7 @@ import Binary425Exact.NextProduct
 import Binary425Exact.OrbitReduction
 import Binary425Exact.Ordinary
 import Binary425Exact.Packing
+import Binary425Exact.PlaneLow
 import Binary425Exact.PlaneRemaining
 import Binary425Exact.PlaneSeeds
 import Binary425Exact.PolynomialLine
@@ -65,6 +66,7 @@ import Binary425Exact.Upper425
 exclusions. Lean checks the 24 ordinary cubic systems unconditionally and
 the exceptional system under the same three projection hypotheses.
 `PlanePairs425.seeds_iff` reduces the first projection hypothesis to
-1,109 four-rectangle extension problems. `PlanePairs425.remaining_iff`
-removes another 364 of them.
+1,109 four-rectangle extension problems. `PlanePairs425.low_iff`
+reduces this list to 265 by excluding 364 representatives of dimension
+sixteen and 480 of dimension fifteen.
 -/

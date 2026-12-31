@@ -14,10 +14,10 @@ noncomputable section
 namespace PlanePairs425
 open Module Projection425 Rectangles425
 
-def basisCheck (s : List Code) (extras : List ℕ) (w : ℕ) :=
+def generate (bits : ℕ) (s : List Code) (extras : List ℕ) (w : ℕ) :=
   let rows := s.flatMap raw ++ extras
-  extras.length == 4 && (List.range 20).all fun j =>
-    reduce rows (field 20 w j) == 2^j
+  (List.range 20).all fun j =>
+    reduce rows (field bits w j) == 2^j
 
 theorem matrix_unit (i : Fin 4) (j : Fin 5) :
     matrix (2^(5*i.val+j.val)) = Matrix.single i j (1 : F) := by
@@ -27,9 +27,9 @@ theorem matrix_unit (i : Fin 4) (j : Fin 5) :
       (if i = k ∧ j = l then (1:F) else 0) by decide +kernel) i k j l |>.trans
     (by simp [Matrix.single_apply])
 
-theorem basis_bound {s : List Code} (h : ∀ p ∈ s, Legal p) {extras : List ℕ} {w : ℕ}
-    (c : basisCheck s extras w = true) : 16 ≤ rank s := by
-  simp only [basisCheck,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.mem_range] at c
+theorem span_bound {bits : ℕ} {s : List Code} (h : ∀ p ∈ s, Legal p) {extras : List ℕ} {w : ℕ}
+    (c : generate bits s extras w = true) : 20 ≤ rank s + extras.length := by
+  simp only [generate,beq_iff_eq,List.all_eq_true,List.mem_range] at c
   let U := Submodule.span F (matrix '' {a | a ∈ extras})
   let T := spanOf s ⊔ U
   have mem : ∀ a ∈ s.flatMap raw ++ extras, matrix a ∈ T := by
@@ -40,7 +40,7 @@ theorem basis_bound {s : List Code} (h : ∀ p ∈ s, Legal p) {extras : List �
         (Submodule.subset_span ⟨_,⟨p,b,rfl⟩,mem_raw (h _ b) e⟩)
     exact Submodule.mem_sup_right (Submodule.subset_span ⟨a,m,rfl⟩)
   have units (i : Fin 4) (j : Fin 5) : Matrix.single i j (1 : F) ∈ T := by
-    rw [← matrix_unit,← c.2 (5*i.val+j.val) (by omega)]
+    rw [← matrix_unit,← c (5*i.val+j.val) (by omega)]
     exact reduce_mem mem _
   have all : T = ⊤ := by
     apply top_unique
@@ -50,19 +50,28 @@ theorem basis_bound {s : List Code} (h : ∀ p ∈ s, Legal p) {extras : List �
     rw [expand]
     exact Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ =>
       T.smul_mem _ (units i j)
-  have bound : finrank F U ≤ 4 := by
-    let L : Fin 4 → Z := fun i => matrix (extras.get (i.cast c.1.symm))
+  have bound : finrank F U ≤ extras.length := by
+    let L : Fin extras.length → Z := fun i => matrix (extras.get i)
     have up : U ≤ Submodule.span F (Set.range L) := by
       apply Submodule.span_mono
       rintro _ ⟨a,m,rfl⟩
       obtain ⟨j,e⟩ := List.mem_iff_get.mp m
-      exact ⟨j.cast c.1,by simpa [L] using congrArg matrix e⟩
+      exact ⟨j,congrArg matrix e⟩
     have k := (Submodule.finrank_mono up).trans (finrank_range_le_card (R:=F) L)
     simpa using k
   have d := Submodule.finrank_sup_add_finrank_inf_eq (spanOf s) U
   change finrank F T + _ = _ at d
   rw [all,finrank_top,show finrank F Z = 20 by simp [Z,finrank_matrix]] at d
   unfold rank
+  omega
+
+def basisCheck (s : List Code) (extras : List ℕ) (w : ℕ) :=
+  extras.length == 4 && generate 20 s extras w
+
+theorem basis_bound {s : List Code} (h : ∀ p ∈ s, Legal p) {extras : List ℕ} {w : ℕ}
+    (c : basisCheck s extras w = true) : 16 ≤ rank s := by
+  rw [basisCheck,Bool.and_eq_true,beq_iff_eq] at c
+  have := span_bound h c.2
   omega
 
 theorem legal_of_possible {s : List Code} (h : Possible s) : ∀ p ∈ s, Legal p := by

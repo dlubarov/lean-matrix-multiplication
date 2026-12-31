@@ -150,6 +150,7 @@ checks the shorter lists independently.
 | Small joint dimension forces independent triangles | `Projection425.extract` | Lean kernel |
 | At least $20-h$ terms have rank two simultaneously on both inputs | `Projection425.simultaneous` | Lean kernel |
 | Eight crosses reduced to 1,109 four-rectangle cases | [Rectangles.lean](Rectangles.lean), [RectangleSpan.lean](RectangleSpan.lean), [PlaneSeeds.lean](PlaneSeeds.lean) | Lean kernel |
+| Exclusion of 480 representatives of span dimension 15 | [PlaneParity.lean](PlaneParity.lean), [PlaneTest.lean](PlaneTest.lean), [PlaneLow.lean](PlaneLow.lean) | Lean kernel |
 | Exclusion of 364 representatives of span dimension 16 | [PlaneFull.lean](PlaneFull.lean), [PlaneGate.lean](PlaneGate.lean), [PlaneRemaining.lean](PlaneRemaining.lean) | Lean kernel |
 | `NoEight` | [triangles.cpp](proof/triangles.cpp) | Independent exhaustive enumeration |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
@@ -436,6 +437,28 @@ For the [other three](Planes/FullLast.lean), force one additional choice
 and, if needed, a second. Two explicit subset sums then certify a row or
 column obstruction. [PlanePairs425.remaining_iff](PlaneRemaining.lean)
 reduces `NoEight` to the **745 remaining representatives**.
+
+### Four rectangles spanning fifteen dimensions
+
+The four private functionals now span a subspace of codimension one
+in the five-dimensional annihilator. Membership is given by a single
+parity equation on the coefficients. [PlaneParity.lean](PlaneParity.lean)
+proves that one of the 32 equations suffices, including the zero
+equation so that the supplied list of forms need not be independent.
+
+For each equation, [PlaneTest.lean](PlaneTest.lean) checks a nonzero
+combination and three further combinations satisfying that equation.
+A rectangle where the first combination is invertible must exist.
+On this rectangle each of the other three must vanish or agree with
+the first. For **474 representatives** these conditions alone leave
+no candidate for any equation.
+
+The remaining **six representatives** have 55 patterns between them
+that need [branching](PlaneBranches.lean). At each node Lean checks
+that the list includes every possible choice, then checks a child
+for every entry. The leaves give explicit row or column obstructions.
+[PlanePairs425.low_iff](PlaneLow.lean) reduces `NoEight` to the
+**265 remaining representatives**.
 
 ### How the enumeration covers the cases
 

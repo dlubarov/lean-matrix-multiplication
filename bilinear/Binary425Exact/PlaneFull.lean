@@ -116,20 +116,27 @@ theorem dimension : finrank F (spanOf s).dualAnnihilator + rank s = 20 := by
   rw [add_comm,rank,Subspace.finrank_add_finrank_dualAnnihilator_eq]
   simp [Z,finrank_matrix]
 
-theorem basis_mem (hi : 16 ≤ rank s) (ψ : Dual F Z) (h : Vanishes s ψ) :
-    ∃ c : Fin 4 → F, ∑ i, c i • (v.φ i).val = ψ := by
-  let L := Submodule.span F (Set.range fun i => (v.φ i).val)
-  have low : L ≤ (spanOf s).dualAnnihilator := by
-    apply Submodule.span_le.mpr
-    rintro _ ⟨i,rfl⟩
-    exact (v.φ i).property
-  have dim : finrank F L = 4 := by
-    unfold L
-    rw [finrank_span_eq_card v.independent,Fintype.card_fin]
+def core := Submodule.span F (Set.range fun i => (v.φ i).val)
+
+theorem core_le : v.core ≤ (spanOf s).dualAnnihilator := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨i,rfl⟩
+  exact (v.φ i).property
+
+theorem core_dim : finrank F v.core = 4 := by
+  unfold core
+  rw [finrank_span_eq_card v.independent,Fintype.card_fin]
+
+theorem mem_core (hi : 16 ≤ rank s) {ψ : Dual F Z} (h : Vanishes s ψ) : ψ ∈ v.core := by
   have d := dimension (s := s)
-  have eq : L = (spanOf s).dualAnnihilator :=
-    Submodule.eq_of_le_of_finrank_le low (by omega)
-  exact (Submodule.mem_span_range_iff_exists_fun F).mp (show ψ ∈ L by rw [eq]; exact dual_mem.mpr h)
+  have dim := v.core_dim
+  have eq : v.core = (spanOf s).dualAnnihilator :=
+    Submodule.eq_of_le_of_finrank_le v.core_le (by omega)
+  exact eq.symm ▸ dual_mem.mpr h
+
+theorem basis_mem (ψ : Dual F Z) (h : ψ ∈ v.core) :
+    ∃ c : Fin 4 → F, ∑ i, c i • (v.φ i).val = ψ :=
+  (Submodule.mem_span_range_iff_exists_fun F).mp h
 
 theorem evaluate (c : Fin 4 → F) (i : Fin 4) {z} (m : z ∈ corners (decode (v.p i))) :
     (∑ j, c j • (v.φ j).val) z = c i * (v.φ i).val z := by
@@ -139,10 +146,10 @@ theorem evaluate (c : Fin 4 → F) (i : Fin 4) {z} (m : z ∈ corners (decode (v
     simp [zero_on (v.rest j i (Ne.symm e)) m]
   simp
 
-theorem restriction (hi : 16 ≤ rank s) (ψ : Dual F Z) (h : Vanishes s ψ) (i : Fin 4) :
+theorem restriction (ψ : Dual F Z) (h : ψ ∈ v.core) (i : Fin 4) :
     ZeroOn ψ (decode (v.p i)) ∨
       values (decode (v.p i)) ψ = values (decode (v.p i)) (v.φ i).val := by
-  obtain ⟨c,rfl⟩ := v.basis_mem hi ψ h
+  obtain ⟨c,rfl⟩ := v.basis_mem ψ h
   let b := decode (v.p i)
   have a := v.evaluate c i (z := outer b.x b.u) (by simp [corners,b])
   have d := v.evaluate c i (z := outer b.x b.v) (by simp [corners,b])
@@ -153,13 +160,13 @@ theorem restriction (hi : 16 ≤ rank s) (ψ : Dual F Z) (h : Vanishes s ψ) (i 
   · left; simp only [ZeroOn,a,d,e,f,z,zero_mul,and_self]
   right; simp only [values,a,d,e,f,z,one_mul]
 
-theorem detected (hi : 16 ≤ rank s) (ψ : Dual F Z) (h : Vanishes s ψ) (ne : ψ ≠ 0) :
+theorem detected (ψ : Dual F Z) (h : ψ ∈ v.core) (ne : ψ ≠ 0) :
     ∃ i, values (decode (v.p i)) ψ = values (decode (v.p i)) (v.φ i).val := by
-  obtain ⟨c,rfl⟩ := v.basis_mem hi ψ h
+  obtain ⟨c,rfl⟩ := v.basis_mem ψ h
   obtain ⟨i,hc⟩ : ∃ i, c i ≠ 0 := by
     by_contra! k
     exact ne (by simp [k])
-  rcases v.restriction hi _ h i with g|g
+  rcases v.restriction _ h i with g|g
   · obtain ⟨z,m,w⟩ := nonzero_corner (v.own i)
     have a := zero_on g m
     rw [v.evaluate c i m,w,mul_one] at a

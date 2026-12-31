@@ -55,42 +55,42 @@ def viable (k : Hint) :=
 
 def allowed (p : Code) : Bool := validSide 16 p.1 && validSide 32 p.2
 
-def checkHint (s : List Code) (k : Hint) (xs : List Code) :=
-  let l := indices k.main
-  form l (matrix (2^k.position)) == 1 &&
-  clears s l && k.others.all (fun b => clears s (indices b)) &&
+def checkCore (k : Hint) (xs : List Code) :=
+  form (indices k.main) (matrix (2^k.position)) == 1 &&
   xs.all allowed && (viable k &&& locations xs) == viable k
+
+def checkHint (s : List Code) (k : Hint) (xs : List Code) :=
+  clears s (indices k.main) && k.others.all (fun b => clears s (indices b)) &&
+  checkCore k xs
 
 namespace Extra
 variable {s : List Code} (v : Extra s)
 
-theorem passes (hi : 16 ≤ rank s) (i : Fin 4) (a : Mask)
+theorem passes (i : Fin 4) (a : Mask)
     (d : read (location (v.p i)) a = values (decode (v.p i)) (v.φ i).val)
-    {l : List ℕ} (m : ∀ b ∈ l, Vanishes s (form (indices b))) :
+    {l : List ℕ} (m : ∀ b ∈ l, form (indices b) ∈ v.core) :
     (rejects a l).testBit (location (v.p i)) = false := by
   induction l with
   | nil => simp [rejects]
   | cons b l ih =>
-    have z := v.restriction hi _ (m b List.mem_cons_self) i
+    have z := v.restriction _ (m b List.mem_cons_self) i
     rw [rejects,Nat.testBit_or,ih (fun q e => m q (List.mem_cons_of_mem _ e)),Bool.or_false]
     apply excluded_bit
     rw [read_masks (v.legal i),d,zero_values]
     exact z
 
-theorem hit (hi : 16 ≤ rank s) {k : Hint} {xs : List Code}
-    (test : checkHint s k xs = true) : ∃ i, v.p i ∈ xs := by
-  simp only [checkHint,Bool.and_eq_true,List.all_eq_true,beq_iff_eq] at test
-  obtain ⟨⟨⟨⟨nz,z⟩,others⟩,legal⟩,eq⟩ := test
-  have h : ∀ p ∈ s, Legal p := by
-    obtain ⟨t,w,mem⟩ := v.possible
-    exact legal_of_possible ⟨t,w,fun p a => mem p (List.mem_append_left _ a)⟩
+theorem hit_core {k : Hint} {xs : List Code}
+    (main : form (indices k.main) ∈ v.core)
+    (mem : ∀ b ∈ k.others, form (indices b) ∈ v.core)
+    (test : checkCore k xs = true) : ∃ i, v.p i ∈ xs := by
+  simp only [checkCore,Bool.and_eq_true,List.all_eq_true,beq_iff_eq] at test
+  obtain ⟨⟨nz,legal⟩,eq⟩ := test
   have ne : form (indices k.main) ≠ 0 := by
     intro e
     simp [e] at nz
-  obtain ⟨i,e⟩ := v.detected hi _ (clears_sound h z) ne
+  obtain ⟨i,e⟩ := v.detected _ main ne
   have g := (read_masks (v.legal i) _).trans e
-  have m := v.passes hi i _ g (l := k.others)
-    (fun b mb => clears_sound h (others b mb))
+  have m := v.passes i _ g mem
   have det : (determinant (masks (indices k.main))).testBit (location (v.p i)) = true :=
     (det_bit ..).mpr (by rw [g]; exact v.own i)
   have a : (viable k).testBit (location (v.p i)) = true := by
@@ -102,6 +102,17 @@ theorem hit (hi : 16 ≤ rank s) {k : Hint} {xs : List Code}
     have q := legal p u
     rwa [allowed,Bool.and_eq_true,← valid_iff,← valid_iff] at q
   simpa only [Nat.testBit_and,a,Bool.true_and] using loc
+
+theorem hit (hi : 16 ≤ rank s) {k : Hint} {xs : List Code}
+    (test : checkHint s k xs = true) : ∃ i, v.p i ∈ xs := by
+  simp only [checkHint,Bool.and_eq_true,List.all_eq_true] at test
+  refine v.hit_core ?_ ?_ test.2
+  all_goals
+    have h : ∀ p ∈ s, Legal p := by
+      obtain ⟨t,w,mem⟩ := v.possible
+      exact legal_of_possible ⟨t,w,fun p a => mem p (List.mem_append_left _ a)⟩
+  · exact v.mem_core hi (clears_sound h test.1.1)
+  exact fun b mb => v.mem_core hi (clears_sound h (test.1.2 b mb))
 
 end Extra
 
