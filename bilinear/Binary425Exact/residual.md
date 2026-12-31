@@ -107,7 +107,8 @@ to $R_j\ne0$ shows that a list consisting of any basis has $\delta>0$.
 ## The Lean argument
 
 The formalization follows the four-extra version in [circuits.md](circuits.md).
-It uses the three required finite exclusions. The optional overlap
+It uses [the eight-cross theorem](NoEight.lean) and the [two remaining
+projection hypotheses](README.md#what-lean-proves). The optional overlap
 search supplies the stronger five-extra assumption used above.
 
 * [Minimal.lean](Minimal.lean) exchanges a basis product with any

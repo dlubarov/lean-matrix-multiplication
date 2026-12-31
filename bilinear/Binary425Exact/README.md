@@ -78,7 +78,7 @@ formula on pairs of matrix units. More generally, `rank_mono` transfers
 the binary lower bound to any commutative ring with a unital homomorphism
 to $\mathbb F_2$.
 
-The precise remaining condition is [`rank_eq_33_iff`](Bounds.lean).
+The first equivalence is [`rank_eq_33_iff`](Bounds.lean).
 The binary rank equals 33 exactly when there is **no complete space of
 dimension 12** in the [test below](#an-exact-test-for-32). This equivalence
 is unconditional. The paper and searches supply the nonexistence argument.
@@ -90,8 +90,9 @@ every nonzero product in the span of the terms of left rank two
 itself has left rank two. Otherwise a change of product basis decreases
 their count.
 
-[Reduction425.scaled](Reduction.lean) proves that under `NoEight`,
-`NoSmallThirteen` and `NoDirectFourteen`, every such clean formula
+[Reduction425.scaled](Reduction.lean) uses three projection results.
+With [the first now proved](NoEight.lean), only `NoSmallThirteen`
+and `NoDirectFourteen` remain as hypotheses. Every such clean formula
 forces a scaled copy on the list enlarged by all nonzero lifts.
 The proof covers the full [dimension-21 argument](circuits.md#lean-proof).
 [FiniteReduction425](FiniteReduction.lean) replaces the scaled case
@@ -102,15 +103,26 @@ shape and multiplier to 861 systems. The [separating equations](Separators.lean)
 rule out 836 of them. For the remaining 25 systems Lean enumerates
 2,812 products and proves the [defect-space criterion](ProductSpan.lean).
 
-[Ordinary425.exact_ranks](Ordinary.lean) proves both ranks equal to 33
-under **three projection hypotheses**. All three concern the
-[projection test](#an-exact-test-for-32).
+[PlanePairs425.noEight](NoEight.lean) **rules out eight independent
+crosses unconditionally**. In particular, the joint span of the three
+projections has dimension $h\ge13$ in every complete space. Every
+32-term formula would have at least nine rank-two terms on each side.
 
-| Hypothesis | What remains to exclude |
+[Binary425Exact.exact_ranks](ProjectionBound.lean) proves both ranks
+equal to 33 under **two remaining projection hypotheses**.
+
+| Hypothesis | What remains to exclude in dimension 12 |
 | --- | --- |
-| `Projection425.NoEight` | Eight independent crosses modulo their joint space, as required if $h\le12$ |
 | `Projection425.NoSmallThirteen` | A complete space with $h=13$ and $d\le14$ |
 | `Projection425.NoDirectFourteen` | A complete space with $h=d=14$ |
+
+Here $d$ is the sum of the three projection dimensions. The
+[projection test](#an-exact-test-for-32) is now equivalent to a smaller
+search. By `Binary425Exact.rank_eq_32_iff_narrow`, the binary rank is
+32 exactly when **some** complete space of dimension 12 has $d\le14$.
+Since $13\le h\le d$, the two rows cover every such possibility.
+The [external searches](proof/) exclude
+both, and their formalization remains open.
 
 Lean verifies the [product lists](Products.lean) and the
 [recursive cut criterion](CutSearch.lean) with [symmetry pruning](CanonicalCuts.lean).
@@ -118,7 +130,7 @@ For the
 [925-product case](scaled/README.md#the-exceptional-925-products), Lean
 also bounds the vertical kernel, proves the two projected rank tests and
 checks the reduction to four representatives with 40, 34, 30 and 29 points.
-Under the three projection hypotheses, [at least 11 triples](scaled/README.md#at-least-eleven-triples)
+Under the two remaining projection hypotheses, [at least 11 triples](scaled/README.md#at-least-eleven-triples)
 are necessary. This rules out the last two representatives.
 The [zero-kernel proof](scaled/README.md#excluding-the-40-point-case)
 eliminates the 40-point case. In the [34-point case](scaled/README.md#excluding-the-34-point-case),
@@ -153,14 +165,16 @@ checks the shorter lists independently.
 | Exclusion of 364 representatives of span dimension 16 | [PlaneFull.lean](PlaneFull.lean), [PlaneGate.lean](PlaneGate.lean), [PlaneRemaining.lean](PlaneRemaining.lean) | Lean kernel |
 | Exclusion of 480 representatives of span dimension 15 | [PlaneParity.lean](PlaneParity.lean), [PlaneTest.lean](PlaneTest.lean), [PlaneLow.lean](PlaneLow.lean) | Lean kernel |
 | Exclusion of 221 representatives of span dimension 14 | [PlaneCodim.lean](PlaneCodim.lean), [PlaneAxes.lean](PlaneAxes.lean), [PlaneRegions.lean](PlaneRegions.lean), [PlaneShort.lean](PlaneShort.lean) | Lean kernel |
-| `NoEight` | [triangles.cpp](proof/triangles.cpp) | Independent exhaustive enumeration |
+| Exclusion of the last 44 as maximum quadruples | [PlaneMaximum.lean](PlaneMaximum.lean), [PlaneLimit.lean](PlaneLimit.lean), [PlaneGraph.lean](PlaneGraph.lean), [PlanePeak.lean](PlanePeak.lean) | Lean kernel |
+| `NoEight` | [NoEight.lean](NoEight.lean) and independent [triangle search](proof/triangles.cpp) | Lean kernel |
+| Joint dimension at least 13 and at least nine rank-two terms per side at length 32 | [ProjectionBound.lean](ProjectionBound.lean) | Lean kernel |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
 | `NoDirectFourteen` | [Direct sum search](direct/README.md) | Exhaustive enumeration |
 | `NoOverlapFifteen` (optional) | [Overlap search](overlap/README.md) | Exhaustive enumeration |
 | Lower bounds of ten, then eleven, and remaining dimension pairs at eleven | `Projection425.reduction`, `eleven`, `frontier` | Lean kernel, conditional |
 | At least five extra rank-two terms per side after picking the independent crosses | `Projection425.extras` | Lean kernel, conditional |
 | A formula may be chosen clean | [Minimal.lean](Minimal.lean) | Lean kernel |
-| At least four extra rank-two left terms using only the three required exclusions | [CrossRows.lean](CrossRows.lean), `CrossRows425.four` | Lean kernel, conditional |
+| At least four extra rank-two left terms under the two remaining hypotheses | [CrossRows.lean](CrossRows.lean), `CrossRows425.four` | Lean kernel, conditional |
 | The reduced rows are nonzero, at most three coincide, and they are distinct given the common-right-factor exclusion | [Elimination.lean](Elimination.lean), [EqualRows.lean](EqualRows.lean) | Lean kernel |
 | Binary rank bounds by restricting to a basis of columns | [CrossRank.lean](CrossRank.lean) | Lean kernel, conditional |
 | Application to the four coefficient blocks and a rank-one matrix on the lifts | [ResidualRank.lean](ResidualRank.lean), [LiftRank.lean](LiftRank.lean) | Lean kernel, conditional |
@@ -209,7 +223,7 @@ checks the shorter lists independently.
 | Splitting a relation in adapted coordinates | [TwoLabels.lean](TwoLabels.lean), [Adapted.lean](Adapted.lean) | Lean kernel |
 | A single circuit obstruction and at most one relation for a constant generator | [SingleCircuit.lean](SingleCircuit.lean), [ConstantCase.lean](ConstantCase.lean) | Lean kernel |
 | Full row rank at zero and support in dimension 21 | [Separation.lean](Separation.lean), [LastDimension.lean](LastDimension.lean), [Reduction425.fill](Reduction.lean) | Lean kernel, conditional |
-| Equality at 33 for both ranks under the three projection hypotheses | [Ordinary425.exact_ranks](Ordinary.lean) | Lean kernel, conditional |
+| Equality at 33 for both ranks under the two remaining projection hypotheses | [Binary425Exact.exact_ranks](ProjectionBound.lean) | Lean kernel, conditional |
 
 ## Reproducing the result
 
@@ -238,8 +252,10 @@ C++ and Python replays. The comparison with Lean runs in the local full command.
 
 The searches use Python 3 and a C++17 compiler with unsigned 128-bit
 integer support, such as Clang or GCC on a 64-bit platform.
-The three projection exclusions still depend on the mathematical arguments
-and the correctness of the projection searches.
+The remaining two projection exclusions depend on the mathematical
+arguments and the correctness of the projection searches. The triangle
+search independently checks `NoEight` and supplies the seven-triangle
+representatives needed for the second exclusion.
 
 To run individual steps, first change into `bilinear/Binary425Exact`.
 
@@ -370,10 +386,11 @@ the first search.
 For any subset of the chosen terms the crosses stay independent modulo
 the span of their own matches, since that span is contained in $E$.
 In particular $h\le12$ would yield eight triangles satisfying exactly
-`IndependentCrosses` in Lean. The first search rules this out. The argument
-up to $h\ge13$ works at any formula length.
+`IndependentCrosses` in Lean. [Lean rules this out](NoEight.lean).
+The [joint dimension bound](ProjectionBound.lean) applies at any
+formula length.
 
-### A smaller Lean reduction for eight crosses
+### A Lean proof excluding eight crosses
 
 [Rectangles425.noEight_iff](Rectangles.lean) removes the matching choices.
 Remember just the two planes spanned by each triangle. Their tensor product
@@ -481,6 +498,37 @@ the last six, Lean checks 178 branching proofs. Each branch uses
 the intersection of the masks of all its selections.
 [PlanePairs425.short_iff](PlaneShort.lean) reduces `NoEight` to
 **44 of the original 1,109 representatives**.
+
+### The last 44 representatives
+
+Among all choices of four rectangles in the hypothetical family of
+eight, mark one whose corners span as many dimensions as possible.
+[PlaneMaximum.lean](PlaneMaximum.lean) proves that every change of
+coordinates used by the covering argument preserves this condition.
+The earlier exclusions leave 44 possibilities for the marked quadruple,
+of dimension 12 or 13.
+
+For each quadruple, [PlaneFrame.lean](PlaneFrame.lean) certifies a
+basis for its annihilator. A new rectangle must pass the six row and
+column tests. Also, replacing any marked rectangle by the new one
+cannot increase the dimension. [PlaneJump.lean](PlaneJump.lean)
+detects independent corners modulo each triple using linear forms.
+[PlaneLimit.lean](PlaneLimit.lean) combines these tests over all
+5,425 possible rectangles.
+
+After individual row and column obstructions, the 44 graphs have
+412 vertices in total. Each vertex represents a possible fifth
+rectangle. Two vertices can be joined unless adding both gives
+a row or column obstruction or violates the dimension bound on
+another quadruple. [PlaneGraph.lean](PlaneGraph.lean) checks every
+omitted pair and proves that a completion would yield a four-clique.
+There are 821 edges and 64 four-cliques across the graphs. Each
+clique fails an explicit row or column test.
+
+[PlanePeak.lean](PlanePeak.lean) checks these certificates and
+[NoEight.lean](NoEight.lean) concludes the proof. All certificates
+are part of the Lean source. To check this result separately, run
+`lake build Binary425Exact.NoEight` from the repository root.
 
 ### How the enumeration covers the cases
 

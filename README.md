@@ -54,16 +54,20 @@ the remaining 12-dimensional space to exclude. Lean proves the
 [dimension-21 argument](bilinear/Binary425Exact/circuits.md#lean-proof),
 the [reduction to 25 cubic systems](bilinear/Binary425Exact/scaled/README.md#lean-reduction),
 and the [recursive test with symmetry pruning](bilinear/Binary425Exact/CanonicalCuts.lean).
-With the three projection exclusions, Lean now rules out the entire
+With the two remaining projection hypotheses, Lean rules out the entire
 [925-product system](bilinear/Binary425Exact/scaled/README.md#the-exceptional-925-products),
 including the last-column extensions. Lean excludes **all 24 ordinary
 systems unconditionally**. The last two use [recursive support certificates](bilinear/Binary425Exact/scaled/README.md#closing-the-two-supports)
 on lists of 90 and 92 products. An [independent replay](bilinear/Binary425Exact/scaled/README.md#replaying-the-two-short-lists)
 checks both lists without symmetry pruning.
 
-[Ordinary425.exact_ranks](bilinear/Binary425Exact/Ordinary.lean) proves
-both ranks equal to 33 assuming only the [three projection exclusions](bilinear/Binary425Exact/#what-lean-proves).
-These exclusions still rely on mathematical arguments and external computations.
+Lean now [rules out eight independent crosses](bilinear/Binary425Exact/NoEight.lean).
+The three projections of any complete space must therefore span at least
+13 dimensions. [Binary425Exact.exact_ranks](bilinear/Binary425Exact/ProjectionBound.lean)
+proves both ranks equal to 33 assuming only [two projection exclusions](bilinear/Binary425Exact/#what-lean-proves).
+Equivalently, the binary rank is 32 exactly when a complete space of
+dimension 12 exists whose three projection dimensions sum to at most 14.
+The draft excludes these cases by external computation.
 
 ## Why 42 products cannot suffice
 

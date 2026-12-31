@@ -10,7 +10,8 @@ six-label calculation below are optional.
 
 [Reduction425.fill](Reduction.lean) formalizes the support conclusion.
 The proof uses [the binary residual rank bound](residual.md#the-lean-argument)
-and the three required projection exclusions. It needs neither the
+and three projection results. [One is now a theorem](NoEight.lean),
+leaving [two hypotheses](README.md#what-lean-proves). It needs neither the
 overlap search nor the optional independent check below.
 
 * [Labels.lean](Labels.lean) separates the right sums of disjoint

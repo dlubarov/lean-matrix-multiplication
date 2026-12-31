@@ -30,6 +30,7 @@ import Binary425Exact.MinimumShape
 import Binary425Exact.Moments
 import Binary425Exact.Multiplier
 import Binary425Exact.NextProduct
+import Binary425Exact.NoEight
 import Binary425Exact.OrbitReduction
 import Binary425Exact.Ordinary
 import Binary425Exact.Packing
@@ -41,6 +42,7 @@ import Binary425Exact.PolynomialLine
 import Binary425Exact.ProductCounts
 import Binary425Exact.ProductSpan
 import Binary425Exact.Projection
+import Binary425Exact.ProjectionBound
 import Binary425Exact.Reduction
 import Binary425Exact.ResidualLine
 import Binary425Exact.ResidualRank
@@ -63,11 +65,11 @@ import Binary425Exact.Upper425
 `Binary425.matrix_multiplication` gives a lower bound of 32 over the two-element field.
 `Binary425Exact.integer_bounds` puts both ranks between 32 and 33, and
 `Binary425Exact.rank_eq_33_iff` identifies the remaining condition over the binary field.
-`Ordinary425.exact_ranks` proves both equalities at 33 under three projection
-exclusions. Lean checks the 24 ordinary cubic systems unconditionally and
-the exceptional system under the same three projection hypotheses.
-`PlanePairs425.seeds_iff` reduces the first projection hypothesis to
-1,109 four-rectangle extension problems. `PlanePairs425.short_iff`
-reduces this list to 44 by excluding 364 representatives of dimension
-sixteen, 480 of dimension fifteen and 221 of dimension fourteen.
+`PlanePairs425.noEight` excludes eight independent crosses.
+`Projection425.projection_bounds` gives joint dimension at least 13.
+`Binary425Exact.rank_eq_32_iff_narrow` restricts the remaining search to
+complete spaces of dimension 12 with sum of projection dimensions at most 14.
+`Binary425Exact.exact_ranks` proves both equalities at 33 under the
+two remaining projection exclusions. Lean checks the 24 ordinary cubic
+systems unconditionally and the exceptional system under those two hypotheses.
 -/

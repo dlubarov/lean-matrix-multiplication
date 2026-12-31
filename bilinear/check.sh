@@ -124,6 +124,21 @@ roots=(
   PlanePairs425.pairTest_sound
   PlanePairs425.exclude_fourteen
   PlanePairs425.short_iff
+  PlanePairs425.rank_send
+  PlanePairs425.chosen_peak
+  PlanePairs425.gain_sound
+  PlanePairs425.Frame.check_sound
+  PlanePairs425.Screen.sound
+  PlanePairs425.cliques_cover
+  PlanePairs425.PeakTest.sound
+  PlanePairs425.excluded_maxima
+  PlanePairs425.noEight
+  Projection425.noEight
+  Projection425.projection_bounds
+  Projection425.nine
+  Binary425Exact.exact_ranks
+  Binary425Exact.rank_eq_33_iff_projections
+  Binary425Exact.rank_eq_32_iff_narrow
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

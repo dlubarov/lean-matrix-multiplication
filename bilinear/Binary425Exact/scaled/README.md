@@ -290,7 +290,7 @@ solution preserves completeness and the weight of a cut at a fixed node.
 [FinalSearch.lean](../FinalSearch.lean) combines the recursive criterion
 for 24 systems with the [fifth-column reduction](#the-exceptional-925-products)
 for the first system. [Exceptional425.fifth](../Exceptional.lean)
-eliminates that first system under the three projection exclusions.
+eliminates that first system under the two remaining projection hypotheses.
 [Support425.ordinary_iff](../Support.lean) reduces the other 24 systems
 to four. [ForcedSupport425.ordinary_iff](../ForcedSupport.lean) eliminates
 two more. For the last two, the full search uses the symmetries in
@@ -671,7 +671,7 @@ requires no claim about the order of the full symmetry group.
 Call the 16 points with three nonzero label coordinates *triples*.
 There are 16, 12, 10 and 9 available in the four rows of the table.
 [FortyTriples425.eleven](../FortyTriples.lean) shows that a basis must
-use **at least 11** under the three projection exclusions. Thus the
+use **at least 11** under the two remaining projection hypotheses. Thus the
 last two cases disappear, and the second can omit at most one triple.
 
 Here is the dimension argument. Write $P$ for projection to four
@@ -700,7 +700,7 @@ tests the original larger set of cases independently.
 ### Excluding the 40-point case
 
 [FortyZero425.exclude](../FortyZero.lean) gives a separate proof under
-the same three projection exclusions. It disposes of the entire first
+the same two remaining projection hypotheses. It disposes of the entire first
 row of the extension search below.
 
 Think of the 12 coordinate labels as vertices in three colours.
@@ -832,8 +832,8 @@ for each. The figures below count repetitions.
 This finishes the finite part of the exclusion. It is a computational
 proof with replayable source. Lean verifies the reduction to 25
 systems, the product lists, the recursive criterion with symmetry
-pruning and the reduction to four projected cases. Under the three
-projection exclusions, Lean eliminates all four. It also excludes
+pruning and the reduction to four projected cases. Under the two remaining
+projection hypotheses, Lean eliminates all four. It also excludes
 20 ordinary systems by [independent restrictions](#thirteen-independent-restrictions)
 and two more by [forced supports](#forced-supports). It closes the final
 two by [recursive support proofs](#closing-the-two-supports).
