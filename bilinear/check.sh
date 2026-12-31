@@ -118,6 +118,12 @@ roots=(
   PlanePairs425.branchCheck_sound
   PlanePairs425.exclude_fifteen
   PlanePairs425.low_iff
+  PlanePairs425.Extra.equations
+  PlanePairs425.Extra.active
+  PlanePairs425.follow_sound
+  PlanePairs425.pairTest_sound
+  PlanePairs425.exclude_fourteen
+  PlanePairs425.short_iff
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

@@ -150,8 +150,9 @@ checks the shorter lists independently.
 | Small joint dimension forces independent triangles | `Projection425.extract` | Lean kernel |
 | At least $20-h$ terms have rank two simultaneously on both inputs | `Projection425.simultaneous` | Lean kernel |
 | Eight crosses reduced to 1,109 four-rectangle cases | [Rectangles.lean](Rectangles.lean), [RectangleSpan.lean](RectangleSpan.lean), [PlaneSeeds.lean](PlaneSeeds.lean) | Lean kernel |
-| Exclusion of 480 representatives of span dimension 15 | [PlaneParity.lean](PlaneParity.lean), [PlaneTest.lean](PlaneTest.lean), [PlaneLow.lean](PlaneLow.lean) | Lean kernel |
 | Exclusion of 364 representatives of span dimension 16 | [PlaneFull.lean](PlaneFull.lean), [PlaneGate.lean](PlaneGate.lean), [PlaneRemaining.lean](PlaneRemaining.lean) | Lean kernel |
+| Exclusion of 480 representatives of span dimension 15 | [PlaneParity.lean](PlaneParity.lean), [PlaneTest.lean](PlaneTest.lean), [PlaneLow.lean](PlaneLow.lean) | Lean kernel |
+| Exclusion of 221 representatives of span dimension 14 | [PlaneCodim.lean](PlaneCodim.lean), [PlaneAxes.lean](PlaneAxes.lean), [PlaneRegions.lean](PlaneRegions.lean), [PlaneShort.lean](PlaneShort.lean) | Lean kernel |
 | `NoEight` | [triangles.cpp](proof/triangles.cpp) | Independent exhaustive enumeration |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
 | `NoDirectFourteen` | [Direct sum search](direct/README.md) | Exhaustive enumeration |
@@ -459,6 +460,27 @@ that the list includes every possible choice, then checks a child
 for every entry. The leaves give explicit row or column obstructions.
 [PlanePairs425.low_iff](PlaneLow.lean) reduces `NoEight` to the
 **265 remaining representatives**.
+
+### Four rectangles spanning fourteen dimensions
+
+Two equations suffice for the six-dimensional annihilator. More
+generally, [PlaneCodim.lean](PlaneCodim.lean) embeds the quotient by
+the private subspace into the space of equation values. Six supplied
+forms give 64 possibilities for each equation.
+
+[PlaneAxes.lean](PlaneAxes.lean) represents all 4,096 ordered pairs
+by bits in one integer. Each selection of four combinations has a
+mask of pairs for which they all belong to the private subspace.
+An exclusion for that selection rules out the entire mask at once.
+[PlaneRegions.lean](PlaneRegions.lean) checks that the masks cover
+all pairs, including zero and repeated equations.
+
+For 200 representatives the selections suffice on their own.
+Another 15 also use an initial list of impossible extensions. For
+the last six, Lean checks 178 branching proofs. Each branch uses
+the intersection of the masks of all its selections.
+[PlanePairs425.short_iff](PlaneShort.lean) reduces `NoEight` to
+**44 of the original 1,109 representatives**.
 
 ### How the enumeration covers the cases
 
