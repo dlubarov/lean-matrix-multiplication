@@ -150,6 +150,7 @@ checks the shorter lists independently.
 | Small joint dimension forces independent triangles | `Projection425.extract` | Lean kernel |
 | At least $20-h$ terms have rank two simultaneously on both inputs | `Projection425.simultaneous` | Lean kernel |
 | Eight crosses reduced to 1,109 four-rectangle cases | [Rectangles.lean](Rectangles.lean), [RectangleSpan.lean](RectangleSpan.lean), [PlaneSeeds.lean](PlaneSeeds.lean) | Lean kernel |
+| Exclusion of 364 representatives of span dimension 16 | [PlaneFull.lean](PlaneFull.lean), [PlaneGate.lean](PlaneGate.lean), [PlaneRemaining.lean](PlaneRemaining.lean) | Lean kernel |
 | `NoEight` | [triangles.cpp](proof/triangles.cpp) | Independent exhaustive enumeration |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
 | `NoDirectFourteen` | [Direct sum search](direct/README.md) | Exhaustive enumeration |
@@ -413,6 +414,28 @@ the whole family to be carried through the reduction. The theorem
 of extending the retained representatives to eight rectangles. The original
 external enumeration below works directly with triangles and also supplies
 the seven-triangle inputs.
+
+### Four rectangles spanning sixteen dimensions
+
+For 364 of the representatives, the sixteen corners are independent.
+[PlaneDimension.lean](PlaneDimension.lean) checks this by adjoining four
+matrices and expressing all twenty matrix units as sums of the resulting
+list. The space of linear functionals vanishing on the sixteen corners
+has dimension four. The four private functionals of the additional
+rectangles must be a basis of this space.
+
+Choose a nonzero functional in that space. On some additional rectangle
+it agrees with the corresponding private functional and is therefore
+invertible. Every other functional in the space must either vanish on
+that rectangle or agree with the chosen one. [PlaneFull.lean](PlaneFull.lean)
+proves this claim. [PlaneMasks.lean](PlaneMasks.lean) evaluates the four
+corner entries on all 5,425 possible rectangles in parallel.
+
+For 361 representatives [a single test](PlaneGate.lean) leaves no choice.
+For the [other three](Planes/FullLast.lean), force one additional choice
+and, if needed, a second. Two explicit subset sums then certify a row or
+column obstruction. [PlanePairs425.remaining_iff](PlaneRemaining.lean)
+reduces `NoEight` to the **745 remaining representatives**.
 
 ### How the enumeration covers the cases
 

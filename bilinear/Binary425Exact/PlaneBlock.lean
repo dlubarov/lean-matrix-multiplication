@@ -95,19 +95,19 @@ theorem reduce_mem {l : List ℕ} {S : Submodule F Z} (h : ∀ a ∈ l, matrix a
     rw [matrix_zero]
     exact S.zero_mem
 
-def blocked (s : List Code) (w : ℕ) : Bool :=
+def lineCheck (width pos : ℕ) (s : List Code) (w : ℕ) : Bool :=
   let p := unpack (w % 1048576)
   let u := edges p ((w >>> 20) % 8)
   let l := other s p
-  s.contains p && reduce l ((w >>> 23) % 4096) == u.1 && reduce l (w >>> 35) == u.2
+  s.contains p && reduce l ((w >>> 23) % (2^width)) == u.1 && reduce l (w >>> pos) == u.2
 
-theorem failure {s : List Code} {w : ℕ} (test : blocked s w = true) : ¬ Possible s := by
+theorem line_failure {width pos : ℕ} {s : List Code} {w : ℕ} (test : lineCheck width pos s w = true) : ¬ Possible s := by
   rintro ⟨t,h,m⟩
   let p := unpack (w % 1048576)
   let k := (w >>> 20) % 8
-  have b : p ∈ s ∧ reduce (other s p) ((w >>> 23) % 4096) = (edges p k).1 ∧
-      reduce (other s p) (w >>> 35) = (edges p k).2 := by
-    simpa only [blocked,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem,and_assoc] using test
+  have b : p ∈ s ∧ reduce (other s p) ((w >>> 23) % (2^width)) = (edges p k).1 ∧
+      reduce (other s p) (w >>> pos) = (edges p k).2 := by
+    simpa only [lineCheck,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem,and_assoc] using test
   obtain ⟨i,hi⟩ := m _ b.1
   have a : Legal p := hi ▸ h.1 i
   let U := Set.range (decode ∘ t) \ {decode p}
@@ -126,6 +126,11 @@ theorem failure {s : List Code} {w : ℕ} (test : blocked s w = true) : ¬ Possi
   have x := free_edges a f k
   rw [← b.2.1,← b.2.2] at x
   exact x.elim (fun n => n (reduce_mem o _)) (fun n => n (reduce_mem o _))
+
+def blocked := lineCheck 12 35
+
+theorem failure {s : List Code} {w : ℕ} (test : blocked s w = true) : ¬ Possible s :=
+  line_failure test
 
 def reject (B : Bank) (a n w : ℕ) : Bool :=
   (List.range n).all fun i => blocked (entry B (a+i)) (field 48 w i)

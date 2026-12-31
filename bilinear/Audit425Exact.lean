@@ -2594,3 +2594,127 @@ import Binary425Exact
 /-- info: 'PlanePairs425.Data.omit4_3629_failed' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs in
 #print axioms PlanePairs425.Data.omit4_3629_failed
+
+/-- info: 'PlanePairs425.basis_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.basis_bound
+
+/-- info: 'PlanePairs425.Extra.hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Extra.hit
+
+/-- info: 'PlanePairs425.quick_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.quick_sound
+
+/-- info: 'PlanePairs425.twice_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.twice_sound
+
+/-- info: 'PlanePairs425.excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.excluded
+
+/-- info: 'PlanePairs425.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.remaining_iff
+
+/-- info: 'PlanePairs425.line_failure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.line_failure
+
+/-- info: 'PlanePairs425.Extra.independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Extra.independent
+
+/-- info: 'PlanePairs425.Extra.dimension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Extra.dimension
+
+/-- info: 'PlanePairs425.Extra.restriction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Extra.restriction
+
+/-- info: 'PlanePairs425.Extra.detected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Extra.detected
+
+/-- info: 'PlanePairs425.read_masks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.read_masks
+
+/-- info: 'PlanePairs425.clears_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.clears_sound
+
+/-- info: 'PlanePairs425.tests_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.tests_sound
+
+/-- info: 'PlanePairs425.size' depends on axioms: [propext, Classical.choice] -/
+#guard_msgs in
+#print axioms PlanePairs425.size
+
+/-- info: 'PlanePairs425.rest_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.rest_of_hit
+
+/-- info: 'PlanePairs425.Data.full1_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full1_excluded
+
+/-- info: 'PlanePairs425.Data.full2_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full2_excluded
+
+/-- info: 'PlanePairs425.Data.full3_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full3_excluded
+
+/-- info: 'PlanePairs425.Data.full4_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full4_excluded
+
+/-- info: 'PlanePairs425.Data.full5_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full5_excluded
+
+/-- info: 'PlanePairs425.Data.full6_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full6_excluded
+
+/-- info: 'PlanePairs425.Data.full7_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full7_excluded
+
+/-- info: 'PlanePairs425.Data.full8_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full8_excluded
+
+/-- info: 'PlanePairs425.Data.full9_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full9_excluded
+
+/-- info: 'PlanePairs425.Data.full10_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full10_excluded
+
+/-- info: 'PlanePairs425.Data.full11_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full11_excluded
+
+/-- info: 'PlanePairs425.Data.full12_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.full12_excluded
+
+/-- info: 'PlanePairs425.Data.special1104_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.special1104_excluded
+
+/-- info: 'PlanePairs425.Data.special1107_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.special1107_excluded
+
+/-- info: 'PlanePairs425.Data.special1108_excluded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PlanePairs425.Data.special1108_excluded
