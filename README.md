@@ -67,7 +67,10 @@ The three projections of any complete space must therefore span at least
 proves both ranks equal to 33 assuming only [two projection exclusions](bilinear/Binary425Exact/#what-lean-proves).
 Equivalently, the binary rank is 32 exactly when a complete space of
 dimension 12 exists whose three projection dimensions sum to at most 14.
-The draft excludes these cases by external computation.
+[Each projection has dimension at least four](bilinear/Binary425Exact/#why-each-projection-needs-four-dimensions).
+This leaves just [three dimension patterns](bilinear/Binary425Exact/ColorCases.lean),
+$(4,4,5)$, $(4,4,6)$ and $(4,5,5)$. The spaces within these patterns
+are covered by the draft's external computations.
 
 ## Why 42 products cannot suffice
 

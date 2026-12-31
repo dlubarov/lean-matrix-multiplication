@@ -140,7 +140,19 @@
     "Projection425.nine",
     "Binary425Exact.exact_ranks",
     "Binary425Exact.rank_eq_33_iff_projections",
-    "Binary425Exact.rank_eq_32_iff_narrow"
+    "Binary425Exact.rank_eq_32_iff_narrow",
+    "Color425.View.target_lower",
+    "Color425.View.widths",
+    "Color425.diagonal",
+    "Color425.Three.impossible",
+    "Color425.View.filled",
+    "Color425.View.at_least_four",
+    "Color425.four",
+    "Color425.ExistsWith.sort",
+    "Color425.cases_iff",
+    "Binary425Exact.rank_eq_32_iff_cases",
+    "Binary425Exact.rank_eq_33_iff_cases",
+    "Binary425Exact.exact_of_cases"
   ],
   "pp_options": {
     "explicit": false,

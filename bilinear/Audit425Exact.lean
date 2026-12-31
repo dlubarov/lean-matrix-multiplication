@@ -3242,3 +3242,147 @@ import Binary425Exact
 /-- info: 'Projection425.narrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Projection425.narrow_iff
+
+/-- info: 'Color425.View.target_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.target_lower
+
+/-- info: 'Color425.View.widths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.widths
+
+/-- info: 'Color425.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.diagonal
+
+/-- info: 'Color425.Three.impossible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.impossible
+
+/-- info: 'Color425.View.filled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.filled
+
+/-- info: 'Color425.View.at_least_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.at_least_four
+
+/-- info: 'Color425.four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.four
+
+/-- info: 'Color425.ExistsWith.sort' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.ExistsWith.sort
+
+/-- info: 'Color425.cases_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.cases_iff
+
+/-- info: 'Binary425Exact.rank_eq_32_iff_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.rank_eq_32_iff_cases
+
+/-- info: 'Binary425Exact.rank_eq_33_iff_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.rank_eq_33_iff_cases
+
+/-- info: 'Binary425Exact.exact_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.exact_of_cases
+
+/-- info: 'Color425.swapped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.swapped
+
+/-- info: 'Color425.View.cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.cost
+
+/-- info: 'Color425.View.agree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.agree
+
+/-- info: 'Color425.View.zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.zero
+
+/-- info: 'Color425.View.lift_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.lift_basis
+
+/-- info: 'Color425.factors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.factors
+
+/-- info: 'Color425.View.onto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.onto
+
+/-- info: 'Color425.View.simple_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.simple_basis
+
+/-- info: 'Color425.View.at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.at_least_three
+
+/-- info: 'Color425.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.coefficients
+
+/-- info: 'Color425.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.interpolate
+
+/-- info: 'Color425.View.iso_factors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.iso_factors
+
+/-- info: 'Color425.Three.cross_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.cross_dim
+
+/-- info: 'Color425.Three.relation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.relation
+
+/-- info: 'Color425.Three.ker_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.ker_dim
+
+/-- info: 'Color425.Three.only' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.only
+
+/-- info: 'Color425.Three.enough' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.enough
+
+/-- info: 'Color425.Three.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Three.cross_zero
+
+/-- info: 'Color425.same_factors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.same_factors
+
+/-- info: 'Color425.View.single_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.View.single_mem
+
+/-- info: 'Color425.transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.transport
+
+/-- info: 'Color425.left_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.left_swap
+
+/-- info: 'Color425.right_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.right_swap
+
+/-- info: 'Color425.ExistsWith.narrow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.ExistsWith.narrow

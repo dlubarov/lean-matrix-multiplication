@@ -124,6 +124,23 @@ Since $13\le h\le d$, the two rows cover every such possibility.
 The [external searches](proof/) exclude
 both, and their formalization remains open.
 
+A stronger reduction uses the [lower bound of four on each
+projection](#why-each-projection-needs-four-dimensions). By
+[`Binary425Exact.rank_eq_32_iff_cases`](ColorCases.lean), binary rank 32
+is equivalent to the existence of a complete 12-dimensional space
+with **one of three ordered triples** of projection dimensions.
+
+| $\dim P$ | $\dim Q$ | $\dim R$ | $d$ | Possible $h$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 4 | 5 | 13 | 13 |
+| 4 | 4 | 6 | 14 | 13 or 14 |
+| 4 | 5 | 5 | 14 | 13 or 14 |
+
+[ColorSort.lean](ColorSort.lean) proves that a change of inner basis
+can put the dimensions in this order. `Binary425Exact.exact_of_cases`
+shows that excluding these three classes suffices for both rank
+equalities. The classes still contain many spaces.
+
 Lean verifies the [product lists](Products.lean) and the
 [recursive cut criterion](CutSearch.lean) with [symmetry pruning](CanonicalCuts.lean).
 For the
@@ -168,6 +185,8 @@ checks the shorter lists independently.
 | Exclusion of the last 44 as maximum quadruples | [PlaneMaximum.lean](PlaneMaximum.lean), [PlaneLimit.lean](PlaneLimit.lean), [PlaneGraph.lean](PlaneGraph.lean), [PlanePeak.lean](PlanePeak.lean) | Lean kernel |
 | `NoEight` | [NoEight.lean](NoEight.lean) and independent [triangle search](proof/triangles.cpp) | Lean kernel |
 | Joint dimension at least 13 and at least nine rank-two terms per side at length 32 | [ProjectionBound.lean](ProjectionBound.lean) | Lean kernel |
+| Every projection of a complete space of dimension 12 has dimension at least four | [ColorFour.lean](ColorFour.lean), `Color425.four` | Lean kernel |
+| Rank 32 is equivalent to existence in one of three ordered dimension classes | [ColorSort.lean](ColorSort.lean), [ColorCases.lean](ColorCases.lean) | Lean kernel |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
 | `NoDirectFourteen` | [Direct sum search](direct/README.md) | Exhaustive enumeration |
 | `NoOverlapFifteen` (optional) | [Overlap search](overlap/README.md) | Exhaustive enumeration |
@@ -571,6 +590,66 @@ are part of the Lean source. To check this result separately, run
 | Seven-triangle representatives with matched rank 11 | 1 |
 | With matched rank 12 | 244 |
 | With matched rank 13 | 14,800 |
+
+## Why each projection needs four dimensions
+
+This argument in Lean further restricts the searches in the draft.
+Fix a complete space $W$ of dimension 12 and write $k=\dim P$.
+The same argument applies to each projection by changing the inner
+basis. Define
+
+$$
+T=\{q+r:(0,q,r)\in W\},\qquad H=Z/T.
+$$
+
+Then $\dim T\le12-k$, so $\dim H\ge 8+k$. For each lift the two
+cross blocks $xv$ and $yu$ differ by $p+q+r$. When $p=xu=0$, at
+least one cross block vanishes, and the other belongs to $T$.
+More generally, differences of lifts with the same $p$ give the
+same class in $H$ on both cross blocks. [Color.lean](Color.lean)
+formalizes these identities for all three positions.
+
+Choose a basis $a_i b_i$ of $P$ among the projected lifts. Write
+$A=\langle a_i\rangle$ and $B=\langle b_i\rangle$. Every nonzero
+simple $xu\in P$ has $x\in A$ and $u\in B$, by reading a nonzero
+column and row. Completeness requires each cross block separately
+to span $H$. The [width bounds](ColorWidth.lean) are therefore
+
+$$
+8+k\le\dim H\le\min(5\dim A,4\dim B).
+$$
+
+In particular $k\ge3$. At $k=3$ both lists of factors are independent.
+In the corresponding bases, $P$ consists of diagonal matrices, so
+its only nonzero simple matrices are the three basis elements.
+[ColorDiagonal.lean](ColorDiagonal.lean) proves this over the binary field.
+
+Subtract a fixed lift for each nonzero projected value. Since the
+three values are independent, this correction is linear in $p$ and
+leaves the target unchanged. Write $C_i:X\to H$ for $x\mapsto[xb_i]$
+and $R_i=\{[a_i u]:u\in Y\}$. The corrected contributions for $a_i b_i$
+must lie in both $\operatorname{im} C_i$ and $R_i$. Consequently the map
+
+$$
+G:X^3\to H,\qquad G(z)=\sum_i C_i(z_i)
+$$
+
+is surjective even on $\prod_i U_i$, where $U_i=C_i^{-1}(R_i)$.
+Since $\dim H\ge11$ and $\dim X^3=12$, at least two $U_i$ equal
+$X$, and $\ker G$ has dimension at most one.
+
+For each $i$ with $U_i=X$, take the six-dimensional subspace where
+$z_i$ is arbitrary and each $z_j$ with $j\ne i$ is a multiple of
+$a_i$. Its image lies in $R_i$, of dimension at most five. Thus it
+contains a nonzero vector in $\ker G$. Over the binary field this
+must be the same vector $z$ for every such $i$.
+
+If $U_j$ is proper, both other indices force $z_j$ to lie on their
+two distinct lines, so $z_j=0$. Hence $z\in\prod_i U_i$. A nonzero
+kernel on this product forces its dimension to be at least 12, so
+now all three $U_i$ equal $X$. Applying the two-line argument to
+every coordinate gives $z=0$, a contradiction. See
+[ColorThree.lean](ColorThree.lean) and [ColorFour.lean](ColorFour.lean).
 
 ## The second exclusion, $h=13$ and $d\le14$
 

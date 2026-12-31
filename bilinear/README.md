@@ -27,7 +27,9 @@ and [circuit argument](Binary425Exact/circuits.md#lean-proof) give
 under [two projection hypotheses](Binary425Exact/#what-lean-proves).
 The [eight-cross exclusion](Binary425Exact/NoEight.lean) is unconditional.
 The remaining cases have joint dimension 13 or 14 and sum of the
-three projection dimensions at most 14.
+three projection dimensions at most 14. [Color425.four](Binary425Exact/ColorFour.lean)
+gives a lower bound of four on each. The [ordered possibilities](Binary425Exact/ColorCases.lean)
+are $(4,4,5)$, $(4,4,6)$ and $(4,5,5)$.
 Lean verifies the [scaled-copy reduction](Binary425Exact/scaled/README.md#lean-reduction)
 to 25 systems, enumerates the 2,812 products across those systems and
 proves the [recursive cut criterion with symmetry pruning](Binary425Exact/CanonicalCuts.lean).
