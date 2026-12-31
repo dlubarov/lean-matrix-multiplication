@@ -69,8 +69,11 @@ Equivalently, the binary rank is 32 exactly when a complete space of
 dimension 12 exists whose three projection dimensions sum to at most 14.
 [Each projection has dimension at least four](bilinear/Binary425Exact/#why-each-projection-needs-four-dimensions).
 This leaves just [three dimension patterns](bilinear/Binary425Exact/ColorCases.lean),
-$(4,4,5)$, $(4,4,6)$ and $(4,5,5)$. The spaces within these patterns
-are covered by the draft's external computations.
+$(4,4,5)$, $(4,4,6)$ and $(4,5,5)$. For each pattern Lean proves that
+[six choices for the first projection suffice](bilinear/Binary425Exact/#six-choices-for-the-first-projection).
+Each contains exactly four nonzero simple matrices. The [18 remaining
+families](bilinear/Binary425Exact/ColorReduction.lean) still require
+exclusions, covered by the draft's external computations.
 
 ## Why 42 products cannot suffice
 

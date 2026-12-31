@@ -139,7 +139,15 @@ with **one of three ordered triples** of projection dimensions.
 [ColorSort.lean](ColorSort.lean) proves that a change of inner basis
 can put the dimensions in this order. `Binary425Exact.exact_of_cases`
 shows that excluding these three classes suffices for both rank
-equalities. The classes still contain many spaces.
+equalities.
+
+There is a smaller equivalent test. In each row, fix $P$ to one of
+[six explicit subspaces](#six-choices-for-the-first-projection).
+[`Binary425Exact.rank_eq_33_iff_forms`](ColorReduction.lean) says
+that the binary rank is 33 exactly when all **18 families** are empty.
+`Binary425Exact.exact_of_forms` transfers this conclusion to the integers
+as well. A family still ranges over the other two projections and the
+space $W$ inside their product with $P$.
 
 Lean verifies the [product lists](Products.lean) and the
 [recursive cut criterion](CutSearch.lean) with [symmetry pruning](CanonicalCuts.lean).
@@ -187,6 +195,8 @@ checks the shorter lists independently.
 | Joint dimension at least 13 and at least nine rank-two terms per side at length 32 | [ProjectionBound.lean](ProjectionBound.lean) | Lean kernel |
 | Every projection of a complete space of dimension 12 has dimension at least four | [ColorFour.lean](ColorFour.lean), `Color425.four` | Lean kernel |
 | Rank 32 is equivalent to existence in one of three ordered dimension classes | [ColorSort.lean](ColorSort.lean), [ColorCases.lean](ColorCases.lean) | Lean kernel |
+| Six first projections suffice in each dimension class | [ColorSix.lean](ColorSix.lean), [ColorReduction.lean](ColorReduction.lean) | Lean kernel |
+| Each of the six has exactly four nonzero simple matrices | [ColorPoints.lean](ColorPoints.lean), `Color425.Frame.four_points` | Lean kernel |
 | `NoSmallThirteen` | [triangles.cpp](proof/triangles.cpp) and [projections.cpp](proof/projections.cpp) | Exhaustive enumeration |
 | `NoDirectFourteen` | [Direct sum search](direct/README.md) | Exhaustive enumeration |
 | `NoOverlapFifteen` (optional) | [Overlap search](overlap/README.md) | Exhaustive enumeration |
@@ -650,6 +660,81 @@ kernel on this product forces its dimension to be at least 12, so
 now all three $U_i$ equal $X$. Applying the two-line argument to
 every coordinate gives $z=0$, a contradiction. See
 [ColorThree.lean](ColorThree.lean) and [ColorFour.lean](ColorFour.lean).
+
+## Six choices for the first projection
+
+Write $X=\mathbb F_2^4$ and $Y=\mathbb F_2^5$. This reduction applies to
+any complete $W$ of dimension 12 whose first projection $P$ has dimension
+four. It uses no upper bounds on the other two dimensions.
+
+Choose a basis $a_i b_i$ of $P$ consisting of simple matrices. The width
+bounds give $\dim\langle a_i\rangle,\dim\langle b_i\rangle\ge3$.
+Thus the left factors have at most one nonzero binary relation $r$,
+and likewise the right factors have at most one such relation $s$.
+Use the zero word for an independent list. For example, $0111$ means
+that the last three factors sum to zero.
+
+[ColorFrame.lean](ColorFrame.lean) proves that a relation determines
+the ordered list up to a change of coordinates. To recover the standard
+list from $r$, start with the first four coordinate vectors. If $r$
+is nonzero, replace the first vector marked by a 1 with the sum of the
+other marked vectors. Use the same rule for $s$ on the other side.
+[ColorAction.lean](ColorAction.lean) proves that acting on all four
+blocks by the same pair of invertible outer maps preserves completeness
+and the dimensions.
+
+Sort the four pairs $(r_i,s_i)$ in lexicographic order. A relation of
+weight one would force a zero generator. A common relation of weight
+two would force two identical generators. [ColorCatalog.lean](ColorCatalog.lean)
+and [ColorCover.lean](ColorCover.lean) give 20 possibilities. A repeated
+left factor allows addition of one corresponding right factor to the
+other without changing $P$, and conversely. These [basis changes](ColorExchange.lean)
+reduce the [cover to 16](ColorForms.lean).
+
+### Why ten more forms fail
+
+Fix a line $\langle a\rangle$ in $X$ and a coordinate plane $B$ in
+$Y$. Consider the two subspaces of matrices
+$S=\langle a\rangle\otimes Y$ and $U=X\otimes B$.
+The quotient by $S+U$ has dimension $(4-1)(5-2)=9$.
+
+Suppose $P\subseteq S+U$. Each simple $xu\in P$ lies in $S$ or $U$
+because the image of $xu$ in the quotient is the product of the
+images of $x$ and $u$. First assume $P\cap S\cap U=0$. To express
+$(z,0,0,0)$ as a sum of lifts, group the lifts according to whether
+$x\in\langle a\rangle$ or $u\in B$. The sums of their first projections
+must vanish separately.
+
+In the first group the target blocks $xv$ vanish in the quotient.
+In the second group $yu$ vanishes there, so $xv$ agrees there with
+$p+q+r$. Consequently the map $(0,q,r)\mapsto[q+r]$ from the kernel
+of the first projection onto the quotient must be surjective. This
+would require **eight dimensions to span nine**.
+[ColorCut.lean](ColorCut.lean) proves this argument and
+[ColorSeven.lean](ColorSeven.lean) checks nine instances on four
+generators and their sixteen combinations.
+
+In a tenth instance, the two groups can still be separated even though
+$P\cap S\cap U$ is a line. With zero-based indices, take row 3 and
+columns 1 and 3. Assign the overlap to the row group. All remaining
+simple matrices in $P$ have row 3 zero, so the two groups again have
+disjoint spans. [ColorSix.lean](ColorSix.lean) verifies this split.
+
+### The remaining forms
+
+All six pairs in [`Color425.Frame.six`](ColorSix.lean) are obtained by
+choosing one word on each side from the following table.
+
+| Factors | Possible relations |
+| --- | --- |
+| Left, in $X$ | `0000`, `0111`, `1111` |
+| Right, in $Y$ | `0000`, `1111` |
+
+For each form, the only nonzero simple matrices are its four generators.
+[ColorPoints.lean](ColorPoints.lean) verifies a nonzero minor of order
+two for every sum of at least two generators. Thus a lift in any of
+the 18 remaining families has just five possible values of its first
+projection, including zero.
 
 ## The second exclusion, $h=13$ and $d\le14$
 

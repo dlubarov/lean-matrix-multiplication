@@ -3386,3 +3386,175 @@ import Binary425Exact
 /-- info: 'Color425.ExistsWith.narrow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Color425.ExistsWith.narrow
+
+/-- info: 'Color425.Frame.has_code' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.has_code
+
+/-- info: 'Color425.Frame.normalize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.normalize
+
+/-- info: 'Color425.Frame.transport_outer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.transport_outer
+
+/-- info: 'Color425.Frame.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.cover_iff
+
+/-- info: 'Color425.Frame.forms_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.forms_iff
+
+/-- info: 'Color425.Cut.split_impossible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Cut.split_impossible
+
+/-- info: 'Color425.Frame.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.remaining_iff
+
+/-- info: 'Color425.Frame.Overlap.exclude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.Overlap.exclude
+
+/-- info: 'Color425.Frame.six_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.six_count
+
+/-- info: 'Color425.Frame.six_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.six_iff
+
+/-- info: 'Color425.Frame.cases_forms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.cases_forms
+
+/-- info: 'Binary425Exact.rank_eq_32_iff_forms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.rank_eq_32_iff_forms
+
+/-- info: 'Binary425Exact.rank_eq_33_iff_forms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.rank_eq_33_iff_forms
+
+/-- info: 'Binary425Exact.exact_of_forms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Binary425Exact.exact_of_forms
+
+/-- info: 'Color425.Cut.nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Cut.nine
+
+/-- info: 'Color425.Cut.split_outer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Cut.split_outer
+
+/-- info: 'Color425.Cut.impossible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Cut.impossible
+
+/-- info: 'Color425.Frame.lin_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.lin_range
+
+/-- info: 'Color425.Frame.extend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.extend
+
+/-- info: 'Color425.Frame.reduce_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.reduce_zero
+
+/-- info: 'Color425.Frame.Code.reindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.Code.reindex
+
+/-- info: 'Color425.Frame.Code.repeated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.Code.repeated
+
+/-- info: 'Color425.Frame.standardize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.standardize
+
+/-- info: 'Color425.Frame.sorted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.sorted
+
+/-- info: 'Color425.Frame.listed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.listed
+
+/-- info: 'Color425.Frame.count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.count
+
+/-- info: 'Color425.Frame.member' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.member
+
+/-- info: 'Color425.Frame.cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.cover
+
+/-- info: 'Color425.Frame.support_addLast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.support_addLast
+
+/-- info: 'Color425.Frame.left_move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.left_move
+
+/-- info: 'Color425.Frame.right_move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.right_move
+
+/-- info: 'Color425.Frame.exchanges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.exchanges
+
+/-- info: 'Color425.Frame.forms_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.forms_count
+
+/-- info: 'Color425.Frame.test_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.test_sound
+
+/-- info: 'Color425.Frame.partition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.partition
+
+/-- info: 'Color425.Frame.tests' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.tests
+
+/-- info: 'Color425.Frame.remaining_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.remaining_count
+
+/-- info: 'Color425.Frame.Overlap.entries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.Overlap.entries
+
+/-- info: 'Color425.Frame.Overlap.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.Overlap.dichotomy
+
+/-- info: 'Color425.Frame.simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.simple
+
+/-- info: 'Color425.Frame.four_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.four_points
+
+/-- info: 'Color425.Frame.minors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.minors
+
+/-- info: 'Color425.Frame.distinct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Color425.Frame.distinct

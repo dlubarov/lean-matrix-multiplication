@@ -151,6 +151,22 @@ roots=(
   Binary425Exact.rank_eq_32_iff_cases
   Binary425Exact.rank_eq_33_iff_cases
   Binary425Exact.exact_of_cases
+  Color425.Frame.has_code
+  Color425.Frame.normalize
+  Color425.Frame.transport_outer
+  Color425.Frame.cover_iff
+  Color425.Frame.forms_iff
+  Color425.Cut.split_impossible
+  Color425.Frame.remaining_iff
+  Color425.Frame.Overlap.exclude
+  Color425.Frame.six_count
+  Color425.Frame.six_iff
+  Color425.Frame.cases_forms
+  Binary425Exact.rank_eq_32_iff_forms
+  Binary425Exact.rank_eq_33_iff_forms
+  Binary425Exact.exact_of_forms
+  Color425.Frame.simple
+  Color425.Frame.four_points
 )
 lake build "${modules[@]}"
 lake env lean bilinear/Audit.lean

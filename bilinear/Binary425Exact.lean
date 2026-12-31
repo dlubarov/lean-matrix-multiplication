@@ -2,7 +2,8 @@ import Binary425Exact.Adapted
 import Binary425Exact.BinaryGrowth
 import Binary425Exact.Bounds
 import Binary425Exact.CanonicalCuts
-import Binary425Exact.ColorCases
+import Binary425Exact.ColorPoints
+import Binary425Exact.ColorReduction
 import Binary425Exact.CommonPlane
 import Binary425Exact.Coverage
 import Binary425Exact.CrossRank
@@ -73,6 +74,9 @@ complete spaces of dimension 12 with sum of projection dimensions at most 14.
 `Color425.four` gives dimension at least four for each projection.
 `Binary425Exact.rank_eq_32_iff_cases` reduces the remaining question to
 the three ordered triples (4,4,5), (4,4,6) and (4,5,5).
+`Binary425Exact.rank_eq_33_iff_forms` reduces these to six choices for
+the first projection per triple. `Color425.Frame.four_points` describes
+all the nonzero simple matrices in each of the six.
 `Binary425Exact.exact_ranks` proves both equalities at 33 under the
 two remaining projection exclusions. Lean checks the 24 ordinary cubic
 systems unconditionally and the exceptional system under those two hypotheses.
